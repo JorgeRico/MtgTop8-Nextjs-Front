@@ -1,15 +1,22 @@
 'use client';
 
-import './module.css';
-
-import Link from 'next/link';
 import {useEffect, useMemo, useState} from 'react';
 import {useParams} from 'next/navigation';
+import {useTranslations} from 'next-intl';
 import {getAxiosEndpoint, replaceUrlIdParam} from '@/hooks/useApi';
 import {getFormat} from '@/hooks/useCommon';
 import endpoints from '@/types/server/endpoints';
 import {PlayerType} from '@/types/schemas/database/player';
 import {TournamentType} from '@/types/schemas/database/tournament';
+import Breadcrumb from '@/components/Breadcrumb';
+import Rulebook from '@/components/Footer/Rulebook';
+import StatsPanel from '@/components/Stats';
+import TournamentDetailHero from '@/components/Tournament/Detail/Hero';
+import TournamentTabs from '@/components/Tournament/Detail/Tabs';
+import TournamentTop8 from '@/components/Tournament/Detail/Top8';
+import tournamentTabs, {
+  TournamentTabType
+} from '@/types/schemas/website/tournament';
 
 interface TournamentDetailProps {
   id: string;
@@ -361,11 +368,17 @@ const sideboard = [
 ];
 
 const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
+  const tHeader = useTranslations('header');
   const params = useParams<{id: string}>();
   const currentId = params.id || id;
   const [tournament, setTournament] =
     useState<TournamentType>(initialTournament);
   const [players, setPlayers] = useState<PlayerType[]>([]);
+  const [playersLoading, setPlayersLoading] = useState(true);
+  const [playersLoaded, setPlayersLoaded] = useState(false);
+  const [activeTab, setActiveTab] = useState<TournamentTabType>(
+    tournamentTabs.TOP8
+  );
   const [statsOpen, setStatsOpen] = useState(true);
   const [deckModal, setDeckModal] = useState<DeckModalState>(null);
   const [copied, setCopied] = useState(false);
@@ -373,6 +386,9 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
   const [exportKind, setExportKind] = useState<ExportKind>(null);
 
   useEffect(() => {
+    setPlayersLoading(true);
+    setPlayersLoaded(false);
+
     async function apiCall(): Promise<void> {
       try {
         const [tournamentResponse, playersResponse] = await Promise.all([
@@ -386,9 +402,12 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
 
         setTournament(tournamentResponse.data);
         setPlayers(playersResponse.data);
+        setPlayersLoaded(true);
       } catch (err) {
         console.log(err);
         console.log('error tournament');
+      } finally {
+        setPlayersLoading(false);
       }
     }
 
@@ -465,155 +484,46 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
   };
 
   return (
-    <div className="tournament-detail-stats w-full">
-      <div className="mx-auto w-full max-w-7xl space-y-10 px-4 py-8 lg:px-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 text-xs font-label tracking-wide text-on-surface-variant/80"
-        >
-          <Link
-            className="flex items-center gap-1 hover:text-primary transition-colors"
-            href="/"
-          >
-            <span className="material-symbols-outlined text-sm">home</span>
-            Inici
-          </Link>
-          <span className="material-symbols-outlined text-xs text-on-surface-variant/40">
-            chevron_right
-          </span>
-          <Link
-            className="hover:text-primary transition-colors"
-            href={endpoints.HTTP_LEAGUE}
-          >
-            Lligues
-          </Link>
-          <span className="material-symbols-outlined text-xs text-on-surface-variant/40">
-            chevron_right
-          </span>
-          <Link
-            className="hover:text-primary transition-colors"
-            href={`${endpoints.HTTP_LEAGUE}${tournament.idLeague}`}
-          >
-            {tournament.leagueName} {tournament.year}
-          </Link>
-          <span className="material-symbols-outlined text-xs text-on-surface-variant/40">
-            chevron_right
-          </span>
-          <span className="font-semibold text-primary">
-            {tournament.name} (Event #{currentId})
-          </span>
-        </nav>
+    <main>
+      <div className="tournament-detail-stats flex flex-col gap-space-lg">
+        <Breadcrumb
+          ariaLabel={tHeader('breadcrumb.tournament')}
+          items={[
+            {href: '/', icon: 'home', label: tHeader('breadcrumb.home')},
+            {href: endpoints.HTTP_LEAGUE, label: tHeader('breadcrumb.league')},
+            {
+              href: `${endpoints.HTTP_LEAGUE}${tournament.idLeague}`,
+              label: `${tournament.leagueName} ${tournament.year}`
+            },
+            {label: `${tournament.name} (Event #${currentId})`}
+          ]}
+        />
 
-        <section className="relative overflow-hidden rounded-xl bg-surface-container-low p-6 shadow-xl lg:p-8">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-primary-container/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-16 left-1/4 h-60 w-60 rounded-full bg-secondary-container/10 blur-3xl" />
+        <TournamentDetailHero
+          currentId={currentId}
+          format={format}
+          title={title}
+          tournament={tournament}
+        />
 
-          <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-3xl space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="flex items-center gap-1 rounded-full bg-surface-container-high px-2.5 py-1 text-size-10 font-label font-bold uppercase tracking-wider text-primary">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
-                  Sanctioned {getFormat(tournament.format)}
-                </span>
-                <span className="rounded-full bg-surface-container-high px-2.5 py-1 text-size-10 font-label font-bold uppercase tracking-wider text-secondary">
-                  Competitive REL
-                </span>
-                <span className="rounded-full bg-surface-container px-2.5 py-1 font-mono text-size-10 font-label font-bold uppercase tracking-wider text-on-surface-variant">
-                  EVENT ID: #{currentId}
-                </span>
-                <span className="rounded-full bg-surface-container-lowest px-2.5 py-1 text-size-10 font-label font-bold uppercase tracking-wider text-on-surface-variant/70">
-                  Temporada {tournament.year}
-                </span>
-              </div>
+        <TournamentTabs active={activeTab} setActive={setActiveTab} />
 
-              <div className="space-y-2">
-                <h1 className="text-3xl font-headline font-extrabold tracking-tight text-on-surface sm:text-4xl lg:text-5xl">
-                  {title}
-                </h1>
-                <p className="font-body text-sm leading-relaxed text-on-surface-variant sm:text-base">
-                  Fase regular inaugural disputada al{' '}
-                  <strong className="font-semibold text-on-surface">
-                    Sabadell Gaming Hub
-                  </strong>
-                  . Convocatòria d'alt nivell amb representació dels millors
-                  pilots de Catalunya.
-                </p>
-              </div>
+        <div role="tabpanel">
+          {activeTab === tournamentTabs.TOP8 && (
+            <TournamentTop8
+              hasLoaded={playersLoaded}
+              isLoading={playersLoading}
+              players={players}
+              tournament={tournament}
+            />
+          )}
 
-              <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
-                <div className="rounded-lg bg-surface-container p-3">
-                  <span className="block text-size-11 font-label uppercase tracking-wider text-on-surface-variant/70">
-                    Format
-                  </span>
-                  <span className="font-headline text-sm font-bold text-on-surface">
-                    {format}
-                  </span>
-                </div>
-                <div className="rounded-lg bg-surface-container p-3">
-                  <span className="block text-size-11 font-label uppercase tracking-wider text-on-surface-variant/70">
-                    Data
-                  </span>
-                  <span className="font-headline text-sm font-bold text-on-surface">
-                    {tournament.date}
-                  </span>
-                </div>
-                <div className="rounded-lg bg-surface-container p-3">
-                  <span className="block text-size-11 font-label uppercase tracking-wider text-on-surface-variant/70">
-                    Assistència
-                  </span>
-                  <span className="font-headline text-sm font-bold text-primary">
-                    {tournament.players} Jugadors
-                  </span>
-                </div>
-                <div className="rounded-lg bg-surface-container p-3">
-                  <span className="block text-size-11 font-label uppercase tracking-wider text-on-surface-variant/70">
-                    Estructura
-                  </span>
-                  <span className="font-headline text-sm font-bold text-on-surface">
-                    5 Rondes + Top 8
-                  </span>
-                </div>
-              </div>
-            </div>
+          {activeTab === tournamentTabs.STATS && <StatsPanel id={currentId} />}
+        </div>
 
-            <div className="flex w-full shrink-0 flex-col gap-3 self-start sm:w-auto lg:flex-col lg:self-center">
-              <button
-                className="flex items-center justify-center gap-2 rounded-lg bg-primary-container px-5 py-3 text-xs font-label font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-primary-container/90 active:scale-95"
-                onClick={() => setExportKind('meta')}
-                type="button"
-              >
-                <span className="material-symbols-outlined text-base">
-                  table_view
-                </span>
-                {exportKind === 'meta' ? 'Exporting...' : 'Metagame Sheet'}
-              </button>
-              <button
-                className="flex items-center justify-center gap-2 rounded-lg bg-surface-container-high px-5 py-3 text-xs font-label font-semibold uppercase tracking-wider text-on-surface transition-all hover:bg-surface-container-highest active:scale-95"
-                onClick={() => setExportKind('decks')}
-                type="button"
-              >
-                <span className="material-symbols-outlined text-base">
-                  {exportKind === 'decks' ? 'done_all' : 'file_download'}
-                </span>
-                {exportKind === 'decks'
-                  ? 'Zipping...'
-                  : 'Export Decklists (.txt)'}
-              </button>
-              <button
-                className="flex items-center justify-center gap-1 rounded-lg px-5 py-2 text-center text-xs font-label text-on-surface-variant transition-colors hover:text-primary"
-                onClick={shareResults}
-                type="button"
-              >
-                <span className="material-symbols-outlined text-sm">
-                  {shared ? 'check' : 'share'}
-                </span>
-                {shared ? 'Enllaç copiat' : 'Comparteix resultats'}
-              </button>
-            </div>
-          </div>
-        </section>
+        <Rulebook />
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+        {/* <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <section className="space-y-4 lg:col-span-7">
             <div className="flex items-center justify-between pb-2">
               <div className="flex items-center gap-2.5">
@@ -632,9 +542,6 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
                 <div className="col-span-1 text-center">#</div>
                 <div className="col-span-5 sm:col-span-6">
                   Jugador &amp; Baralla
-                </div>
-                <div className="col-span-3 text-right sm:col-span-3">
-                  Rècord Suís
                 </div>
                 <div className="col-span-3 text-right sm:col-span-2">
                   Llista
@@ -683,15 +590,6 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
                           {row.archetype}
                         </span>
                       </div>
-                    </div>
-
-                    <div className="col-span-3 text-right sm:col-span-3">
-                      <span className="font-mono text-xs font-semibold text-on-surface">
-                        {row.record}
-                      </span>
-                      <span className="block text-size-10 text-on-surface-variant/70">
-                        {row.points} ({row.omw})
-                      </span>
                     </div>
 
                     <div className="col-span-3 text-right sm:col-span-2">
@@ -829,9 +727,9 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
               </div>
             </div>
           </section>
-        </div>
+        </div> */}
 
-        <section className="space-y-4 pt-4">
+        {/* <section className="space-y-4 pt-4">
           <div className="flex items-center justify-between pb-1">
             <div className="flex items-center gap-2">
               <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 shadow-red-glow">
@@ -1004,9 +902,9 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
               </div>
             </div>
           )}
-        </section>
+        </section> */}
 
-        <section className="rounded-xl bg-surface-container-low p-6 shadow-md">
+        {/* <section className="rounded-xl bg-surface-container-low p-6 shadow-md">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-surface-container text-primary">
@@ -1043,10 +941,10 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
       </div>
 
-      {deckModal && (
+      {/* {deckModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
           onClick={() => setDeckModal(null)}
@@ -1129,8 +1027,8 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
             </div>
           </div>
         </div>
-      )}
-    </div>
+      )} */}
+    </main>
   );
 };
 

@@ -8,6 +8,7 @@ import LeagueHero from '@/components/League/Hero';
 import LeagueTabs from '@/components/League/Tabs';
 import LeaguePlayersData from '@/components/League/PlayersData';
 import LeagueVenue from '@/components/League/Venue';
+import Rulebook from '@/components/Footer/Rulebook';
 import StatsPanel from '@/components/Stats';
 import {getAxiosEndpoint, replaceUrlIdParam} from '@/hooks/useApi';
 import {getFormat} from '@/hooks/useCommon';
@@ -18,7 +19,6 @@ import {
 } from '@/types/schemas/database/league';
 import {TournamentType} from '@/types/schemas/database/tournament';
 import leagueTabs, {LeagueTabType} from '@/types/schemas/website/league';
-import LeagueComponentFooter from '@/app/leagues/[id]/footer';
 
 interface LeagueComponentProps {
   id: string;
@@ -149,7 +149,7 @@ const LeagueComponent = ({
         )}
       </div>
 
-      <LeagueComponentFooter></LeagueComponentFooter>
+      <Rulebook />
     </div>
   );
 };

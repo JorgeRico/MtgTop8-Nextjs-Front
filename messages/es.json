@@ -57,7 +57,19 @@
       "tab_decklist": "Decklist",
       "tab_stats": "Estadísticas",
       "loading_stats": "Cargando estadísticas...",
-      "no_stats": "No hay estadísticas disponibles"
+      "no_stats": "No hay estadísticas disponibles",
+      "top8": "Clasificación Top 8",
+      "top8_label": "Top 8",
+      "champion": "Campeón",
+      "player": "Jugador",
+      "deck": "Baraja",
+      "players": "jugadores",
+      "no_players": "No hay jugadores disponibles",
+      "loading_top8": "Cargando Top 8...",
+      "loading_decklist": "Cargando decklist...",
+      "no_decklist": "No hay decklist disponible",
+      "close": "Cerrar",
+      "export_txt": "Exportar .txt"
     }
   },
   "deck": {
@@ -135,12 +147,14 @@
       "venue_maps": "Abrir en Maps",
       "venue_contact": "Contactar con la sede",
       "venue_schedule": "Calendario de la temporada",
-      "stages_lowercase": "jornadas",
-      "rulebook_title": "Reglamento del circuito y notas de competición",
-      "rulebook_text": "Las listas de baraja son vinculantes desde el inicio de la primera ronda. Revisa emparejamientos, etiquetas de arquetipo y resultados antes de enviar tu lista.",
-      "rulebook_note": "MTR 3.9 · Discrepancias en la lista · Derrota de partida",
-      "rulebook_contact": "Contactar con la organización"
+      "stages_lowercase": "jornadas"
     }
+  },
+  "rulebook": {
+    "title": "Reglamento del circuito y notas de competición",
+    "text": "Las listas de baraja son vinculantes desde el inicio de la primera ronda. Revisa emparejamientos, etiquetas de arquetipo y resultados antes de enviar tu lista.",
+    "note": "MTR 3.9 · Discrepancias en la lista · Derrota de partida",
+    "contact": "Contactar con la organización"
   },
   "player": {
     "View deck": "Ver baraja",

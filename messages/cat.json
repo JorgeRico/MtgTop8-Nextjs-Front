@@ -57,7 +57,19 @@
       "tab_decklist": "Decklist",
       "tab_stats": "Estadístiques",
       "loading_stats": "Carregant estadístiques...",
-      "no_stats": "No hi ha estadístiques disponibles"
+      "no_stats": "No hi ha estadístiques disponibles",
+      "top8": "Classificació Top 8",
+      "top8_label": "Top 8",
+      "champion": "Campió",
+      "player": "Jugador",
+      "deck": "Baralla",
+      "players": "jugadors",
+      "no_players": "No hi ha jugadors disponibles",
+      "loading_top8": "Carregant Top 8...",
+      "loading_decklist": "Carregant decklist...",
+      "no_decklist": "No hi ha decklist disponible",
+      "close": "Tancar",
+      "export_txt": "Exportar .txt"
     }
   },
   "deck": {
@@ -135,12 +147,14 @@
       "venue_maps": "Obre a Maps",
       "venue_contact": "Contacta amb la seu",
       "venue_schedule": "Calendari de la temporada",
-      "stages_lowercase": "jornades",
-      "rulebook_title": "Reglament del circuit i notes de competició",
-      "rulebook_text": "Les llistes de baralla són vinculants des de l'inici de la primera ronda. Revisa els emparellaments, les etiquetes d'arquetip i els resultats abans d'enviar la llista.",
-      "rulebook_note": "MTR 3.9 · Discrepàncies a la llista · Derrota de partida",
-      "rulebook_contact": "Contacta amb l'organització"
+      "stages_lowercase": "jornades"
     }
+  },
+  "rulebook": {
+    "title": "Reglament del circuit i notes de competició",
+    "text": "Les llistes de baralla són vinculants des de l'inici de la primera ronda. Revisa els emparellaments, les etiquetes d'arquetip i els resultats abans d'enviar la llista.",
+    "note": "MTR 3.9 · Discrepàncies a la llista · Derrota de partida",
+    "contact": "Contacta amb l'organització"
   },
   "player": {
     "View deck": "Veure baralla",

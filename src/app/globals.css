@@ -754,9 +754,8 @@ button.form-padding {
 }
 
 @layer components {
-  .league-detail {
+  .league-detail, .tournament-detail-stats {
     position: relative;
-    isolation: isolate;
     width: 100%;
     max-width: 1280px;
     min-height: calc(100dvh - 5rem);
@@ -769,7 +768,9 @@ button.form-padding {
   }
 
   .league-detail::before,
-  .league-detail::after {
+  .tournament-detail-stats::before,
+  .league-detail::after,
+  .tournament-detail-stats::after {
     position: absolute;
     z-index: -1;
     border-radius: 9999px;
@@ -778,7 +779,8 @@ button.form-padding {
     filter: blur(80px);
   }
 
-  .league-detail::before {
+  .league-detail::before,
+  .tournament-detail-stats::before {
     top: -8rem;
     left: 12%;
     width: 24rem;
@@ -786,7 +788,8 @@ button.form-padding {
     background: var(--ember-glow);
   }
 
-  .league-detail::after {
+  .league-detail::after,
+  .tournament-detail-stats::after {
     top: 18rem;
     right: -6rem;
     width: 22rem;
@@ -794,12 +797,14 @@ button.form-padding {
     background: var(--cyan-glow);
   }
 
-  .league-detail ::selection {
+  .league-detail ::selection,
+  .tournament-detail-stats ::selection {
     background: var(--primary-container);
     color: #fff;
   }
 
-  .league-detail [role="tabpanel"] {
+  .league-detail [role="tabpanel"],
+  .tournament-detail-stats [role="tabpanel"] {
     min-height: 16rem;
   }
 
