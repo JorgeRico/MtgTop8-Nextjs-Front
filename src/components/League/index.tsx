@@ -12,12 +12,12 @@ import { AveragePlayersLeague, LeagueType } from '@/types/schemas/database/leagu
 import { TournamentType } from '@/types/schemas/database/tournament';
 import { leagueTabs, LeagueTabType, LeagueComponentProps } from '@/types/schemas/website/league';
 
-const LeagueComponent = ({ id, initialLeague, initialAverage, initialTournaments }: LeagueComponentProps) => {
+const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const params                                    = useParams<{id: string}>();
 	const currentId                                 = params.id || id;
 	const [ league, setLeague ]                     = useState<LeagueType>(initialLeague);
-	const [ average, setAverage ]                   = useState<number>(initialAverage);
-	const [ tournaments, setTournaments ]           = useState<Array<TournamentType>>(initialTournaments);
+	const [ average, setAverage ]                   = useState<number>(0);
+	const [ tournaments, setTournaments ]           = useState<Array<TournamentType>>([]);
 	const [ activeTab, setActiveTab ]               = useState<LeagueTabType>(leagueTabs.VENUE);
 	const [ playersActivated, setPlayersActivated ] = useState<boolean>(false);
 
@@ -26,11 +26,8 @@ const LeagueComponent = ({ id, initialLeague, initialAverage, initialTournaments
 		
 		async function apiCall(): Promise<void> {
 			try {
-				const [leagueResponse, averageResponse, tournamentsResponse] =
+				const [averageResponse, tournamentsResponse] =
 				await Promise.all([
-					getAxiosEndpoint<LeagueType>(
-					replaceUrlIdParam(endpoints.API_LEAGUE_ID, params.id)
-					),
 					getAxiosEndpoint<AveragePlayersLeague>(
 					replaceUrlIdParam(endpoints.API_LEAGUE_ID_AVERAGE, params.id)
 					),
@@ -39,7 +36,6 @@ const LeagueComponent = ({ id, initialLeague, initialAverage, initialTournaments
 					)
 				]);
 
-				setLeague(leagueResponse.data);
 				setAverage(averageResponse.data.average);
 				setTournaments(tournamentsResponse.data);
 				setPlayersActivated(false);
@@ -62,10 +58,12 @@ const LeagueComponent = ({ id, initialLeague, initialAverage, initialTournaments
 
 	return (
 		<div className="league-detail flex flex-col gap-space-lg">
-			<Breadcrumb league={league} />
+			<Breadcrumb 
+				league = {league} 
+			/>
 
 			<LeagueHero
-				league={league}
+				league = {league}
 			/>
 
 			<Tabs
