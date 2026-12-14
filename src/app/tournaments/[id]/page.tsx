@@ -1,44 +1,46 @@
-import endpoints from "@/types/server/endpoints";
+import { cache } from 'react';
+import endpoints from '@/types/server/endpoints';
 import { replaceUrlIdParam } from '@/hooks/useApi';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import TournamentComponent from "./component";
 import { seo_tags } from '@/components/Seo';
-import { baseUrl } from "@/types/server/baseUrl";
-import { TournamentType } from "@/types/schemas/database/tournament";
+import { baseUrl } from '@/types/server/baseUrl';
+import { TournamentType } from '@/types/schemas/database/tournament';
+import TournamentDetail from '@/components/Tournament';
 
 interface MetadataProps {
-    params: Promise<{ locale: string, id: string }>
+  	params : Promise<{locale: string; id: string}>;
 }
 
-export async function generateMetadata({params,}: MetadataProps): Promise<Metadata> {
-    const { locale, id } = await params;
-    const t              = await getTranslations({ locale, namespace: 'seo-tags' });
+const getTournament = cache(async (id: string): Promise<TournamentType> => {
+	const res = await fetch(replaceUrlIdParam(endpoints.API_TOURNAMENT_DATA, id));
+	return res.json();
+});
 
-    const res            = await fetch(replaceUrlIdParam(endpoints.API_TOURNAMENT_DATA, id));
-    const data           = await res.json();
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
+	const {locale, id} = await params;
+	const t            = await getTranslations({locale, namespace: 'seo-tags'});
 
-    const url            = `${baseUrl}/tournaments/${id}`;
-    const title          = `${t('tournaments.title')} | ${data.name} - ${data.date}`;
-    const description    = t('tournaments.description');
+	const data         = await getTournament(id);
+	const url          = `${baseUrl}/tournaments/${id}`;
+	const title        = `${t('tournaments.title')} | ${data.name} - ${data.date}`;
+	const description  = t('tournaments.description');
 
-    return seo_tags(title, description, url);
+	return seo_tags(title, description, url);
 }
 
 interface PageProps {
-    params: Promise<{ locale: string, id: string }>
+  	params : Promise<{locale: string; id: string}>;
 }
 
-export default async function TournamentPage({ params }: PageProps) {
-    const { id } = await params;
+export default async function TournamentPage({params}: PageProps) {
+	const {id}       = await params;
+	const tournament = await getTournament(id);
 
-    const res = await fetch(replaceUrlIdParam(endpoints.API_TOURNAMENT_DATA, id));
-    const tournament: TournamentType = await res.json();
-
-    return (
-        <TournamentComponent
-            id={id}
-            initialTournament={tournament}
-        />
-    );
+	return (
+		<TournamentDetail 
+			id                = {id} 
+			initialTournament = {tournament} 
+		/>
+	);
 }
