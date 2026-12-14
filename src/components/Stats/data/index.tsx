@@ -141,7 +141,7 @@ const StatsPanelData = ({configs}: StatsPanelProps) => {
 
               {section.items.length === 0 && (
                 <div className="flex items-center gap-2 px-5 py-6 text-body-sm text-mana-black">
-                  <InfoIcon className="size-[18px] shrink-0" />
+                  <InfoIcon className="icon-18 shrink-0" />
                   {t('no_stats')}
                 </div>
               )}
