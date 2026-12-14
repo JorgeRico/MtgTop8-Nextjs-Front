@@ -761,7 +761,6 @@ button.form-padding {
     min-height: calc(100dvh - 5rem);
     margin-inline: auto;
     color: var(--on-surface);
-    background: var(--surface-base);
     font-family: "Inter:Regular", Inter, sans-serif;
     font-size: 14px;
     line-height: 20px;

@@ -13,7 +13,6 @@ interface DecklistProps {
 interface DeckSectionData {
   id: string;
   label: string;
-  accent: string;
   cards: CardType[];
 }
 
@@ -29,7 +28,7 @@ const DeckSection = ({section, onCardClick}: DeckSectionProps) => {
     <section className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
       <header className="flex items-center justify-between border-b border-outline-variant/15 bg-surface-container-low/40 px-5 py-3">
         <h3 className="flex items-center gap-2 font-headline-sm text-headline-sm text-mana-white">
-          <span className={`h-2 w-2 rounded-full ${section.accent}`} />
+          <span className="h-2 w-2 rounded-full bg-mana-green" />
           {section.label}
         </h3>
         <span className="rounded-full bg-surface-elevated px-2 py-0.5 font-label-sm text-label-sm text-mana-black">
@@ -102,7 +101,6 @@ const Decklist = ({cards}: DecklistProps) => {
     .map(({id, label, cardType}) => ({
       id,
       label,
-      accent: 'bg-mana-blue',
       cards: mainboard.filter((card) => card.cardType === cardType)
     }))
     .filter((section) => section.cards.length > 0);
@@ -112,7 +110,6 @@ const Decklist = ({cards}: DecklistProps) => {
       ? {
           id: 'sideboard',
           label: t('Sideboard'),
-          accent: 'bg-mana-green',
           cards: sideboard
         }
       : null;

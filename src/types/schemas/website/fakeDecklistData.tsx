@@ -1,4 +1,4 @@
-export const FORMATS = ["Legacy", "Vintage", "Modern", "Pauper", "Pioneer"] as const;
+export const FORMATS = [ "Legacy" ] as const;
 
 export type Format = (typeof FORMATS)[number];
 

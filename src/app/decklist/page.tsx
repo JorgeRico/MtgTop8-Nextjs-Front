@@ -24,9 +24,9 @@ const Decklist = () => {
     const t = useTranslations('decklist');
 
     return (
-        <main className="w-full pt-20 bg-surface-base min-h-screen">
+        <main className="w-full bg-surface-base min-h-screen">
             <div className="flex flex-col w-full">
-                <div className="relative w-full max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-lg">
+                <div className="relative w-full py-space-lg">
                     {/* Ambient glow orbs */}
                     <div className="absolute top-10 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
                     <div className="absolute top-1/2 right-10 w-80 h-80 bg-mana-blue/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
@@ -40,11 +40,6 @@ const Decklist = () => {
                                 { label: t('breadcrumb_current') }
                             ]}
                         />
-                        <div className="flex items-center gap-2 bg-surface-card px-3 py-1 rounded-full shadow-sm">
-                            <span className="inline-block w-2 h-2 rounded-full bg-mana-green animate-ping"></span>
-                            <span className="inline-block w-2 h-2 rounded-full bg-mana-green -ml-3"></span>
-                            <span className="font-label-sm text-label-sm text-mana-white tracking-wider uppercase">{t('circuit_standard')}</span>
-                        </div>
                     </div>
 
                     {/* 2. Header banner with glassmorphic layout */}

@@ -5,7 +5,8 @@ import { degrees, PDFDocument, StandardFonts, PDFFont, PDFPage } from 'pdf-lib';
 import downloadjs from "downloadjs";
 import { useTranslations } from 'next-intl';
 import { PdfItemType, PdfValuesType, PdfType, PdfCardType } from "@/types/schemas/website/pdf";
-import { Format, FORMATS, SAMPLE_MAINBOARD, SAMPLE_SIDEBOARD } from "./fakeData"
+
+import { Format, FORMATS, SAMPLE_MAINBOARD, SAMPLE_SIDEBOARD } from "../../../types/schemas/website/fakeDecklistData"
 
 const DeckListForm = () => {
     const [ showButton, setShowButton ]     = useState<boolean>(true);
@@ -288,7 +289,7 @@ const DeckListForm = () => {
     const fullName = `${toSend.name} ${toSend.surname}`.trim();
 
     return (
-        <form ref={form} onSubmit={onSubmit}>
+        <form ref={form} onSubmit={onSubmit} autoComplete="off">
             {/* 1. Two-column interactive form layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
                 {/* LEFT COLUMN: Competitor & Event Details (5 cols) */}

@@ -1,19 +1,59 @@
-import { TextareaFormType } from "@/types/schemas/website/forms";
+import { HTMLInputTypeAttribute } from "react";
 
-const TextareaForm = ({ name, placeholder, label, value, handleChange }: TextareaFormType) => {
+interface InputFieldProps {
+    label: string;
+    required?: boolean;
+    error?: string;
+    type?: HTMLInputTypeAttribute;
+    placeholder?: string;
+    id?: string;
+    name?: string;
+    defaultValue?: string;
+    className?: string;
+    ariaInvalid?: boolean;
+    ariaDescribedBy?: string;
+    rows?: number;
+}
+
+function InputField({ 
+    label, 
+    required, 
+    error,
+    id, 
+    name, 
+    defaultValue,
+    ariaInvalid,
+    ariaDescribedBy,
+    rows
+}: InputFieldProps) {    
     return (
-        <label className="left w90 mb15">
-            <span className="left w100 mb20">{label}</span>
-            <textarea
-                className   = "left mb20"
-                name        = {name}
-                placeholder = {placeholder}
-                value       = {value}
-                onChange    = {handleChange}
-                required
+        <div className="contact-field">
+            <label className="contact-label" htmlFor={id}>
+                {label} {required && <span className="contact-label__required">*</span>}
+            </label>
+            
+            {/* Render textarea for textarea type, input otherwise */}
+            <textarea 
+                className="contact-input" 
+                id={id} 
+                name={name}
+                defaultValue={defaultValue}
+                rows={rows || 5}
+                aria-invalid={ariaInvalid}
+                aria-describedby={ariaDescribedBy}
             />
-        </label>
+        
+            
+            {error && (
+                <span className="contact-field__error" id={`${name}-error`}>
+                    <span className="material-symbols-outlined">error</span>
+                    {error}
+                </span>
+            )}
+        </div>
     );
 }
 
-export default TextareaForm;
+InputField.displayName = "InputField";
+
+export default InputField;

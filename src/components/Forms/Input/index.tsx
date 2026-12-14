@@ -1,24 +1,58 @@
-import { useState }from "react";
-import { InputFormType } from "@/types/schemas/website/forms";
+import { HTMLInputTypeAttribute } from "react";
+// import "@/components/Forms/modules.css";
+interface InputFieldProps {
+    label: string;
+    required?: boolean;
+    error?: string;
+    type?: HTMLInputTypeAttribute;
+    placeholder?: string;
+    id?: string;
+    name?: string;
+    defaultValue?: string;
+    className?: string;
+    ariaInvalid?: boolean;
+    ariaDescribedBy?: string;
+    rows?: number;
+}
 
-const InputForm = ({ name, type, placeholder, label, value, handleChange }: InputFormType) => {
-
+function InputField({ 
+    label, 
+    required, 
+    error, 
+    type,
+    id, 
+    name, 
+    defaultValue,
+    ariaInvalid,
+    ariaDescribedBy
+}: InputFieldProps) {
+    
     return (
-        <div className="left mb20 inputform">
-            <label className="left mb15">
-                <span className="left w100 mb20">{label}</span>
-                <input
-                    className   = "left pad"
-                    type        = {type}
-                    name        = {name}
-                    placeholder = {placeholder}
-                    value       = {value}
-                    onChange    = {handleChange}
-                    required
-                />
+        <div className="contact-field">
+            <label className="contact-label" htmlFor={id}>
+                {label} {required && <span className="contact-label__required">*</span>}
             </label>
+            
+            <input 
+                className="contact-input" 
+                id={id} 
+                name={name}
+                defaultValue={defaultValue}
+                type={type as "text" | "email"}
+                aria-invalid={ariaInvalid}
+                aria-describedby={ariaDescribedBy}
+            />
+            
+            {error && (
+                <span className="contact-field__error" id={`${name}-error`}>
+                    <span className="material-symbols-outlined">error</span>
+                    {error}
+                </span>
+            )}
         </div>
     );
 }
 
-export default InputForm;
+InputField.displayName = "InputField";
+
+export default InputField;
