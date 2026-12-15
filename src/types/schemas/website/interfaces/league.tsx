@@ -18,6 +18,12 @@ export interface LeagueVenueProps {
 	average        : number;
 }
 
+export interface LeagueVenueLocationProps {
+	league         : LeagueType;
+	numTournaments : number;
+	average        : number;
+}
+
 export interface LeagueTabsProps {
 	active           : LeagueTabType;
 	setActive        : (tab: LeagueTabType) => void;

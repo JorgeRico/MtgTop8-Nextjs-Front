@@ -7,7 +7,7 @@ const LeagueVenue = ({ league, numTournaments, tournaments, average }: LeagueVen
 		<div className="flex flex-col gap-space-lg">
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
 				<div className="lg:col-span-6 bg-surface-card rounded-xl p-space-md md:p-space-lg flex flex-col justify-between gap-space-md">
-					<LeagueVenueLocation league={league} numTournaments={numTournaments} tournaments={tournaments} average={average}  />
+					<LeagueVenueLocation league={league} numTournaments={numTournaments} average={average}  />
 				</div>
 				<LeagueVenueTournaments tournaments={tournaments} />
 			</div>

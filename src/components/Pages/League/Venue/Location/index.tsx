@@ -3,9 +3,9 @@ import { useTranslations } from 'next-intl';
 import CalendarMonthIcon from '@/components/Icons/CalendarMonth';
 import GroupIcon from '@/components/Icons/Group';
 import GroupsIcon from '@/components/Icons/Groups';
-import { LeagueVenueProps } from '@/types/schemas/website/interfaces/league';
+import { LeagueVenueLocationProps } from '@/types/schemas/website/interfaces/league';
 
-const LeagueVenueLocation = ({ league, numTournaments, tournaments, average }: LeagueVenueProps) => {
+const LeagueVenueLocation = ({ league, numTournaments, average }: LeagueVenueLocationProps) => {
 	const t           = useTranslations('league.detail');
 	const hasLocation = league.location != null && league.location !== '';
 
