@@ -30,10 +30,8 @@ export type LeagueStandingsType = {
 };
 
 export interface LeagueComponentProps {
-	id                 : string;
-	initialLeague      : LeagueType;
-	initialAverage     : number;
-	initialTournaments : Array<TournamentType>;
+	id            : string;
+	initialLeague : LeagueType;
 }
 
 export interface LeagueVenueLocationProps {

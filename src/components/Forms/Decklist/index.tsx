@@ -5,8 +5,7 @@ import { degrees, PDFDocument, StandardFonts, PDFFont, PDFPage } from 'pdf-lib';
 import downloadjs from "downloadjs";
 import { useTranslations } from 'next-intl';
 import { PdfItemType, PdfValuesType, PdfType, PdfCardType } from "@/types/schemas/website/pdf";
-
-import { Format, FORMATS, SAMPLE_MAINBOARD, SAMPLE_SIDEBOARD } from "../../../types/schemas/website/fakeDecklistData"
+import { Format, FORMATS, SAMPLE_MAINBOARD, SAMPLE_SIDEBOARD } from "@/fakeData/fakeDecklistData";
 
 const DeckListForm = () => {
     const [ showButton, setShowButton ]     = useState<boolean>(true);
