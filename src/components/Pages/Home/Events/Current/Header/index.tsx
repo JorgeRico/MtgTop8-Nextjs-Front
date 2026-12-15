@@ -1,10 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import useAssetPath from '@/hooks/useAssetPath';
 
 const CurrentLeaguesHeader = ({title}: {title: string}) => {
-	const t               = useTranslations('current-leagues');
-	const assetPathPrefix = '/images/home';
+	const t             = useTranslations('current-leagues');
+	const { assetPath } = useAssetPath('home');
 
     return (
         <>
@@ -14,7 +15,7 @@ const CurrentLeaguesHeader = ({title}: {title: string}) => {
                         <img
                             alt=""
                             className="current-leagues-icon-image"
-                            src={`${assetPathPrefix}/yellow_cup.png`}
+                            src={`${assetPath}/yellow_cup.png`}
                         />
                     </div>
                     <div>

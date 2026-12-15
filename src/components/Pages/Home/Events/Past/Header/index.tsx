@@ -1,9 +1,10 @@
 import Pagination from "@/components/Pages/Home/Events/Past/Pagination";
 import { useTranslations } from 'next-intl';
+import useAssetPath from '@/hooks/useAssetPath';
 
 const PastLeaguesHeader = ({title, totalPastLeagues, numItems, currentPage, setCurrentPage} : {title: string, totalPastLeagues: number, numItems: number, currentPage: number, setCurrentPage: (page: number) => void}) => {
-    const t         = useTranslations('past-leagues');
-    const assetPath = "/images/home";
+    const t             = useTranslations('past-leagues');
+    const { assetPath } = useAssetPath('home');
 
     return (
         <>

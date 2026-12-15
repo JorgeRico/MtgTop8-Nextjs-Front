@@ -48,3 +48,7 @@ export interface LeagueChampionProps {
 export interface LeagueDetailProps {
 	league : LeagueType;
 }
+
+export interface PastLeaguesComponentProps {
+	leagues: LeagueType[];
+};

@@ -3,14 +3,12 @@ import { LeagueType } from '@/types/schemas/database/league';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
+import useAssetPath from '@/hooks/useAssetPath';
+import { LeagueDetailProps } from '@/types/schemas/website/interfaces/league';
 
-type CurrentLeagueComponentProps = {
-	league: LeagueType;
-};
-
-const CurrentComponent = ({league}: CurrentLeagueComponentProps) => {
+const CurrentComponent = ({league}: LeagueDetailProps) => {
 	const t                            = useTranslations('league');
-	const assetPathPrefix              = '/images/home';
+	const { assetPath }                = useAssetPath('home');
 	const router                       = useRouter();
 	const [isPending, startTransition] = useTransition();
 
@@ -25,7 +23,7 @@ const CurrentComponent = ({league}: CurrentLeagueComponentProps) => {
 			<div className="flex w-full flex-col gap-4">
 				<div className="flex w-full items-start justify-between gap-3">
 					<div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-container">
-						<img alt="" src={`${assetPathPrefix}/medal.png`} />
+						<img alt="" src={`${assetPath}/medal.png`} />
 					</div>
 
 					<div className="flex flex-wrap items-center justify-end gap-1.5">
@@ -70,14 +68,14 @@ const CurrentComponent = ({league}: CurrentLeagueComponentProps) => {
 						</p>
 					</div>
 					<button
-						aria-busy={isPending}
-						className="group cursor-pointer flex shrink-0 items-center gap-1 rounded-lg bg-primary-container px-4 py-2 font-inter-semibold text-sm leading-5 tracking-0-14 text-white shadow-hairline transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach disabled:opacity-80"
-						disabled={isPending}
-						onClick={() => handlOnClick(league)}
-						type="button"
+						aria-busy = {isPending}
+						className = "group cursor-pointer flex shrink-0 items-center gap-1 rounded-lg bg-primary-container px-4 py-2 font-inter-semibold text-sm leading-5 tracking-0-14 text-white shadow-hairline transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach disabled:opacity-80"
+						disabled  = {isPending}
+						onClick   = {() => handlOnClick(league)}
+						type      = "button"
 					>
 						{isPending ? <ButtonSpinner /> : t('View league')}
-						<img src={`${assetPathPrefix}/full_arrow_forward.png`} alt="" />
+						<img src={`${assetPath}/full_arrow_forward.png`} alt="" />
 					</button>
 				</div>
 			</div>

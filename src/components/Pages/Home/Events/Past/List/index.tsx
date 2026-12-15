@@ -5,14 +5,12 @@ import { LeagueType } from '@/types/schemas/database/league';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
-
-type PastLeaguesComponentProps = {
-	leagues: LeagueType[];
-};
+import useAssetPath from '@/hooks/useAssetPath';
+import { PastLeaguesComponentProps } from '@/types/schemas/website/interfaces/league';
 
 export default function PastLeagues({leagues}: PastLeaguesComponentProps) {
 	const t                                     = useTranslations('past-leagues');
-	const assetPath                             = '/images/home';
+	const { assetPath }                         = useAssetPath('home');
 	const router                                = useRouter();
 	const [isPending, startTransition]          = useTransition();
 	const [pendingLeagueId, setPendingLeagueId] = useState<string | null>(null);
@@ -60,19 +58,19 @@ export default function PastLeagues({leagues}: PastLeaguesComponentProps) {
 
 							<div className="card-actions">
 								<button
-									className="secondary-action cursor-pointer"
-									type="button"
-									onClick={() => handlOnClick(league)}
+									className = "secondary-action cursor-pointer"
+									type      = "button"
+									onClick   = {() => handlOnClick(league)}
 								>
 									<img src={`${assetPath}/list.png`} alt="" />
 									{t('Top 8 Decks')}
 								</button>
 								<button
-									aria-busy={isPending && pendingLeagueId === league.id}
-									className="primary-action cursor-pointer"
-									disabled={isPending && pendingLeagueId === league.id}
-									type="button"
-									onClick={() => handleViewLeague(league)}
+									aria-busy = {isPending && pendingLeagueId === league.id}
+									className = "primary-action cursor-pointer"
+									disabled  = {isPending && pendingLeagueId === league.id}
+									type      = "button"
+									onClick   = {() => handleViewLeague(league)}
 								>
 									{isPending && pendingLeagueId === league.id ? (
 										<ButtonSpinner />

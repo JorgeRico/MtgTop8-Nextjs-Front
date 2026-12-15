@@ -1,8 +1,9 @@
 import { useTranslations } from 'next-intl';
+import useAssetPath from '@/hooks/useAssetPath';
 
 const PastEventsFooter = () => {
-    const t         = useTranslations('past-leagues');
-    const assetPath = "/images/home";
+    const t             = useTranslations('past-leagues');
+    const { assetPath } = useAssetPath('home');
     
     return (
         <>
