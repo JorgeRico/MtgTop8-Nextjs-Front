@@ -5,8 +5,7 @@ import languages from "@/types/server/languages";
 
 export default async function Language() {
     const cookieStore = await cookies();
-
-    const localeCode = cookieStore.get("locale")?.value ?? "en";
+    const localeCode  = cookieStore.get("locale")?.value ?? "en";
 
     const currentLocale =
         languages.find((lang) => lang.code === localeCode) ??
@@ -19,16 +18,16 @@ export default async function Language() {
         const store = await cookies();
 
         store.set("locale", locale, {
-            path: "/",
-            sameSite: "lax",
-            maxAge: 60 * 60 * 24 * 365,
+            path     : "/",
+            sameSite : "lax",
+            maxAge   : 60 * 60 * 24 * 365,
         });
     }
 
     return (
         <LanguageMenu
-            currentLocale={currentLocale}
-            onLanguageChange={changeLocaleAction}
+            currentLocale    = {currentLocale}
+            onLanguageChange = {changeLocaleAction}
         />
     );
 }

@@ -1,29 +1,19 @@
 'use client';
 
-import {useEffect, useRef, useState, useTransition} from 'react';
-import {useRouter} from 'next/navigation';
-
+import { useEffect, useRef, useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import ChevronDownIcon from '@/components/Icons/ChevronDown';
 import GlobeIcon from '@/components/Icons/Globe';
 import languages from '@/types/server/languages';
-
-interface Locale {
-	code: string;
-	name: string;
-}
-
-type Props = {
-	currentLocale: Locale;
-	onLanguageChange: (locale: string) => Promise<void>;
-};
+import { Locale, Props } from '@/types/interfaces/language';
 
 function LanguageMenu({currentLocale, onLanguageChange}: Props) {
-	const [isOpen, setIsOpen] = useState(false);
-	const [language, setLanguage] = useState<Locale>(currentLocale);
-	const [isPending, startTransition] = useTransition();
+	const [ isOpen, setIsOpen ]          = useState(false);
+	const [ language, setLanguage ]      = useState<Locale>(currentLocale);
+	const [ isPending, startTransition ] = useTransition();
 
 	const menuRef = useRef<HTMLDivElement>(null);
-	const router = useRouter();
+	const router  = useRouter();
 
 	useEffect(() => {
 		setLanguage(currentLocale);
@@ -73,12 +63,12 @@ function LanguageMenu({currentLocale, onLanguageChange}: Props) {
 	return (
 		<div ref={menuRef} className="relative shrink-0">
 			<button
-				type="button"
-				aria-haspopup="listbox"
-				aria-expanded={isOpen}
-				disabled={isPending}
-				onClick={() => setIsOpen((open) => !open)}
-				className="flex items-center gap-1.5 rounded bg-surface-card px-2.5 py-3 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+				type          = "button"
+				aria-haspopup = "listbox"
+				aria-expanded = {isOpen}
+				disabled      = {isPending}
+				onClick       = {() => setIsOpen((open) => !open)}
+				className     = "flex items-center gap-1.5 rounded bg-surface-card px-2.5 py-3 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
 			>
 				<GlobeIcon className="size-flag" />
 
@@ -95,19 +85,19 @@ function LanguageMenu({currentLocale, onLanguageChange}: Props) {
 
 			{isOpen && (
 				<div
-					role="listbox"
-					aria-label="Choose language"
-					aria-busy={isPending}
-					className="absolute right-0 top-dropdown z-10 min-w-full overflow-hidden rounded border border-white/5 bg-surface-card py-1 shadow-xl"
+					role       = "listbox"
+					aria-label = "Choose language"
+					aria-busy  = {isPending}
+					className  = "absolute right-0 top-dropdown z-10 min-w-full overflow-hidden rounded border border-white/5 bg-surface-card py-1 shadow-xl"
 				>
 					{languages.map((lang) => (
 						<button
-							key={lang.code}
-							type="button"
-							role="option"
-							aria-selected={language.code === lang.code}
-							onClick={() => handleLanguageChange(lang.code)}
-							className="font-interface block w-full px-3 py-1.5 text-center text-size-11 font-bold tracking-0-55 uppercase text-slate-400 hover:bg-surface-elevated hover:text-slate-50 focus:bg-surface-elevated focus:text-slate-50 focus:outline-none"
+							key           = {lang.code}
+							type          = "button"
+							role          = "option"
+							aria-selected = {language.code === lang.code}
+							onClick       = {() => handleLanguageChange(lang.code)}
+							className     = "font-interface block w-full px-3 py-1.5 text-center text-size-11 font-bold tracking-0-55 uppercase text-slate-400 hover:bg-surface-elevated hover:text-slate-50 focus:bg-surface-elevated focus:text-slate-50 focus:outline-none"
 						>
 							{lang.code}
 						</button>
