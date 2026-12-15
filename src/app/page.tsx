@@ -1,4 +1,4 @@
-import HomeComponent from "@/components/Home";
+import HomeComponent from "@/components/Pages/Home";
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { seo_tags } from '@/components/Seo';

@@ -6,7 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import { seo_tags } from '@/components/Seo';
 import { baseUrl } from '@/types/server/baseUrl';
 import { TournamentType } from '@/types/schemas/database/tournament';
-import TournamentDetail from '@/components/Tournament';
+import TournamentDetail from '@/components/Pages/Tournament';
 
 interface MetadataProps {
   	params : Promise<{locale: string; id: string}>;

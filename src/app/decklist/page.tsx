@@ -1,4 +1,4 @@
-import DecklistComponent from "@/components/Decklist";
+import DecklistComponent from "@/components/Pages/Decklist";
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { seo_tags } from '@/components/Seo';

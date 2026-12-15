@@ -1,7 +1,7 @@
 import { seo_tags } from '@/components/Seo';
 import { getTranslations } from 'next-intl/server';
 import { baseUrl } from '@/types/server/baseUrl';
-import ContactClient from '@/components/Contact';
+import ContactClient from '@/components/Pages/Contact';
 
 interface MetadataProps {
     params: Promise<{ locale: string }>
