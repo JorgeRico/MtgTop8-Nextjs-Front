@@ -6,13 +6,13 @@ import BarChartIcon from '@/components/Icons/BarChart';
 import LeaderboardIcon from '@/components/Icons/Leaderboard';
 import MapIcon from '@/components/Icons/Map';
 import TrophyIcon from '@/components/Icons/Trophy';
-import { leagueTabs, LeagueTabType } from '@/types/schemas/website/league';
+import { leagueTabs, LeagueTabType } from '@/types/schemas/website/constants/league';
 import LeagueVenue from '@/components/Pages/League/Venue';
 import StatsPanel from '@/components/Layout/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
 import LeagueStandings from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';
-import { LeagueTabsProps } from '@/types/schemas/website/league';
+import { LeagueTabsProps } from '@/types/schemas/website/interfaces/league';
 
 const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average }: LeagueTabsProps) => {
 	const t         = useTranslations('league.detail');
@@ -104,9 +104,10 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 
                 {active === leagueTabs.VENUE && (
                     <LeagueVenue 
-						league      = {league} 
-						tournaments = {tournaments} 
-						average = {average}
+						league         = {league} 
+						numTournaments = {tournaments.length}
+						tournaments    = {tournaments} 
+						average        = {average}
 					/>
                 )}
             </div>

@@ -10,11 +10,12 @@ import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import endpoints from '@/types/server/endpoints';
 import { AveragePlayersLeague } from '@/types/schemas/database/league';
 import { TournamentType } from '@/types/schemas/database/tournament';
-import { leagueTabs, LeagueTabType, LeagueComponentProps } from '@/types/schemas/website/league';
+import { LeagueComponentProps } from '@/types/schemas/website/interfaces/league';
+import { leagueTabs, LeagueTabType } from '@/types/schemas/website/constants/league';
 
 const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const params                                    = useParams<{id: string}>();
-	const currentId                                 = params.id || id;
+	const currentId                                 = id;
 	const [ average, setAverage ]                   = useState<number>(0);
 	const [ tournaments, setTournaments ]           = useState<Array<TournamentType>>([]);
 	const [ activeTab, setActiveTab ]               = useState<LeagueTabType>(leagueTabs.VENUE);

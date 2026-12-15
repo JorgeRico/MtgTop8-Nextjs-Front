@@ -1,43 +1,10 @@
 import { LeagueType } from '@/types/schemas/database/league';
 import { TournamentType } from '@/types/schemas/database/tournament';
-
-export const leagueTabs = {
-	TOURNAMENTS : 'tournaments',
-	STANDINGS   : 'standings',
-	STATS       : 'stats',
-	VENUE       : 'venue'
-} as const;
-
-export type LeagueTabType = (typeof leagueTabs)[keyof typeof leagueTabs];
-
-export type LeagueStandingType = {
-	name   : string;
-	stages : number;
-	deck   : string;
-	points : number;
-	wins   : number;
-};
-
-export type LeagueChampionType = {
-	name : string;
-	deck : string;
-};
-
-export type LeagueStandingsType = {
-	standings : Array<LeagueStandingType>;
-	champions : Record<number, LeagueChampionType>;
-	isLoading : boolean;
-};
+import { LeagueTabType, LeagueChampionType } from "@/types/schemas/website/constants/league";
 
 export interface LeagueComponentProps {
 	id            : string;
 	initialLeague : LeagueType;
-}
-
-export interface LeagueVenueLocationProps {
-    league         : LeagueType;
-    numTournaments : number;
-	average        : number;
 }
 
 export interface LeagueVenueTournamentProps {
@@ -45,9 +12,10 @@ export interface LeagueVenueTournamentProps {
 }
 
 export interface LeagueVenueProps {
-	league      : LeagueType;
-	tournaments : TournamentType[];
-	average     : number;
+	league         : LeagueType;
+	numTournaments : number;
+	tournaments    : TournamentType[];
+	average        : number;
 }
 
 export interface LeagueTabsProps {
