@@ -8,8 +8,8 @@ import ContactSuccessToast from '@/components/Pages/Contact/SuccessToast';
 import useContactForm from '@/hooks/useContactForm';
 
 const ContactForm = () => {
-	const t = useTranslations('contact');
-	const {errors, fieldProps, handleSubmit, isSuccessVisible} = useContactForm();
+	const t                                                      = useTranslations('contact');
+	const { errors, fieldProps, handleSubmit, isSuccessVisible } = useContactForm();
 
 	return (
 		<div className="contact-card">
