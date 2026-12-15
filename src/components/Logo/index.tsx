@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import "./modules.css";
+import "@/app/styles/logo.css";
 
 const Logo = () => {
     const t = useTranslations('alt-tags');

@@ -1,10 +1,6 @@
 'use client';
 
-import  { HeroInfoBadge, toneClassNames } from '@/types/schemas/website/badge';
-
-interface HeroInfoProps {
-    badges : HeroInfoBadge[];
-}
+import  { HeroInfoProps, toneClassNames } from '@/types/schemas/website/badge';
 
 const HeroBadges = ({ badges }: HeroInfoProps) => (
     <div className="flex flex-wrap items-center gap-2">
