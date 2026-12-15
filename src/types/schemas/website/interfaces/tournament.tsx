@@ -1,13 +1,7 @@
 import { CardType } from '@/types/schemas/database/card';
 import { TournamentType } from '@/types/schemas/database/tournament';
 import { PlayerType } from '@/types/schemas/database/player';
-
-export const tournamentTabs = {
-	TOP8  : 'top8',
-	STATS : 'stats'
-} as const;
-
-export type TournamentTabType = (typeof tournamentTabs)[keyof typeof tournamentTabs];
+import { TournamentTabType } from "@/types/schemas/website/constants/tournament"
 
 export interface TournamentTabsProps {
 	active    : TournamentTabType;
