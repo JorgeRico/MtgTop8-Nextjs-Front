@@ -1,23 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import endpoints from '@/types/server/endpoints';
 import { PlayerType } from '@/types/schemas/database/player';
-import { TournamentType } from '@/types/schemas/database/tournament';
 import BreadCrumbItem from '@/components/Pages/Tournament/Breadcrumb';
 import Rulebook from '@/components/Layout/Footer/Rulebook';
 import StatsPanel from '@/components/Layout/Stats';
 import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';
-import { tournamentTabs, TournamentTabType, TournamentDetailProps } from '@/types/schemas/website/tournament';
+import { tournamentTabs, TournamentTabType, TournamentDetailProps } from '@/types/schemas/website/pages/tournament';
 
-const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
-	const params                                = useParams<{id: string}>();
-	const currentId                             = params.id || id;
-	const [ tournament, setTournament ]         = useState<TournamentType>(initialTournament);
+const TournamentDetail = ({currentId, tournament}: TournamentDetailProps) => {
 	const [ players, setPlayers ]               = useState<PlayerType[]>([]);
 	const [ playersLoading, setPlayersLoading ] = useState(true);
 	const [ playersLoaded, setPlayersLoaded ]   = useState(false);
@@ -30,16 +25,8 @@ const TournamentDetail = ({id, initialTournament}: TournamentDetailProps) => {
 
 		async function apiCall(): Promise<void> {
 			try {
-				const [tournamentResponse, playersResponse] = await Promise.all([
-					getAxiosEndpoint<TournamentType>(
-						replaceUrlIdParam(endpoints.API_TOURNAMENT_DATA, currentId)
-					),
-					getAxiosEndpoint<PlayerType[]>(
-						replaceUrlIdParam(endpoints.API_TOURNAMENT_PLAYERS, currentId)
-					)
-				]);
+				const playersResponse = await getAxiosEndpoint<PlayerType[]>(replaceUrlIdParam(endpoints.API_TOURNAMENT_PLAYERS, currentId));
 
-				setTournament(tournamentResponse.data);
 				setPlayers(playersResponse.data);
 				setPlayersLoaded(true);
 			} catch (err) {

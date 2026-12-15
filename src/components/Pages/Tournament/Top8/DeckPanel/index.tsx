@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import Decklist from '@/components/Pages/Tournament/Decklist';
-import { DeckPanelProps } from '@/types/schemas/website/tournament';
+import { DeckPanelProps } from '@/types/schemas/website/pages/tournament';
 
 const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckPanelProps) => {
 	const t = useTranslations('tournaments.detail');

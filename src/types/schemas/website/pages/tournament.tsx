@@ -15,8 +15,8 @@ export interface TournamentTabsProps {
 }
 
 export interface TournamentDetailProps {
-	id                : string;
-	initialTournament : TournamentType;
+	currentId  : string;
+	tournament : TournamentType;
 }
 
 export interface TournamentTop8Props {

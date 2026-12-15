@@ -27,5 +27,5 @@ export default async function TournamentPage({ params }: { params: Promise<{loca
 	const {id} = await params;
 	const tournament = await getTournament(id);
 
-	return <TournamentDetail id={id} initialTournament={tournament} />;
+	return <TournamentDetail currentId={id} tournament={tournament} />;
 }

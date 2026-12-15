@@ -5,7 +5,7 @@ import ChampionSummary from '@/components/Pages/Tournament/Top8/ChampionSummary'
 import PlayersList from '@/components/Pages/Tournament/Top8/PlayersList';
 import useDeckExport from '@/hooks/useDeckExport';
 import useTournamentDeck from '@/hooks/useTournamentDeck';
-import { TournamentTop8Props } from '@/types/schemas/website/tournament';
+import { TournamentTop8Props } from '@/types/schemas/website/pages/tournament';
 
 const TournamentTop8 = ({ hasLoaded, isLoading, players, tournament }: TournamentTop8Props) => {
 	const top8           = useMemo(() => [...players].sort((a, b) => a.position - b.position).slice(0, 8), [players]);

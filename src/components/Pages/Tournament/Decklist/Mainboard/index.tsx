@@ -8,7 +8,7 @@ import StatsPanelModal from '@/components/Layout/Stats/Data/Modal';
 import { DecklistProps, DeckSectionData } from '@/types/schemas/website/deck';
 import statsTypes from '@/types/server/stats-types';
 
-const Decklist = ({cards}: DecklistProps) => {
+const DecklistMainboard = ({cards}: DecklistProps) => {
 	const t                           = useTranslations('deck');
 	const [ cardModal, setCardModal ] = useState<{ src: string; name: string; } | null>(null);
 
@@ -71,4 +71,4 @@ const Decklist = ({cards}: DecklistProps) => {
 	);
 };
 
-export default Decklist;
+export default DecklistMainboard;

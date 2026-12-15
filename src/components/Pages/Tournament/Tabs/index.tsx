@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import BarChartIcon from '@/components/Icons/BarChart';
 import LeaderboardIcon from '@/components/Icons/Leaderboard';
-import { tournamentTabs, TournamentTabType, TournamentTabsProps } from '@/types/schemas/website/tournament';
+import { tournamentTabs, TournamentTabType, TournamentTabsProps } from '@/types/schemas/website/pages/tournament';
 
 const TournamentTabs = ({active, setActive}: TournamentTabsProps) => {
 	const t = useTranslations('tournaments.detail');

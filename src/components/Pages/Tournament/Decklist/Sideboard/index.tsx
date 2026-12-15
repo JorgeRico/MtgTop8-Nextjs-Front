@@ -7,7 +7,7 @@ import DeckSection from '@/components/Pages/Tournament/Decklist/DeckSection';
 import StatsPanelModal from '@/components/Layout/Stats/Data/Modal';
 import { DecklistProps, DeckSectionData } from '@/types/schemas/website/deck';
 
-const Decklist = ({cards}: DecklistProps) => {
+const DecklistSideboard = ({cards}: DecklistProps) => {
 	const t                           = useTranslations('deck');
 	const [ cardModal, setCardModal ] = useState<{ src: string; name: string; } | null>(null);
 
@@ -37,4 +37,4 @@ const Decklist = ({cards}: DecklistProps) => {
 	);
 };
 
-export default Decklist;
+export default DecklistSideboard;

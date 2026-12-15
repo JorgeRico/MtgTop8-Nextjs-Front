@@ -2,13 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 import endpoints from '@/types/server/endpoints';
-import { TournamentType } from '@/types/schemas/database/tournament';
+import { TournamentDetailProps } from '@/types/schemas/website/pages/tournament';
 import Breadcrumb from '@/components/Layout/Breadcrumb';
-
-interface TournamentDetailProps {
-	currentId  : string;
-	tournament : TournamentType;
-}
 
 const TournamentBreadcrumb = ({currentId, tournament}: TournamentDetailProps) => {
 	const tHeader  = useTranslations('header');
