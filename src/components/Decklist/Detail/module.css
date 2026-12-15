@@ -1,9 +1,0 @@
-.deck-detail-stats {
-  position: relative;
-  width: 100vw;
-  min-height: calc(100dvh - 16rem);
-  margin-left: calc(50% - 50vw);
-  color: var(--on-surface);
-  background: var(--surface);
-  font-family: 'Inter', sans-serif;
-}

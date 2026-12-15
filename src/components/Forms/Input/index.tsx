@@ -1,58 +1,57 @@
-import { HTMLInputTypeAttribute } from "react";
-// import "@/components/Forms/modules.css";
-interface InputFieldProps {
-    label: string;
-    required?: boolean;
-    error?: string;
-    type?: HTMLInputTypeAttribute;
-    placeholder?: string;
-    id?: string;
-    name?: string;
-    defaultValue?: string;
-    className?: string;
-    ariaInvalid?: boolean;
-    ariaDescribedBy?: string;
-    rows?: number;
+import {InputHTMLAttributes, ReactNode} from 'react';
+
+interface InputFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
+	label?              : ReactNode;
+	error?              : string;
+	containerClassName? : string;
+	labelClassName?     : string;
+	inputClassName?     : string;
+	wrapperClassName?   : string;
+	leadingIcon?        : ReactNode;
+	className?          : string;
 }
 
-function InputField({ 
-    label, 
-    required, 
-    error, 
-    type,
-    id, 
-    name, 
-    defaultValue,
-    ariaInvalid,
-    ariaDescribedBy
-}: InputFieldProps) {
-    
-    return (
-        <div className="contact-field">
-            <label className="contact-label" htmlFor={id}>
-                {label} {required && <span className="contact-label__required">*</span>}
-            </label>
-            
-            <input 
-                className="contact-input" 
-                id={id} 
-                name={name}
-                defaultValue={defaultValue}
-                type={type as "text" | "email"}
-                aria-invalid={ariaInvalid}
-                aria-describedby={ariaDescribedBy}
-            />
-            
-            {error && (
-                <span className="contact-field__error" id={`${name}-error`}>
-                    <span className="material-symbols-outlined">error</span>
-                    {error}
-                </span>
-            )}
-        </div>
-    );
+function InputField({ label, required, error, containerClassName = 'contact-field', labelClassName = 'contact-label', inputClassName = 'contact-input', wrapperClassName, leadingIcon, className, id, name, ...props }: InputFieldProps) {
+	const describedBy = error && name ? `${name}-error` : props['aria-describedby'];
+	const input = (
+		<input
+			{...props}
+			aria-describedby = {describedBy}
+			className        = {`${inputClassName}${className ? ` ${className}` : ''}`}
+			id               = {id}
+			name             = {name}
+			required         = {required}
+		/>
+	);
+
+	return (
+		<div className={containerClassName}>
+			{label !== undefined && (
+				<label className={labelClassName} htmlFor={id}>
+					{label}{' '}
+					{required && <span className="contact-label__required">*</span>}
+				</label>
+			)}
+
+			{leadingIcon || wrapperClassName ? (
+				<div className={wrapperClassName ?? 'relative flex items-center'}>
+					{leadingIcon}
+					{input}
+				</div>
+			) : (
+				input
+			)}
+
+			{error && (
+				<span className="contact-field__error" id={name ? `${name}-error` : undefined}>
+					<span className="material-symbols-outlined">error</span>
+					{error}
+				</span>
+			)}
+		</div>
+	);
 }
 
-InputField.displayName = "InputField";
+InputField.displayName = 'InputField';
 
 export default InputField;

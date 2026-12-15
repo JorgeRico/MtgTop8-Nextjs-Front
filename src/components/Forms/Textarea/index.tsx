@@ -1,59 +1,57 @@
-import { HTMLInputTypeAttribute } from "react";
+import { ReactNode, TextareaHTMLAttributes } from 'react';
 
-interface InputFieldProps {
-    label: string;
-    required?: boolean;
-    error?: string;
-    type?: HTMLInputTypeAttribute;
-    placeholder?: string;
-    id?: string;
-    name?: string;
-    defaultValue?: string;
-    className?: string;
-    ariaInvalid?: boolean;
-    ariaDescribedBy?: string;
-    rows?: number;
+interface TextAreaFieldProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'> {
+	label?              : ReactNode;
+	error?              : string;
+	containerClassName? : string;
+	labelClassName?     : string;
+	textareaClassName?  : string;
+	wrapperClassName?   : string;
+	className?          : string;
 }
 
-function InputField({ 
-    label, 
-    required, 
-    error,
-    id, 
-    name, 
-    defaultValue,
-    ariaInvalid,
-    ariaDescribedBy,
-    rows
-}: InputFieldProps) {    
-    return (
-        <div className="contact-field">
-            <label className="contact-label" htmlFor={id}>
-                {label} {required && <span className="contact-label__required">*</span>}
-            </label>
-            
-            {/* Render textarea for textarea type, input otherwise */}
-            <textarea 
-                className="contact-input" 
-                id={id} 
-                name={name}
-                defaultValue={defaultValue}
-                rows={rows || 5}
-                aria-invalid={ariaInvalid}
-                aria-describedby={ariaDescribedBy}
-            />
-        
-            
-            {error && (
-                <span className="contact-field__error" id={`${name}-error`}>
-                    <span className="material-symbols-outlined">error</span>
-                    {error}
-                </span>
-            )}
-        </div>
-    );
+function TextAreaField({ label, required, error, containerClassName = 'contact-field', labelClassName = 'contact-label', textareaClassName = 'contact-input', wrapperClassName, className, id, name, rows = 5, ...props }: TextAreaFieldProps) {
+	const describedBy = error && name ? `${name}-error` : props['aria-describedby'];
+	const textarea = (
+		<textarea
+			{...props}
+			aria-describedby = {describedBy}
+			className        = {`${textareaClassName}${className ? ` ${className}` : ''}`}
+			id               = {id}
+			name             = {name}
+			required         = {required}
+			rows             = {rows}
+		/>
+	);
+
+	return (
+		<div className={containerClassName}>
+			{label !== undefined && (
+				<label className={labelClassName} htmlFor={id}>
+					{label}{' '}
+					{required && <span className="contact-label__required">*</span>}
+				</label>
+			)}
+
+			{wrapperClassName ? (
+				<div className={wrapperClassName}>{textarea}</div>
+			) : (
+				textarea
+			)}
+
+			{error && (
+				<span
+					className="contact-field__error"
+					id={name ? `${name}-error` : undefined}
+				>
+					<span className="material-symbols-outlined">error</span>
+					{error}
+				</span>
+			)}
+		</div>
+	);
 }
 
-InputField.displayName = "InputField";
+TextAreaField.displayName = 'TextAreaField';
 
-export default InputField;
+export default TextAreaField;

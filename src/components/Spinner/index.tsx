@@ -1,15 +1,15 @@
 import SpinnerIcon from '@/components/Icons/Spinner';
-import './module.css';
+import '@/app/styles/spinner.css';
 
 interface SpinnerProps {
-  label: string;
+	label: string;
 }
 
 export default function Spinner({label}: SpinnerProps) {
-  return (
-    <div className="common-spinner" role="status" aria-live="polite">
-      <SpinnerIcon />
-      <span>{label}</span>
-    </div>
-  );
+	return (
+		<div className="common-spinner" role="status" aria-live="polite">
+			<SpinnerIcon />
+			<span>{label}</span>
+		</div>
+	);
 }
