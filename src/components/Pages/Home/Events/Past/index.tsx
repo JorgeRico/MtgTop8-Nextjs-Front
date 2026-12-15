@@ -5,7 +5,7 @@ import endpoints from "@/types/server/endpoints";
 import { useState, useEffect } from "react";
 import { getAxiosEndpoint, addUrlPaginationParams } from '@/hooks/useApi';
 import { useTranslations } from 'next-intl';
-import { LeagueType, PastLeagues } from "@/types/schemas/database/league";
+import { LeagueType, PastLeagues } from "@/types/schemas/league";
 import { AxiosResponse } from 'axios';
 import Spinner from '@/components/Spinner';
 import PastEventsFooter from '@/components/Pages/Home/Events/Past/Footer';

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import endpoints from '@/types/server/endpoints';
-import { PlayerType } from '@/types/schemas/database/player';
+import { PlayerType } from '@/types/schemas/player';
 import BreadCrumbItem from '@/components/Pages/Tournament/Breadcrumb';
 import Rulebook from '@/components/Layout/Footer/Rulebook';
 import StatsPanel from '@/components/Layout/Stats';

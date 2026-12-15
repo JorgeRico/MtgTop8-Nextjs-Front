@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { LeagueType } from '@/types/schemas/database/league';
+import { LeagueType } from '@/types/schemas/league';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';

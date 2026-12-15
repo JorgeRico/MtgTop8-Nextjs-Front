@@ -8,8 +8,8 @@ import Tabs from '@/components/Pages/League/Tabs';
 import Rulebook from '@/components/Layout/Footer/Rulebook';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import endpoints from '@/types/server/endpoints';
-import { AveragePlayersLeague } from '@/types/schemas/database/league';
-import { TournamentType } from '@/types/schemas/database/tournament';
+import { AveragePlayersLeague } from '@/types/schemas/league';
+import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueComponentProps } from '@/types/interfaces/league';
 import { leagueTabs, LeagueTabType } from '@/types/constants/league';
 

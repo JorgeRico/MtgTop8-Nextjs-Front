@@ -1,4 +1,4 @@
-import { StatsCardTotal } from '@/types/schemas/database/stats';
+import { StatsCardTotal } from '@/types/schemas/stats';
 import { StatsSectionId } from '@/types/constants/stats';
 
 export interface StatSectionConfig {

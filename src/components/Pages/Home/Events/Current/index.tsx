@@ -4,7 +4,7 @@ import endpoints from '@/types/server/endpoints';
 import { useState, useEffect } from 'react';
 import { getAxiosEndpoint } from '@/hooks/useApi';
 import { useTranslations } from 'next-intl';
-import { LeagueType } from '@/types/schemas/database/league';
+import { LeagueType } from '@/types/schemas/league';
 import { AxiosResponse } from 'axios';
 import CurrentComponent from '@/components/Pages/Home/Events/Current/List';
 import Spinner from '@/components/Spinner';

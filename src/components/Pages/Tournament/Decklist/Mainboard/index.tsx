@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CardType } from '@/types/schemas/database/card';
+import { CardType } from '@/types/schemas/card';
 import DeckSection from '@/components/Pages/Tournament/Decklist/DeckSection';
 import StatsPanelModal from '@/components/Layout/Stats/Data/Modal';
 import { DecklistProps, DeckSectionData } from '@/types/interfaces/deck';

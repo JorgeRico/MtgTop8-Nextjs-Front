@@ -3,7 +3,7 @@ import endpoints from '@/types/server/endpoints';
 import { replaceUrlIdParam } from '@/hooks/useApi';
 import type { Metadata } from 'next';
 import { getEntityMetadata } from '@/components/Seo';
-import { TournamentType } from '@/types/schemas/database/tournament';
+import { TournamentType } from '@/types/schemas/tournament';
 import TournamentDetail from '@/components/Pages/Tournament';
 
 const getTournament = cache(async (id: string): Promise<TournamentType> => {

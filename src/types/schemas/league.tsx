@@ -1,4 +1,4 @@
-import { TournamentType } from "@/types/schemas/database/tournament";
+import { TournamentType } from "@/types/schemas/tournament";
 
 export type LeagueType = {
     id             : string;

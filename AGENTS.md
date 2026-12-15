@@ -58,8 +58,7 @@ front/
 ### 1. TypeScript
 - `strict: true`, `strictNullChecks: true` in `tsconfig.json`.
 - Path alias `@/*` maps to `./src/*`.
-- Import types from `src/types/schemas/database/*` and `src/types/schemas/website/*`.
-- Declare interfaces for component props (`React.FC<PropsType>`).
+- Import types from `src/types/schemas/*`.
 - Run `npx tsc --noEmit` before pushing; type errors must be zero.
 
 ### 2. Data fetching

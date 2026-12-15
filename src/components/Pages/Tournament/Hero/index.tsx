@@ -3,7 +3,7 @@
 import Hero from '@/components/Layout/Hero';
 import { HeroInfoBadge } from '@/types/interfaces/badge';
 import { getFormat } from '@/hooks/useCommon';
-import { TournamentType } from '@/types/schemas/database/tournament';
+import { TournamentType } from '@/types/schemas/tournament';
 
 interface TournamentDetailHeroProps {
 	currentId  : string;

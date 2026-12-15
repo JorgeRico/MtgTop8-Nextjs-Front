@@ -1,4 +1,4 @@
-import { CardType } from '@/types/schemas/database/card';
+import { CardType } from '@/types/schemas/card';
 
 export interface DeckSectionData {
 	id    : string;

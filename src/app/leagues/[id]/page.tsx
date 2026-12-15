@@ -4,7 +4,7 @@ import { replaceUrlIdParam } from '@/hooks/useApi';
 import type { Metadata } from 'next';
 import LeagueComponent from '@/components/Pages/League';
 import { getEntityMetadata } from '@/components/Seo';
-import { LeagueType } from '@/types/schemas/database/league';
+import { LeagueType } from '@/types/schemas/league';
 
 const getLeague = cache(async (id: string): Promise<LeagueType> => {
 	const res = await fetch(replaceUrlIdParam(endpoints.API_LEAGUE_ID, id));

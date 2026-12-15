@@ -3,8 +3,8 @@
 import { useRef, useState } from 'react';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import endpoints from '@/types/server/endpoints';
-import { CardType } from '@/types/schemas/database/card';
-import { PlayerType } from '@/types/schemas/database/player';
+import { CardType } from '@/types/schemas/card';
+import { PlayerType } from '@/types/schemas/player';
 
 export interface UseTournamentDeckResult {
 	cards     : CardType[];

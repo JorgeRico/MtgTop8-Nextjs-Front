@@ -1,5 +1,5 @@
-import { LeagueType } from '@/types/schemas/database/league';
-import { TournamentType } from '@/types/schemas/database/tournament';
+import { LeagueType } from '@/types/schemas/league';
+import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueTabType, LeagueChampionType, LeagueStandingType } from "@/types/constants/league";
 
 export interface LeagueComponentProps {

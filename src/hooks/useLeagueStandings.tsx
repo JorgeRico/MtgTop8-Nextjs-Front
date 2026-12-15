@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { AxiosResponse } from 'axios';
 import endpoints from '@/types/server/endpoints';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
-import { PlayerType } from '@/types/schemas/database/player';
-import { TournamentType } from '@/types/schemas/database/tournament';
+import { PlayerType } from '@/types/schemas/player';
+import { TournamentType } from '@/types/schemas/tournament';
 import { UseLeagueStandingsType, ExtendedStandingType } from '@/types/interfaces/league';
 import { LeagueChampionType, LeagueStandingType } from '@/types/constants/league';
 
