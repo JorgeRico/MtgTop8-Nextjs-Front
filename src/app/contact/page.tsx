@@ -1,22 +1,11 @@
-import { seo_tags } from '@/components/Seo';
-import { getTranslations } from 'next-intl/server';
-import { baseUrl } from '@/types/server/baseUrl';
+import type { Metadata } from 'next';
+import { getPageMetadata } from '@/components/Seo';
 import ContactClient from '@/components/Pages/Contact';
 
-interface MetadataProps {
-    params: Promise<{ locale: string }>
-}
-
-export async function generateMetadata({params,}: MetadataProps) {
-    const { locale }  = await params;
-    const t           = await getTranslations({ locale, namespace: 'contact' });
-    const url         = `${baseUrl}/contact`;
-    const title       = t('title');
-    const description = t('description');
-
-    return seo_tags(title, description, url);
+export async function generateMetadata(props: { params: Promise<{locale: string}>; }): Promise<Metadata> {
+  return getPageMetadata(props, {namespace: 'contact', path: '/contact'});
 }
 
 export default function Contact() {
-    return <ContactClient />;
+  	return <ContactClient />;
 }

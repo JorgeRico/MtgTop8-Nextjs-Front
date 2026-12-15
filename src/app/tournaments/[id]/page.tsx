@@ -2,45 +2,30 @@ import { cache } from 'react';
 import endpoints from '@/types/server/endpoints';
 import { replaceUrlIdParam } from '@/hooks/useApi';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import { seo_tags } from '@/components/Seo';
-import { baseUrl } from '@/types/server/baseUrl';
+import { getEntityMetadata } from '@/components/Seo';
 import { TournamentType } from '@/types/schemas/database/tournament';
 import TournamentDetail from '@/components/Pages/Tournament';
-
-interface MetadataProps {
-  	params : Promise<{locale: string; id: string}>;
-}
 
 const getTournament = cache(async (id: string): Promise<TournamentType> => {
 	const res = await fetch(replaceUrlIdParam(endpoints.API_TOURNAMENT_DATA, id));
 	return res.json();
 });
 
-export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
-	const {locale, id} = await params;
-	const t            = await getTranslations({locale, namespace: 'seo-tags'});
+export async function generateMetadata(props: { params: Promise<{locale: string; id: string}>; }): Promise<Metadata> {
+	return getEntityMetadata(props, async ({id, t}) => {
+		const data = await getTournament(id);
 
-	const data         = await getTournament(id);
-	const url          = `${baseUrl}/tournaments/${id}`;
-	const title        = `${t('tournaments.title')} | ${data.name} - ${data.date}`;
-	const description  = t('tournaments.description');
-
-	return seo_tags(title, description, url);
+		return {
+			url         : `/tournaments/${id}`,
+			title       : `${t('tournaments.title')} | ${data.name} - ${data.date}`,
+			description : t('tournaments.description')
+		};
+	});
 }
 
-interface PageProps {
-  	params : Promise<{locale: string; id: string}>;
-}
-
-export default async function TournamentPage({params}: PageProps) {
-	const {id}       = await params;
+export default async function TournamentPage({ params }: { params: Promise<{locale: string; id: string}>; }) {
+	const {id} = await params;
 	const tournament = await getTournament(id);
 
-	return (
-		<TournamentDetail 
-			id                = {id} 
-			initialTournament = {tournament} 
-		/>
-	);
+	return <TournamentDetail id={id} initialTournament={tournament} />;
 }
