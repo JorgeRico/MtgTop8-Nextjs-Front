@@ -1,16 +1,16 @@
 'use client';
 
-import {useEffect} from 'react';
+import { useEffect } from 'react';
 import CloseIcon from '@/components/Icons/Close';
 
 interface CardModalState {
-	src: string;
-	name: string;
+	src  : string;
+	name : string;
 }
 
 interface StatsPanelProps {
-	cardModal: CardModalState | null;
-	setCardModal: (cardModal: CardModalState | null) => void;
+	cardModal    : CardModalState | null;
+	setCardModal : (cardModal: CardModalState | null) => void;
 }
 
 const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {

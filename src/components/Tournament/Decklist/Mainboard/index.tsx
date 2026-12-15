@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CardType } from '@/types/schemas/database/card';
 import DeckSection from '@/components/Tournament/Decklist/DeckSection';
-import StatsPanelModal from '@/components/Stats/data/modal';
+import StatsPanelModal from '@/components/Stats/Data/Modal';
 import { DecklistProps, DeckSectionData } from '@/types/schemas/website/deck';
 import statsTypes from '@/types/server/stats-types';
 
