@@ -8,8 +8,8 @@ import { useTranslations } from 'next-intl';
 import { LeagueType, PastLeagues } from "@/types/schemas/database/league";
 import { AxiosResponse } from 'axios';
 import Spinner from '@/components/Spinner';
-import PastEventsFooter from '@/app/_home/events/past/footer';
-import PastEventsHeader from '@/app/_home/events/past/header';
+import PastEventsFooter from '@/components/Home/Events/Past/Footer';
+import PastEventsHeader from '@/components/Home/Events/Past/Header';
 
 const MIN_LOADING_MS = 1000;
 

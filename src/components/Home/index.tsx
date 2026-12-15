@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from 'next-intl';
-import Stats from "@/app/_home/stats";
-import CurrentEvents from "@/app/_home/events/current";
-import PastEvents from "@/app/_home/events/past";
+import Stats from "@/components/Home/Stats";
+import CurrentEvents from "@/components/Home/Events/Current";
+import PastEvents from "@/components/Home/Events/Past";
 import SocialCards from "@/components/Social/Home/SocialCards";
 
 const HomeComponent = () => {

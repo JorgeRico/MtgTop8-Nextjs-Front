@@ -1,6 +1,6 @@
 'use client';
 
-import {useTranslations} from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 const CurrentLeaguesHeader = ({title}: {title: string}) => {
 	const t               = useTranslations('current-leagues');
