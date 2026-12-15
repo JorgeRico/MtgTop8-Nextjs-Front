@@ -1,6 +1,4 @@
-import Breadcrumb from "@/components/Breadcrumb";
-import DecklistForm from "@/components/Forms/Decklist";
-import { useTranslations } from 'next-intl';
+import DecklistComponent from "@/components/Decklist";
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { seo_tags } from '@/components/Seo';
@@ -21,102 +19,8 @@ export async function generateMetadata({params,}: MetadataProps): Promise<Metada
 }
 
 const Decklist = () => {
-    const t = useTranslations('decklist');
-
     return (
-        <main className="w-full bg-surface-base min-h-screen">
-            <div className="flex flex-col w-full">
-                <div className="relative w-full py-space-lg">
-                    {/* Ambient glow orbs */}
-                    <div className="absolute top-10 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-                    <div className="absolute top-1/2 right-10 w-80 h-80 bg-mana-blue/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-
-                    {/* 1. Breadcrumbs & live standard badge */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 mb-space-md">
-                        <Breadcrumb
-                            ariaLabel = {t('breadcrumb_current')}
-                            items = {[
-                                { href: '/', icon: 'home', label: t('breadcrumb_home') },
-                                { label: t('breadcrumb_current') }
-                            ]}
-                        />
-                    </div>
-
-                    {/* 2. Header banner with glassmorphic layout */}
-                    <header className="relative rounded-xl bg-surface-card p-space-md md:p-space-xl overflow-hidden shadow-xl mb-space-xl">
-                        <div className="absolute -right-16 -top-16 opacity-5 pointer-events-none select-none">
-                            <span className="material-symbols-outlined text-size-320 text-white">description</span>
-                        </div>
-                        <div className="relative z-10 flex flex-col gap-space-sm max-w-3xl">
-                            <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm tracking-wider uppercase">
-                                    {t('official_tool')}
-                                </span>
-                                <span className="text-mana-black text-xs font-label-md">• {t('tool_context')}</span>
-                            </div>
-                            <h1 className="font-display-hero text-headline-lg-mobile md:text-display-hero text-mana-white tracking-tight">
-                                {t('hero_title')}
-                            </h1>
-                            <p className="font-body-lg text-body-lg text-mana-black max-w-2xl">
-                                {t('hero_lead')}
-                            </p>
-                            <div className="flex flex-wrap items-center gap-2 pt-space-xs">
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated text-mana-white font-label-sm text-label-sm shadow-sm">
-                                    <span className="material-symbols-outlined text-mana-blue text-size-16">verified</span>
-                                    {t('feature_wes')}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated text-mana-white font-label-sm text-label-sm shadow-sm">
-                                    <span className="material-symbols-outlined text-mana-green text-size-16">spellcheck</span>
-                                    {t('feature_validation')}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated text-mana-white font-label-sm text-label-sm shadow-sm">
-                                    <span className="material-symbols-outlined text-primary text-size-16">rule</span>
-                                    {t('feature_counts')}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated text-mana-white font-label-sm text-label-sm shadow-sm">
-                                    <span className="material-symbols-outlined text-arcane-gold text-size-16">picture_as_pdf</span>
-                                    {t('feature_pdf')}
-                                </span>
-                            </div>
-                        </div>
-                    </header>
-
-                    {/* 3. Interactive form + 4. Preview/export */}
-                    <DecklistForm />
-
-                    {/* 5. Competitive regulation notice (MTR compliance) */}
-                    <footer className="bg-surface-card rounded-xl p-space-lg shadow-md mb-space-2xl">
-                        <div className="flex flex-col md:flex-row items-start gap-space-md">
-                            <div className="p-2.5 rounded-lg bg-surface-elevated text-arcane-gold shrink-0">
-                                <span className="material-symbols-outlined text-size-28">gavel</span>
-                            </div>
-                            <div className="flex flex-col gap-1.5">
-                                <h4 className="font-headline-sm text-headline-sm text-mana-white">{t('mtr_title')}</h4>
-                                <p className="font-body-md text-body-md text-mana-black leading-relaxed">{t('mtr_intro')}</p>
-                                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm text-mana-black">
-                                    <li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-                                        <span className="material-symbols-outlined text-mana-blue text-size-16">chevron_right</span>
-                                        <span>{t('mtr_rule_1')}</span>
-                                    </li>
-                                    <li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-                                        <span className="material-symbols-outlined text-mana-blue text-size-16">chevron_right</span>
-                                        <span>{t('mtr_rule_2')}</span>
-                                    </li>
-                                    <li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-                                        <span className="material-symbols-outlined text-mana-blue text-size-16">chevron_right</span>
-                                        <span>{t('mtr_rule_3')}</span>
-                                    </li>
-                                    <li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-                                        <span className="material-symbols-outlined text-mana-blue text-size-16">chevron_right</span>
-                                        <span>{t('mtr_rule_4')}</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </footer>
-                </div>
-            </div>
-        </main>
+        <DecklistComponent />
     );
 };
 
