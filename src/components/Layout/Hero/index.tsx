@@ -1,13 +1,5 @@
-import type { ReactNode } from 'react';
 import HeroBadges from '@/components/Layout/Hero/Badges';
-import  { HeroInfoBadge } from '@/types/schemas/website/badge';
-
-interface HeroProps {
-	badges       : HeroInfoBadge[];
-	description? : ReactNode;
-	title        : ReactNode;
-	titleSuffix? : ReactNode;
-}
+import  { HeroProps } from '@/types/interfaces/badge';
 
 const Hero = ({badges, description, title, titleSuffix}: HeroProps) => (
 	<section className="relative overflow-hidden rounded-xl bg-surface-container-low p-6 shadow-xl lg:p-8">

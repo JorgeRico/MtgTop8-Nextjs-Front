@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import useAssetPath from '@/hooks/useAssetPath';
-import { PastLeaguesComponentProps } from '@/types/schemas/website/interfaces/league';
+import { PastLeaguesComponentProps } from '@/types/interfaces/league';
 
 export default function PastLeagues({leagues}: PastLeaguesComponentProps) {
 	const t                                     = useTranslations('past-leagues');

@@ -10,8 +10,8 @@ import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import endpoints from '@/types/server/endpoints';
 import { AveragePlayersLeague } from '@/types/schemas/database/league';
 import { TournamentType } from '@/types/schemas/database/tournament';
-import { LeagueComponentProps } from '@/types/schemas/website/interfaces/league';
-import { leagueTabs, LeagueTabType } from '@/types/schemas/website/constants/league';
+import { LeagueComponentProps } from '@/types/interfaces/league';
+import { leagueTabs, LeagueTabType } from '@/types/constants/league';
 
 const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const params                                    = useParams<{id: string}>();

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { HeroInfoTone } from '@/types/schemas/website/constants/badge';
+import { HeroInfoTone } from '@/types/constants/badge';
 
 export interface HeroInfoBadge {
     key      : string;
@@ -11,4 +11,11 @@ export interface HeroInfoBadge {
 
 export interface HeroInfoProps {
     badges : HeroInfoBadge[];
+}
+
+export interface HeroProps {
+    badges       : HeroInfoBadge[];
+    description? : ReactNode;
+    title        : ReactNode;
+    titleSuffix? : ReactNode;
 }

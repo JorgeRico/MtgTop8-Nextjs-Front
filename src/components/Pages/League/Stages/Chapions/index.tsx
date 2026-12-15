@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { LeagueStagesProps } from '@/types/schemas/website/interfaces/league';
+import { LeagueStagesProps } from '@/types/interfaces/league';
 import LeagueChampionItem from '@/components/Pages/League/Stages/Chapions/Item';
 import { toTimestamp } from '@/hooks/useLeague';
 

@@ -1,7 +1,8 @@
 'use client';
 
+import ContactBreadcrumb from '@/components/Pages/Contact/Breadcrumb';
 import ContactHeader from '@/components/Pages/Contact/Header';
-import ContactForm from '@/components/Pages/Contact/Form';
+import ContactForm from '@/components/Pages/Contact/BodyForm';
 import Social from '@/components/Pages/Contact/Social';
 import '@/app/styles/contact.css';
 
@@ -9,6 +10,7 @@ const Contact = () => {
 	return (
 		<main className="contact-shell">
 			<div className="contact-content">
+				<ContactBreadcrumb></ContactBreadcrumb>
 				<ContactHeader />
 
 				<div className="contact-grid">

@@ -1,5 +1,5 @@
 import { Format } from '@/fakeData/fakeDecklistData';
-import { PdfType } from '@/types/schemas/website/constants/pdf';
+import { PdfType } from '@/types/constants/pdf';
 
 export interface DecklistCompetitorDetailsProps {
 	format           : Format;

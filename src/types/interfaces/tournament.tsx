@@ -1,7 +1,7 @@
 import { CardType } from '@/types/schemas/database/card';
 import { TournamentType } from '@/types/schemas/database/tournament';
 import { PlayerType } from '@/types/schemas/database/player';
-import { TournamentTabType } from "@/types/schemas/website/constants/tournament"
+import { TournamentTabType } from "@/types/constants/tournament"
 
 export interface TournamentTabsProps {
 	active    : TournamentTabType;

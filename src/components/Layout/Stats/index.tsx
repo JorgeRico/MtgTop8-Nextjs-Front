@@ -3,7 +3,7 @@
 import StatsPanelHeader from '@/components/Layout/Stats/Header';
 import StatsPanelData from '@/components/Layout/Stats/Data';
 import useStatsConfigs from '@/hooks/useStatsConfigs';
-import { StatsPanelProps } from '@/types/schemas/website/interfaces/stats';
+import { StatsPanelProps } from '@/types/interfaces/stats';
 
 const StatsPanel = ({id, isLeague = false}: StatsPanelProps) => {
 	const configs = useStatsConfigs(id, isLeague);

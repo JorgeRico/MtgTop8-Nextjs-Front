@@ -10,8 +10,8 @@ import StatsPanel from '@/components/Layout/Stats';
 import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';
-import { TournamentDetailProps } from '@/types/schemas/website/interfaces/tournament';
-import { tournamentTabs, TournamentTabType } from '@/types/schemas/website/constants/tournament';
+import { TournamentDetailProps } from '@/types/interfaces/tournament';
+import { tournamentTabs, TournamentTabType } from '@/types/constants/tournament';
 
 const TournamentDetail = ({currentId, tournament}: TournamentDetailProps) => {
 	const [ players, setPlayers ]               = useState<PlayerType[]>([]);

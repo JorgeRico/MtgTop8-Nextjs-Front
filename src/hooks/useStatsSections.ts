@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getAxiosEndpoint } from '@/hooks/useApi';
 import { StatsCardTotal } from '@/types/schemas/database/stats';
-import { StatSectionConfig, StatsSectionResult } from '@/types/schemas/website/stats';
+import { StatSectionConfig, StatsSectionResult } from '@/types/interfaces/stats';
 
 const useStatsSections = (configs: StatSectionConfig[]) => {
 	const [sections, setSections] = useState<Record<string, StatsSectionResult>>({});

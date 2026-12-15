@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DecklistPlatformIntegrationProps } from '@/types/schemas/website/pdf';
+import { DecklistPlatformIntegrationProps } from '@/types/interfaces/pdf';
 
 const metaClass = 'font-label-sm text-label-sm text-mana-black';
 

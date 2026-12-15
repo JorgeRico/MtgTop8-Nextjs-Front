@@ -2,13 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import QueryStatsIcon from '@/components/Icons/QueryStats';
-import { LeagueStandingType } from '@/types/schemas/website/league';
-
-interface LeagueStandingsProps {
-    standings  : Array<LeagueStandingType>;
-    isLoading  : boolean;
-    year       : string;
-}
+import { LeagueStandingsProps } from '@/types/interfaces/league';
 
 const LeagueStandings = ({ standings, isLoading, year }: LeagueStandingsProps) => {
     const t = useTranslations('league.detail');

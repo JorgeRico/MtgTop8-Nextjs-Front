@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { LeagueVenueTournamentProps } from '@/types/schemas/website/league';
+import { LeagueVenueTournamentProps } from '@/types/interfaces/league';
 import endpoints from '@/types/server/endpoints';
 
 const LeagueVenueTournaments = ({ tournaments }: LeagueVenueTournamentProps) => {

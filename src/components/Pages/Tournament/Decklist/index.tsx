@@ -3,7 +3,7 @@
 import statsTypes from '@/types/server/stats-types';
 import Sideboard from '@/components/Pages/Tournament/Decklist/Sideboard';
 import Mainboard from '@/components/Pages/Tournament/Decklist/Mainboard';
-import { DecklistProps } from '@/types/schemas/website/interfaces/deck';
+import { DecklistProps } from '@/types/interfaces/deck';
 
 const Decklist = ({cards}: DecklistProps) => {
 	const mainboard = cards.filter((card) => card.board === statsTypes.MD);

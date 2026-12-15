@@ -1,7 +1,7 @@
 'use client';
 
 import LayersIcon from '@/components/Icons/Layers';
-import { StatsPanelDataHeaderProps } from '@/types/schemas/website/stats';
+import { StatsPanelDataHeaderProps } from '@/types/interfaces/stats';
 
 const StatsPanelDataHeader = ({config, section}: StatsPanelDataHeaderProps) => {
 	return (

@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import Spinner from '@/components/Spinner';
 import PlayerRow from '@/components/Pages/Tournament/Top8/PlayerRow';
-import { PlayersListProps } from '@/types/schemas/website/interfaces/tournament';
+import { PlayersListProps } from '@/types/interfaces/tournament';
 
 const PlayersList = ({ actions, deck, hasLoaded, isLoading, players }: PlayersListProps) => {
 	const t = useTranslations('tournaments.detail');

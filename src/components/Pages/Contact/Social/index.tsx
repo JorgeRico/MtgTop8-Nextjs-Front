@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { platformData, Platform } from "@/types/schemas/website/social";
+import { platformData, Platform } from "@/types/constants/social";
 import Link from "next/link";
 
 const Social = () => {

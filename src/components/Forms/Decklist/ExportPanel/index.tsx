@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import ActionButton from '@/components/Forms/ActionButton';
-import { DecklistExportPanelProps } from '@/types/schemas/website/pdf';
+import { DecklistExportPanelProps } from '@/types/interfaces/pdf';
 
 const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainboardValid, isSideboardValid, mainboardCount, onCopyPlaintext, playerId, showButton, showError, sideboardCount }: DecklistExportPanelProps) => {
 	const t       = useTranslations('decklist');

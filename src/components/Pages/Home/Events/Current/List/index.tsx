@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import useAssetPath from '@/hooks/useAssetPath';
-import { LeagueDetailProps } from '@/types/schemas/website/interfaces/league';
+import { LeagueDetailProps } from '@/types/interfaces/league';
 
 const CurrentComponent = ({league}: LeagueDetailProps) => {
 	const t                            = useTranslations('league');

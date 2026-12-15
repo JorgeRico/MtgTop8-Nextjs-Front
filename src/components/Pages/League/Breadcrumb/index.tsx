@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import Breadcrumb from '@/components/Layout/Breadcrumb';
-import { LeagueDetailProps } from '@/types/schemas/website/league';
+import { LeagueDetailProps } from '@/types/interfaces/league';
 
 const LeagueBreadcrumb = ({league}: LeagueDetailProps) => {
 	const tHeader = useTranslations('header');

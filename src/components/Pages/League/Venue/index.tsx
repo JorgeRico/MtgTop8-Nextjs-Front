@@ -1,6 +1,6 @@
 import LeagueVenueLocation from '@/components/Pages/League/Venue/Location';
 import LeagueVenueTournaments from '@/components/Pages/League/Venue/Tournaments';
-import { LeagueVenueProps } from '@/types/schemas/website/interfaces/league';
+import { LeagueVenueProps } from '@/types/interfaces/league';
 
 const LeagueVenue = ({ league, numTournaments, tournaments, average }: LeagueVenueProps) => {
 	return (
