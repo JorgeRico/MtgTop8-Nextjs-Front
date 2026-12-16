@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import QueryStatsIcon from '@/components/Icons/QueryStats';
-import { LeagueStagesProps } from '@/types/interfaces/league';
+import { LeagueStagesProps } from '../@/interfaces/league';
 import LeagueChampions from '@/components/Pages/League/Stages/Chapions';
 
 const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) => {

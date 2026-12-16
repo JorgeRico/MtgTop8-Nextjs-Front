@@ -1,7 +1,7 @@
 'use client';
 
 import DeckPanel from '@/components/Pages/Tournament/Top8/DeckPanel';
-import { PlayerRowProps } from '@/types/interfaces/tournament';
+import { PlayerRowProps } from '../../@/interfaces/tournament';
 
 const PlayerRow = ({actions, deck, index, isOpen, player}: PlayerRowProps) => {
 	return (

@@ -1,6 +1,6 @@
 import { LeagueType } from '@/types/schemas/league';
 import { TournamentType } from '@/types/schemas/tournament';
-import { LeagueTabType, LeagueChampionType, LeagueStandingType } from "@/types/constants/league";
+import { LeagueTabType } from "@/types/constants/league";
 
 export interface LeagueComponentProps {
 	id            : string;
@@ -60,12 +60,41 @@ export interface LeagueStandingsProps {
 }
 
 export interface ExtendedStandingType extends LeagueStandingType {
-  deckCounts : Record<string, number>;
+  	deckCounts : Record<string, number>;
 }
 
 export interface UseLeagueStandingsType {
-  standings   : Array<LeagueStandingType>;
-  champions   : Record<number, LeagueChampionType>;
-  isLoading   : boolean;
-  playerCount : number;
+	standings   : Array<LeagueStandingType>;
+	champions   : Record<number, LeagueChampionType>;
+	isLoading   : boolean;
+	playerCount : number;
 }
+
+
+export interface LeagueStandingType {
+	name   : string;
+	stages : number;
+	deck   : string;
+	points : number;
+	wins   : number;
+};
+
+export interface LeagueChampionType {
+	name : string;
+	deck : string;
+};
+
+export interface LeagueStandingsType {
+	standings : Array<LeagueStandingType>;
+	champions : Record<number, LeagueChampionType>;
+	isLoading : boolean;
+};
+
+export interface PastLeaguesHeaderProps {
+    title            : string;
+    totalPastLeagues : number;
+    numItems         : number;
+    currentPage      : number;
+    setCurrentPage   : (page: number) => void;
+    isLoading?       : boolean;
+};

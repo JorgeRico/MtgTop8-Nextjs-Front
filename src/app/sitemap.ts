@@ -1,19 +1,19 @@
 import type { MetadataRoute } from 'next'
-import endpoints from "@/types/server/endpoints";
-import { baseUrl } from "@/types/server/baseUrl";
+import { endpoints, baseUrl } from "@/endpoints";
+import { getAxiosEndpoint } from '@/hooks/useApi';
+import { LeagueType } from '@/types/schemas/league';
+import { TournamentType } from '@/types/schemas/tournament';
 
 async function getAllLeagues() {
-    const res     = await fetch(endpoints.API_LEAGUE_ALL);
-    const leagues = await res.json();
+    const response = await getAxiosEndpoint<LeagueType[]>(endpoints.API_LEAGUE_ALL);
 
-    return leagues;
+    return response.data;
 }
 
 async function getAllTournaments() {
-    const res         = await fetch(endpoints.API_TOURNAMENT_ALL);
-    const tournaments = await res.json();
+    const response = await getAxiosEndpoint<TournamentType[]>(endpoints.API_TOURNAMENT_ALL);
 
-    return tournaments;
+    return response.data;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

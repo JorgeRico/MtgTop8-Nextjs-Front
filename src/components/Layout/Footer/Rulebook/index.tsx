@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 
 const Rulebook = () => {
 	const t = useTranslations('rulebook');

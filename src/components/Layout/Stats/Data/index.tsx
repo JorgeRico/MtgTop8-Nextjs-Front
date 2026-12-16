@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import useStatsSections from '@/hooks/useStatsSections';
-import { CardModalState, StatsSectionResult, StatSectionConfig, StatsPanelDataProps } from '@/types/interfaces/stats';
+import { CardModalState, StatsSectionResult, StatSectionConfig, StatsPanelDataProps } from '@/interfaces/stats';
 import StatsPanelModal from '@/components/Layout/Stats/Data/Modal';
 import InfoIcon from '@/components/Icons/Info';
 import Spinner from '@/components/Spinner';

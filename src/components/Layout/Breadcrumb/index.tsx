@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { BreadcrumbNavType } from "@/types/constants/breadcrumb";
+import { BreadcrumbNavType } from "@/interfaces/breadcrumb";
 
 const BreadcrumbNav = ({ ariaLabel = "Breadcrumb", className = "", items }: BreadcrumbNavType) => {
     return (

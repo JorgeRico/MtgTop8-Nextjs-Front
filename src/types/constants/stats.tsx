@@ -1,4 +1,4 @@
-import statsTypes from '@/types/server/stats-types';
+import statsTypes from '@/types/constants/server/stats-types';
 
 export type StatsOptionId      = 'top-cards' | 'mainboard' | 'sideboard';
 export type CardTypeId         = | 'artifacts' | 'sorceries' | 'enchantments' | 'planeswalkers' | 'lands' | 'creatures' | 'instants';

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import Spinner from '@/components/Spinner';
-import { LeagueChampionProps } from '@/types/interfaces/league';
+import { LeagueChampionProps } from '@/interfaces/league';
 
 const LeagueChampionItem = ({ champion, isLoading }: LeagueChampionProps) => {
     const t = useTranslations('league.detail');

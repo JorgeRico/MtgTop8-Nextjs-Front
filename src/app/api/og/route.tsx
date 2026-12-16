@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { getTranslations } from 'next-intl/server';
-import { baseUrl } from "@/types/server/baseUrl";
+import { baseUrl } from "@/endpoints";
 
 export async function GET(req: Request) {
     const imageUrl         = `${baseUrl}/og-image.jpg`;

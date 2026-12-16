@@ -1,6 +1,5 @@
 import axios, { AxiosResponse } from 'axios';
 
- // axios
 const headers = {
     'Content-Type'                 : 'application/json',
     'Access-Control-Allow-Origin'  : '*',

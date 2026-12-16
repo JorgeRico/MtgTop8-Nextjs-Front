@@ -1,5 +1,5 @@
 import HeroBadges from '@/components/Layout/Hero/Badges';
-import  { HeroProps } from '@/types/interfaces/badge';
+import  { HeroProps } from '@/interfaces/badge';
 
 const Hero = ({badges, description, title, titleSuffix}: HeroProps) => (
 	<section className="relative overflow-hidden rounded-xl bg-surface-container-low p-6 shadow-xl lg:p-8">

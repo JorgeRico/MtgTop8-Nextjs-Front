@@ -12,7 +12,7 @@ import StatsPanel from '@/components/Layout/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
 import LeagueStandings from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';
-import { LeagueTabsProps } from '@/types/interfaces/league';
+import { LeagueTabsProps } from '../@/interfaces/league';
 
 const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average }: LeagueTabsProps) => {
 	const t         = useTranslations('league.detail');

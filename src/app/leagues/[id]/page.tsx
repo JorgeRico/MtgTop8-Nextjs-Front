@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 import { replaceUrlIdParam } from '@/hooks/useApi';
 import type { Metadata } from 'next';
 import LeagueComponent from '@/components/Pages/League';

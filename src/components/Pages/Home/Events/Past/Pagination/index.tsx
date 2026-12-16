@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { PaginationType } from "@/types/constants/pagination";
+import { PaginationType } from "@/interfaces/pagination";
 import { useTranslations } from 'next-intl';
 
 const Pagination = ({ total, itemsPerPage, currentPage, setCurrentPage, isDisabled = false }: PaginationType) => {

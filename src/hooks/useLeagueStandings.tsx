@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AxiosResponse } from 'axios';
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import { PlayerType } from '@/types/schemas/player';
 import { TournamentType } from '@/types/schemas/tournament';
-import { UseLeagueStandingsType, ExtendedStandingType } from '@/types/interfaces/league';
-import { LeagueChampionType, LeagueStandingType } from '@/types/constants/league';
+import { LeagueChampionType, LeagueStandingType, UseLeagueStandingsType, ExtendedStandingType } from '@/interfaces/league';
 
 const POINTS_BY_POSITION: Record<number, number> = {
 	1: 10,

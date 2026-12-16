@@ -1,4 +1,4 @@
-export type PaginationType = {
+export interface PaginationType {
     total          : number,
     itemsPerPage   : number,
     currentPage    : number,

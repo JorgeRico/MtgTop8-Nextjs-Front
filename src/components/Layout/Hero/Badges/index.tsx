@@ -1,7 +1,14 @@
 'use client';
 
-import  { HeroInfoProps } from '@/types/interfaces/badge';
-import  { toneClassNames } from '@/types/constants/badge';
+import  { HeroInfoProps } from '@/interfaces/badge';
+import { HeroInfoTone } from '@/types/constants/badge';
+
+const toneClassNames: Record<HeroInfoTone, string> = {
+    primary   : 'bg-surface-container-high text-primary',
+    secondary : 'bg-surface-container-high text-secondary',
+    surface   : 'bg-surface-container text-on-surface-variant',
+    muted     : 'bg-surface-container-lowest text-on-surface-variant/70'
+};
 
 const HeroBadges = ({ badges }: HeroInfoProps) => (
     <div className="flex flex-wrap items-center gap-2">

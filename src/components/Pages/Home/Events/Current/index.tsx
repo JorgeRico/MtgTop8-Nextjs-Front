@@ -1,6 +1,6 @@
 'use client';
 
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 import { useState, useEffect } from 'react';
 import { getAxiosEndpoint } from '@/hooks/useApi';
 import { LeagueType } from '@/types/schemas/league';

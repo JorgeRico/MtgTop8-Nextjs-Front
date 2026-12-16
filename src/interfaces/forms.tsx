@@ -1,25 +1,27 @@
-export type InputFormType = {
+import type { ChangeEvent } from 'react';
+
+export interface InputFormType {
     name         : string;
     type         : string;
     placeholder  : string;
     label        : string;
     value        : string;
-    handleChange : (e: React.ChangeEvent<HTMLInputElement>) => void;
+    handleChange : (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
-export type TextareaFormType = {
+export interface TextareaFormType {
     name         : string;
     placeholder  : string;
     label        : string;
     value        : string;
-    handleChange : (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+    handleChange : (e: ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
-export type ErrorMessageFormType = {
+export interface ErrorMessageFormType {
     message: string;
 }
 
-export type SendObjectType = {
+export interface SendObjectType {
     name     : string;
     message  : string;
     reply_to : string;

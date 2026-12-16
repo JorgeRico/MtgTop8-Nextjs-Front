@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import useAssetPath from '@/hooks/useAssetPath';
+import { useAssetPath } from '@/hooks/useCommon';
 
 const CurrentLeaguesHeader = ({title}: {title: string}) => {
 	const t             = useTranslations('current-leagues');

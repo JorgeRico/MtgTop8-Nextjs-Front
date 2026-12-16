@@ -1,7 +1,7 @@
 
 import { cookies } from "next/headers";
 import LanguageMenu from "./LocaleSwitcher";
-import languages from "@/types/server/languages";
+import languages from "@/types/constants/server/languages";
 
 export default async function Language() {
     const cookieStore = await cookies();

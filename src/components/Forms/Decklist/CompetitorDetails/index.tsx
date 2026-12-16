@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import FormInput from '@/components/Forms/Input';
 import { FORMATS } from '@/fakeData/fakeDecklistData';
-import { DecklistCompetitorDetailsProps } from '@/types/interfaces/pdf';
+import { DecklistCompetitorDetailsProps } from '@/interfaces/pdf';
 
 const inputClass = 'w-full bg-surface-base text-mana-white rounded-lg px-3.5 py-2.5 font-body-md text-body-md placeholder:text-mana-black/50 focus:outline-none focus:ring-2 focus:ring-primary shadow-inner';
 const labelClass = 'font-label-md text-label-md text-mana-white flex items-center justify-between';

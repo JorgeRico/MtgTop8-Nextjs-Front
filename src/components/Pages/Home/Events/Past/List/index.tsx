@@ -3,14 +3,11 @@
 import { useTranslations } from 'next-intl';
 import { LeagueType } from '@/types/schemas/league';
 import { useRouter } from 'next/navigation';
-import useAssetPath from '@/hooks/useAssetPath';
-import { PastLeaguesComponentProps } from '@/types/interfaces/league';
+import { useAssetPath } from '@/hooks/useCommon';
+import { PastLeaguesComponentProps } from '@/interfaces/league';
+import { WithBlured } from '@/types/constants/league';
 
-type PastLeaguesProps = PastLeaguesComponentProps & {
-	isBlured?: boolean;
-};
-
-export default function PastLeagues({leagues, isBlured = false}: PastLeaguesProps) {
+export default function PastLeagues({leagues, isBlured = false}: WithBlured<PastLeaguesComponentProps>) {
 	const t             = useTranslations('past-leagues');
 	const { assetPath } = useAssetPath('home');
 	const router        = useRouter();

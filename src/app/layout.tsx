@@ -4,7 +4,7 @@ import Footer from "@/components/Layout/Footer";
 import "./globals.css";
 import { getLocale } from 'next-intl/server';
 import type { Viewport, Metadata } from 'next';
-import { baseUrl } from "@/types/server/baseUrl";
+import { baseUrl } from "@/endpoints";
 
 export const viewport: Viewport = {
 	width        : 'device-width',

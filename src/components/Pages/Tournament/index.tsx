@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 import { PlayerType } from '@/types/schemas/player';
 import BreadCrumbItem from '@/components/Pages/Tournament/Breadcrumb';
 import Rulebook from '@/components/Layout/Footer/Rulebook';
@@ -10,7 +10,7 @@ import StatsPanel from '@/components/Layout/Stats';
 import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';
-import { TournamentDetailProps } from '@/types/interfaces/tournament';
+import { TournamentDetailProps } from '@/interfaces/tournament';
 import { tournamentTabs, TournamentTabType } from '@/types/constants/tournament';
 
 const TournamentDetail = ({currentId, tournament}: TournamentDetailProps) => {

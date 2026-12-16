@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import useAssetPath from '@/hooks/useAssetPath';
+import { useAssetPath } from '@/hooks/useCommon';
 
 const PastEventsFooter = () => {
     const t             = useTranslations('past-leagues');

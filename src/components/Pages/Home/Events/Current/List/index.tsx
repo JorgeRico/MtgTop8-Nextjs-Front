@@ -3,14 +3,11 @@ import { LeagueType } from '@/types/schemas/league';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
-import useAssetPath from '@/hooks/useAssetPath';
-import { LeagueDetailProps } from '@/types/interfaces/league';
+import { useAssetPath } from '@/hooks/useCommon';
+import { LeagueDetailProps } from '@/interfaces/league';
+import { WithBlured } from '@/types/constants/league';
 
-type CurrentComponentProps = LeagueDetailProps & {
-	isBlured?: boolean;
-};
-
-const CurrentComponent = ({league, isBlured = false}: CurrentComponentProps) => {
+const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailProps>) => {
 	const t                            = useTranslations('league');
 	const { assetPath }                = useAssetPath('home');
 	const router                       = useRouter();

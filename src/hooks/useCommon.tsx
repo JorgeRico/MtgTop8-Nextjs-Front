@@ -1,4 +1,4 @@
-import statsTypes from "@/types/server/stats-types";
+import statsTypes from "@/types/constants/server/stats-types";
 
 export function getFormat(format: boolean): string {
     let value = '';
@@ -23,3 +23,13 @@ export function createModalLink(name: string, modalType: string): string {
 
     return name;
 }
+
+export const useAssetPath = (section = 'home') => {
+	const assetPath = `/images/${section}`;
+
+	return {
+		assetPath,
+		assetPathPrefix: assetPath,
+		asset: (fileName: string) => `${assetPath}/${fileName}`
+	};
+};

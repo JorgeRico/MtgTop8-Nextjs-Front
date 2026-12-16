@@ -1,6 +1,8 @@
-const host_url  = process.env.NEXT_PUBLIC_API_URL;
+export const baseUrl = process.env.NEXT_PUBLIC_BASE_WEBSITE_URL || 'https://mtg-stats.vercel.app';
 
-const endpoints = {
+export const host_url  = process.env.NEXT_PUBLIC_API_URL;
+
+export const endpoints = {
     API_HOME                  : '/',
     API_HEALTH                : host_url + 'health',
 
@@ -30,5 +32,3 @@ const endpoints = {
     HTTP_CONTACT              : '/contact',
     HTTP_DECKLIST             : '/decklist'
 }
-
-export default endpoints;

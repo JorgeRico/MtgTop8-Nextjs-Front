@@ -1,15 +1,7 @@
 import Pagination from "@/components/Pages/Home/Events/Past/Pagination";
 import { useTranslations } from 'next-intl';
-import useAssetPath from '@/hooks/useAssetPath';
-
-type PastLeaguesHeaderProps = {
-    title: string;
-    totalPastLeagues: number;
-    numItems: number;
-    currentPage: number;
-    setCurrentPage: (page: number) => void;
-    isLoading?: boolean;
-};
+import { useAssetPath } from '@/hooks/useCommon';
+import { PastLeaguesHeaderProps } from '@/interfaces/league';
 
 const PastLeaguesHeader = ({title, totalPastLeagues, numItems, currentPage, setCurrentPage, isLoading = false} : PastLeaguesHeaderProps) => {
     const t             = useTranslations('past-leagues');

@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import endpoints from '@/types/server/endpoints';
-import { TournamentDetailProps } from '@/types/interfaces/tournament';
+import { endpoints } from "@/endpoints";
+import { TournamentDetailProps } from '@/interfaces/tournament';
 import Breadcrumb from '@/components/Layout/Breadcrumb';
 
 const TournamentBreadcrumb = ({currentId, tournament}: TournamentDetailProps) => {

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 import { CardType } from '@/types/schemas/card';
 import { PlayerType } from '@/types/schemas/player';
 

@@ -1,7 +1,7 @@
 "use client"
 
 import PastLeaguesComponent from "@/components/Pages/Home/Events/Past/List";
-import endpoints from "@/types/server/endpoints";
+import { endpoints } from "@/endpoints";
 import { useState, useEffect } from "react";
 import { getAxiosEndpoint, addUrlPaginationParams } from '@/hooks/useApi';
 import { LeagueType, PastLeagues } from "@/types/schemas/league";

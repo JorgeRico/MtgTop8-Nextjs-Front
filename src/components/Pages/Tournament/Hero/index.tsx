@@ -1,7 +1,7 @@
 'use client';
 
 import Hero from '@/components/Layout/Hero';
-import { HeroInfoBadge } from '@/types/interfaces/badge';
+import { HeroInfoBadge } from '../@/interfaces/badge';
 import { getFormat } from '@/hooks/useCommon';
 import { TournamentType } from '@/types/schemas/tournament';
 

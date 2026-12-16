@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { statsTypes } from '@/types/server/stats-types';
+import { statsTypes } from '@/types/constants/server/stats-types';
 import { CardType } from '@/types/schemas/card';
 import { PlayerType } from '@/types/schemas/player';
 

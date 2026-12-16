@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { PdfType } from '@/types/constants/pdf';
+import { PdfType } from '@/interfaces/pdf';
 import { Format, SAMPLE_MAINBOARD, SAMPLE_SIDEBOARD } from '@/fakeData/fakeDecklistData';
 
 const EMPTY_DECKLIST: PdfType = {

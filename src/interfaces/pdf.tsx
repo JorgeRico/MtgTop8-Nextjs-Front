@@ -1,9 +1,9 @@
 import { Format } from '@/fakeData/fakeDecklistData';
-import { PdfType } from '@/types/constants/pdf';
+import type { ChangeEvent } from 'react';
 
 export interface DecklistCompetitorDetailsProps {
 	format           : Format;
-	onFieldChange    : (e: React.ChangeEvent<HTMLInputElement>) => void;
+	onFieldChange    : (e: ChangeEvent<HTMLInputElement>) => void;
 	onFormatChange   : (format: Format) => void;
 	onPlayerIdChange : (value: string) => void;
 	playerId         : string;
@@ -20,7 +20,7 @@ export interface DeckEditorProps {
 	isSideboardValid : boolean;
 	mainboard        : string;
 	mainboardCount   : number;
-	onChange         : (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+	onChange         : (e: ChangeEvent<HTMLTextAreaElement>) => void;
 	sideboard        : string;
 	sideboardCount   : number;
 }
@@ -40,3 +40,31 @@ export interface DecklistExportPanelProps {
 	showError        : boolean;
 	sideboardCount   : number;
 }
+
+export interface PdfItemType {
+	name     : string;
+	surname  : string;
+	deckName : string;
+	event    : string;
+};
+
+export interface PdfValuesType {
+	height      : number;
+	width       : number;
+	rightColumn : number;
+	leftColumn  : number;
+};
+
+export interface PdfCardType {
+	num  : string;
+	card : string;
+};
+
+export interface PdfType {
+	name      : string;
+	surname   : string;
+	deckName  : string;
+	event     : string;
+	mainboard : string;
+	sideboard : string;
+};

@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import FormTextArea from '@/components/Forms/TextArea';
-import { DeckEditorProps } from '@/types/interfaces/pdf';
+import { DeckEditorProps } from '@/interfaces/pdf';
 
 const textareaClassName = 'w-full bg-surface-base text-mana-white rounded-lg p-3.5 font-stat-mono text-body-md placeholder:text-mana-black/40 focus:outline-none focus:ring-2 shadow-inner resize-y leading-relaxed tracking-wide';
 

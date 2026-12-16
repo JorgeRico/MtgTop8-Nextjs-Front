@@ -5,7 +5,7 @@ import CalendarMonthIcon from '@/components/Icons/CalendarMonth';
 import GroupIcon from '@/components/Icons/Group';
 import TrophyIcon from '@/components/Icons/Trophy';
 import Spinner from '@/components/Spinner';
-import { ChampionSummaryProps } from '@/types/interfaces/tournament';
+import { ChampionSummaryProps } from '../../@/interfaces/tournament';
 
 const ChampionSummary = ({ champion, hasLoaded, isLoading, tournament }: ChampionSummaryProps) => {
 	const t = useTranslations('tournaments.detail');

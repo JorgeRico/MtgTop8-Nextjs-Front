@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
-import endpoints from '@/types/server/endpoints';
+import { endpoints } from "@/endpoints";
 
 const Nav = () => {
 	const pathname            = usePathname();

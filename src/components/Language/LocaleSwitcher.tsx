@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import ChevronDownIcon from '@/components/Icons/ChevronDown';
 import GlobeIcon from '@/components/Icons/Globe';
-import languages from '@/types/server/languages';
-import { Locale, Props } from '@/types/interfaces/language';
+import languages from '@/types/constants/server/languages';
+import { Locale, Props } from '@/interfaces/language';
 
 function LanguageMenu({currentLocale, onLanguageChange}: Props) {
 	const [ isOpen, setIsOpen ]          = useState(false);
