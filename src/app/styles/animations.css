@@ -1,0 +1,106 @@
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse-red-start);
+  }
+  60%,
+  100% {
+    box-shadow: 0 0 0 6px var(--pulse-red-end);
+  }
+}
+
+@keyframes current-status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.blink {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.blured {
+  filter: blur(4px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes circuit-live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse-red-start);
+  }
+  60%,
+  100% {
+    box-shadow: 0 0 0 6px var(--pulse-red-end);
+  }
+}
+
+@keyframes current-status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.blink {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.blured {
+  filter: blur(4px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes circuit-live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}

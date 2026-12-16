@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { CardType } from '@/types/schemas/card';
 import DeckSection from '@/components/Pages/Tournament/Decklist/DeckSection';
 import StatsPanelModal from '@/components/Layout/Stats/Data/Modal';
-import { DecklistProps, DeckSectionData } from '../../@/interfaces/deck';
+import { DecklistProps, DeckSectionData } from '@/interfaces/deck';
 
 const DecklistSideboard = ({cards}: DecklistProps) => {
 	const t                           = useTranslations('deck');

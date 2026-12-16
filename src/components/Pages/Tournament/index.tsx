@@ -43,7 +43,7 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailProps) => {
 
 	return (
 		<main>
-			<div className="tournament-detail-stats flex flex-col gap-space-lg">
+			<div className="tournament-detail-stats width-1280 flex flex-col gap-space-lg">
 				<BreadCrumbItem 
 					currentId  = {currentId}
 					tournament = {tournament} 

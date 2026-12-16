@@ -1,52 +1,88 @@
-import { useState, useEffect } from "react";
-import { PaginationType } from "@/interfaces/pagination";
-import { useTranslations } from 'next-intl';
+import {useState, useEffect} from 'react';
+import {PaginationType} from '@/interfaces/pagination';
+import {useTranslations} from 'next-intl';
+import {pastStyles} from '@/components/Pages/Home/Events/Past/styles';
 
-const Pagination = ({ total, itemsPerPage, currentPage, setCurrentPage, isDisabled = false }: PaginationType) => {
-    const [ firstPage ]               = useState<number>(1);
-    const [ lastPage ]                = useState<number>(Math.ceil(total / itemsPerPage));
-    const [ pageArray, setPageArray ] = useState<number[]>([]);
-    const t                           = useTranslations('language');
-    
-    const handleClick = (number: number) => {
-        setCurrentPage(number);
-    }
+const Pagination = ({
+  total,
+  itemsPerPage,
+  currentPage,
+  setCurrentPage,
+  isDisabled = false
+}: PaginationType) => {
+  const [firstPage] = useState<number>(1);
+  const [lastPage] = useState<number>(Math.ceil(total / itemsPerPage));
+  const [pageArray, setPageArray] = useState<number[]>([]);
+  const t = useTranslations('language');
 
-    const handleClickNext = () => {
-        setCurrentPage(currentPage+1);
-    }
+  const handleClick = (number: number) => {
+    setCurrentPage(number);
+  };
 
-    const handleClickPrevious = () => {
-        setCurrentPage(currentPage-1);
-    }
+  const handleClickNext = () => {
+    setCurrentPage(currentPage + 1);
+  };
 
-    const getPageNumbersArray = () => {
-        setPageArray([...Array(Math.ceil(lastPage)).keys()].map(x => ++x));
-    }
+  const handleClickPrevious = () => {
+    setCurrentPage(currentPage - 1);
+  };
 
-    useEffect(() => {
-        getPageNumbersArray();
-    }, [])
+  const getPageNumbersArray = () => {
+    setPageArray([...Array(Math.ceil(lastPage)).keys()].map((x) => ++x));
+  };
 
-    // TODO: prev and next button are disabled now
+  useEffect(() => {
+    getPageNumbersArray();
+  }, []);
 
-    return (
-        <>
-            {!isDisabled &&
-                <section>
-                    <button aria-label={t('Previous page')} disabled={firstPage == currentPage} className={firstPage == currentPage ? "hidden" : "hidden cursor-pointer"} onClick={() => handleClickPrevious()}> 
-                        <span>&#171;</span>
-                    </button>
-                    {pageArray?.map((number) => (
-                        <button key={number} aria-label={t('Current page')} disabled={isDisabled || number == currentPage} className={number != currentPage ? "cursor-pointer" : "active currentdisabled"} onClick={() => handleClick(number)}>{number}</button>
-                    ))}
-                    <button aria-label={t('Next page')} className={lastPage == currentPage ? "hidden" : "hidden cursor-pointer" } onClick={() => handleClickNext()}>
-                        <span>&#187;</span>
-                    </button>
-                </section>
+  // TODO: prev and next button are disabled now
+
+  return (
+    <>
+      {!isDisabled && (
+        <section>
+          <button
+            aria-label={t('Previous page')}
+            disabled={firstPage == currentPage}
+            className={
+              firstPage == currentPage
+                ? 'hidden'
+                : `hidden ${pastStyles.seasonButton}`
             }
-        </>
-    );
-}
+            onClick={() => handleClickPrevious()}
+          >
+            <span>&#171;</span>
+          </button>
+          {pageArray?.map((number) => (
+            <button
+              key={number}
+              aria-label={t('Current page')}
+              disabled={isDisabled || number == currentPage}
+              className={
+                number != currentPage
+                  ? pastStyles.seasonButton
+                  : `${pastStyles.seasonButton} ${pastStyles.seasonButtonActive}`
+              }
+              onClick={() => handleClick(number)}
+            >
+              {number}
+            </button>
+          ))}
+          <button
+            aria-label={t('Next page')}
+            className={
+              lastPage == currentPage
+                ? 'hidden'
+                : `hidden ${pastStyles.seasonButton}`
+            }
+            onClick={() => handleClickNext()}
+          >
+            <span>&#187;</span>
+          </button>
+        </section>
+      )}
+    </>
+  );
+};
 
 export default Pagination;

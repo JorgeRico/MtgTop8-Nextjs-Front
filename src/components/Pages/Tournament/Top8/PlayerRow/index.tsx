@@ -1,7 +1,9 @@
 'use client';
 
 import DeckPanel from '@/components/Pages/Tournament/Top8/DeckPanel';
-import { PlayerRowProps } from '../../@/interfaces/tournament';
+import ExpandLess from '@/components/Icons/ExpandLess';
+import ExpandMore from '@/components/Icons/ExpandMore';
+import { PlayerRowProps } from '@/interfaces/tournament';
 
 const PlayerRow = ({actions, deck, index, isOpen, player}: PlayerRowProps) => {
 	return (
@@ -26,9 +28,11 @@ const PlayerRow = ({actions, deck, index, isOpen, player}: PlayerRowProps) => {
 						</span>
 					</div>
 				</div>
-				<span className="material-symbols-outlined text-size-18 text-mana-black transition-colors group-hover:text-primary shrink-0">
-					{isOpen ? 'expand_less' : 'expand_more'}
-				</span>
+				{isOpen ? (
+					<ExpandLess className="text-size-18 text-mana-black transition-colors group-hover:text-primary shrink-0 w-6.25" />
+				) : (
+					<ExpandMore className="text-size-18 text-mana-black transition-colors group-hover:text-primary shrink-0 w-6.25" />
+				)}
 			</button>
 
 			{isOpen && (

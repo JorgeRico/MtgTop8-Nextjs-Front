@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import Spinner from '@/components/Spinner';
 import { LeagueChampionProps } from '@/interfaces/league';
+import MilitaryTech from '@/components/Icons/MilitaryTech';
 
 const LeagueChampionItem = ({ champion, isLoading }: LeagueChampionProps) => {
     const t = useTranslations('league.detail');
@@ -15,9 +16,7 @@ const LeagueChampionItem = ({ champion, isLoading }: LeagueChampionProps) => {
                 <div className="mt-3 p-2.5 rounded bg-surface-base/80 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-full bg-arcane-gold/20 text-arcane-gold flex items-center justify-center font-bold text-xs shrink-0">
-                            <span className="material-symbols-outlined text-size-16">
-                                military_tech
-                            </span>
+                            <MilitaryTech></MilitaryTech>
                         </div>
                         <div className="flex flex-col">
                             <span className="font-label-sm text-label-sm text-mana-black uppercase">

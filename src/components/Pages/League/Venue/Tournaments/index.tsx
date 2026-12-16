@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { LeagueVenueTournamentProps } from '@/interfaces/league';
 import { endpoints } from "@/endpoints";
+import ArrowForward from '@/components/Icons/ArrowForward';
 
 const LeagueVenueTournaments = ({ tournaments }: LeagueVenueTournamentProps) => {
 	const t = useTranslations('league.detail');
@@ -38,9 +39,7 @@ const LeagueVenueTournaments = ({ tournaments }: LeagueVenueTournamentProps) => 
                                     </span>
                                 </div>
                             </div>
-                            <span className="material-symbols-outlined text-size-18 text-mana-black transition-colors group-hover:text-primary shrink-0">
-                                arrow_forward
-                            </span>
+                            <ArrowForward></ArrowForward>
                         </Link>
                     ))}
 

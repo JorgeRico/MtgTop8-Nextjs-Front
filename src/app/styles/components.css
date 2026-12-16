@@ -1,0 +1,91 @@
+@layer components {
+  .league-detail,
+  .tournament-detail-stats {
+    position: relative;
+    width: 100%;
+    min-height: calc(100dvh - 5rem);
+    margin-inline: auto;
+    color: var(--on-surface);
+    font-family: var(--font-inter-regular);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .league-detail::before,
+  .tournament-detail-stats::before,
+  .league-detail::after,
+  .tournament-detail-stats::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    content: '';
+    pointer-events: none;
+    filter: blur(80px);
+  }
+
+  .league-detail::before,
+  .tournament-detail-stats::before {
+    top: -8rem;
+    left: 12%;
+    width: 24rem;
+    height: 24rem;
+    background: var(--ember-glow);
+  }
+
+  .league-detail::after,
+  .tournament-detail-stats::after {
+    top: 18rem;
+    right: -6rem;
+    width: 22rem;
+    height: 22rem;
+    background: var(--cyan-glow);
+  }
+
+  .league-detail ::selection,
+  .tournament-detail-stats ::selection {
+    background: var(--primary-container);
+    color: var(--selection-text);
+  }
+
+  .league-detail [role='tabpanel'],
+  .tournament-detail-stats [role='tabpanel'] {
+    min-height: 16rem;
+  }
+
+  /* New utilities migrated from globals.css */
+  .form-control[aria-invalid="true"] {
+    border-color: var(--mana-red);
+  }
+  
+  .strong {
+    font-family: var(--font-inter-bold);
+    font-weight: 700;
+  }
+
+  .contact-select-chevron {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 16px;
+  }
+
+  .contact-select-chevron-hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23e0e2ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .contact-select-chevron-focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .contact-select-options option {
+    background: var(--surface-card);
+    color: var(--on-surface);
+  }
+
+  .contact-select-options option:disabled {
+    background: var(--surface-base);
+    color: var(--mana-black);
+    -webkit-text-fill-color: var(--mana-black);
+    opacity: 1;
+  }
+}

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { BreadcrumbNavType } from "@/interfaces/breadcrumb";
+import Home from "@/components/Icons/Home";
 
 const BreadcrumbNav = ({ ariaLabel = "Breadcrumb", className = "", items }: BreadcrumbNavType) => {
     return (
         <nav
             aria-label={ariaLabel}
-            className={`flex items-center gap-1 text-xs leading-4 font-normal text-slate-200 [font-family:'Inter:Regular',sans-serif] ${className}`.trim()}
+            className={`flex items-center gap-1 text-xs leading-4 font-normal text-slate-200 font-['Inter:Regular',sans-serif] ${className}`.trim()}
         >
             {items.map((item, index) => {
                 const isCurrent = index === items.length - 1;
@@ -16,13 +17,13 @@ const BreadcrumbNav = ({ ariaLabel = "Breadcrumb", className = "", items }: Brea
                         {index > 0 && <span aria-hidden="true" className="text-[#36393f]">/</span>}
                         {item.href && !isCurrent ? (
                             <Link className="flex items-center gap-1 text-slate-200 no-underline transition-colors duration-150 hover:text-primary" href={item.href}>
-                                {item.icon && <span className="material-symbols-outlined text-[16px]">{item.icon}</span>}
+                                {item.icon && <Home></Home>}
                                 <span>{item.label}</span>
                             </Link>
                         ) : (
                             <span
                                 aria-current={isCurrent ? "page" : undefined}
-                                className={isCurrent ? "text-size-11 font-bold uppercase leading-14 tracking-[0.05em] text-slate-200 [font-family:'Inter:Bold',sans-serif]" : "text-slate-200"}
+                                className={isCurrent ? "text-size-11 font-bold uppercase leading-14 tracking-wider text-slate-200 font-inter-bold" : "text-slate-200"}
                             >
                                 {item.label}
                             </span>

@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl';
-import { LeagueStagesProps } from '../../@/interfaces/league';
+import { LeagueStagesProps } from '@/interfaces/league';
 import LeagueChampionItem from '@/components/Pages/League/Stages/Chapions/Item';
 import { toTimestamp } from '@/hooks/useLeague';
+import CheckCircle from '@/components/Icons/CheckCircle';
 
 const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) => {
 	const t = useTranslations('league.detail');
@@ -34,9 +35,7 @@ const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) 
                                     </span>
                                 </div>
                                 <span className="px-2 py-0.5 rounded-full bg-surface-base text-mana-black font-label-sm text-label-sm flex items-center gap-1">
-                                    <span className="material-symbols-outlined text-size-14 text-mana-green">
-                                        check_circle
-                                    </span>
+                                    <CheckCircle></CheckCircle>
                                     {t('completed')}
                                 </span>
                             </div>

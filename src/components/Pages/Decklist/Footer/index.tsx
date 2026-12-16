@@ -1,3 +1,4 @@
+import Gavel from '@/components/Icons/Gavel';
 import { useTranslations } from 'next-intl';
 
 const DecklistFooter = () => {
@@ -7,7 +8,7 @@ const DecklistFooter = () => {
 		<footer className="bg-surface-card rounded-xl p-space-lg shadow-md mb-space-2xl">
 			<div className="flex flex-col md:flex-row items-start gap-space-md">
 				<div className="p-2.5 rounded-lg bg-surface-elevated text-arcane-gold shrink-0">
-					<span className="material-symbols-outlined text-size-28">gavel</span>
+					<Gavel />
 				</div>
 				<div className="flex flex-col gap-1.5">
 					<h4 className="font-headline-sm text-headline-sm text-mana-white">

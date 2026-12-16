@@ -57,7 +57,7 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	};
 
 	return (
-		<div className="league-detail flex flex-col gap-space-lg">
+		<div className="league-detail width-1280 flex flex-col gap-space-lg">
 			<Breadcrumb 
 				league = {initialLeague} 
 			/>

@@ -4,27 +4,27 @@ import ContactBreadcrumb from '@/components/Pages/Contact/Breadcrumb';
 import ContactHeader from '@/components/Pages/Contact/Header';
 import ContactForm from '@/components/Pages/Contact/BodyForm';
 import Social from '@/components/Pages/Contact/Social';
-import '@/app/styles/contact.css';
+
 
 const Contact = () => {
-	return (
-		<main className="contact-shell">
-			<div className="contact-content">
-				<ContactBreadcrumb></ContactBreadcrumb>
-				<ContactHeader />
+  return (
+    <main className="relative w-full max-w-screen-xl mx-auto min-h-screen">
+      <div className="flex flex-col items-start gap-8">
+        <ContactBreadcrumb></ContactBreadcrumb>
+        <ContactHeader />
 
-				<div className="contact-grid">
-					<section className="contact-grid__main">
-						<ContactForm />
-					</section>
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          <section className="lg:col-span-7">
+            <ContactForm />
+          </section>
 
-					<aside className="contact-grid__aside contact-aside">
-						<Social />
-					</aside>
-				</div>
-			</div>
-		</main>
-	);
+          <aside className="flex flex-col gap-6 lg:col-span-5">
+            <Social />
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
 };
 
 export default Contact;

@@ -3,7 +3,12 @@ import { useTranslations } from 'next-intl';
 import CalendarMonthIcon from '@/components/Icons/CalendarMonth';
 import GroupIcon from '@/components/Icons/Group';
 import GroupsIcon from '@/components/Icons/Groups';
-import { LeagueVenueLocationProps } from '../../@/interfaces/league';
+import { LeagueVenueLocationProps } from '@/interfaces/league';
+import PinDrop from '@/components/Icons/PinDrop';
+import YellowCup from '@/components/Icons/YellowCup';
+import OpenInNew from '@/components/Icons/OpenInNew';
+import Navigation from '@/components/Icons/Navigation';
+import Help from '@/components/Icons/Help';
 
 const LeagueVenueLocation = ({ league, numTournaments, average }: LeagueVenueLocationProps) => {
 	const t           = useTranslations('league.detail');
@@ -13,9 +18,7 @@ const LeagueVenueLocation = ({ league, numTournaments, average }: LeagueVenueLoc
 		<>
 			<div className="flex flex-col gap-space-sm">
 				<div className="flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
-					<span className="material-symbols-outlined text-size-16">
-						pin_drop
-					</span>
+					<YellowCup></YellowCup>
 					<span>{t('venue_headquarters')}</span>
 				</div>
 
@@ -27,15 +30,11 @@ const LeagueVenueLocation = ({ league, numTournaments, average }: LeagueVenueLoc
 							rel="noopener noreferrer"
 							target="_blank"
 						>
-							<span className="material-symbols-outlined text-primary text-size-18 group-hover:scale-110 transition-transform">
-								location_on
-							</span>
+							<PinDrop></PinDrop>
 							<span className="underline decoration-surface-container-highest group-hover:decoration-primary font-headline-md text-headline-md text-mana-white">
 								{league.locationName}
 							</span>
-							<span className="material-symbols-outlined text-size-14 text-mana-black">
-								open_in_new
-							</span>
+							<OpenInNew className="text-mana-black transition-colors duration-160 ease-contact group-hover:text-mana-white"></OpenInNew>
 						</Link>
 					)}
 					{league.location == null && league.location === '' && (
@@ -74,9 +73,7 @@ const LeagueVenueLocation = ({ league, numTournaments, average }: LeagueVenueLoc
 						rel="noopener noreferrer"
 						target="_blank"
 					>
-						<span className="material-symbols-outlined text-size-18">
-						navigation
-						</span>
+						<Navigation></Navigation>
 						<span>{t('venue_maps')}</span>
 					</Link>
 					<Link
@@ -85,7 +82,7 @@ const LeagueVenueLocation = ({ league, numTournaments, average }: LeagueVenueLoc
 						rel="noopener noreferrer"
 						target="_blank"
 					>
-						<span className="material-symbols-outlined text-size-18">help</span>
+						<Help></Help>
 						<span>{t('venue_contact')}</span>
 					</Link>
 				</div>

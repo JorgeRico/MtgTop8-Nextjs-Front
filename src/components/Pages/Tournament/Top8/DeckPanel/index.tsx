@@ -2,7 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import Decklist from '@/components/Pages/Tournament/Decklist';
-import { DeckPanelProps } from '../../@/interfaces/tournament';
+import { DeckPanelProps } from '@/interfaces/tournament';
+import CloseIcon from '@/components/Icons/Close';
+import Download from '@/components/Icons/Download';
 
 const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckPanelProps) => {
 	const t = useTranslations('tournaments.detail');
@@ -24,9 +26,7 @@ const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckP
 							onClick    = {onExport}
 							type       = "button"
 						>
-							<span className="material-symbols-outlined text-size-16">
-								download
-							</span>
+							<Download></Download>
 							<span className="hidden sm:inline">{t('export_txt')}</span>
 						</button>
 					)}
@@ -36,9 +36,7 @@ const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckP
 						onClick    = {onClose}
 						type       = "button"
 					>
-						<span className="material-symbols-outlined text-size-18">
-							close
-						</span>
+						<CloseIcon className="size-5 shrink-0" />
 					</button>
 				</div>
 			</div>

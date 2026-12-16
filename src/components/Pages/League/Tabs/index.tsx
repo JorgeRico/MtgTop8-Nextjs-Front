@@ -12,7 +12,8 @@ import StatsPanel from '@/components/Layout/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
 import LeagueStandings from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';
-import { LeagueTabsProps } from '../@/interfaces/league';
+import { LeagueTabsProps } from '@/interfaces/league';
+import Sync from '@/components/Icons/Sync';
 
 const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average }: LeagueTabsProps) => {
 	const t         = useTranslations('league.detail');
@@ -71,9 +72,7 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 
 				{lastSync !== '' && (
 					<div className="hidden sm:flex items-center gap-space-xs text-mana-black font-label-sm text-label-sm whitespace-nowrap">
-						<span className="material-symbols-outlined text-size-16 text-mana-green">
-							sync
-						</span>
+						<Sync className="animate-spin text-mana-green" />
 						<span>{t('last_sync', {date: lastSync})}</span>
 					</div>
 				)}

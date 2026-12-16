@@ -2,6 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 import { DecklistPlatformIntegrationProps } from '@/interfaces/pdf';
+import Info from '@/components/Icons/Info';
+import Download from '@/components/Icons/Download';
 
 const metaClass = 'font-label-sm text-label-sm text-mana-black';
 
@@ -24,9 +26,7 @@ const PlatformIntegration = ({ onLoadSample, onReset }: DecklistPlatformIntegrat
 					onClick={onLoadSample}
 					type="button"
 				>
-					<span className="material-symbols-outlined text-size-16 text-mana-blue">
-						download
-					</span>
+					<Download className="material-symbols-outlined text-size-16 text-mana-blue"></Download>
 					<span>{t('load_sample')}</span>
 				</button>
 				<button
@@ -41,9 +41,7 @@ const PlatformIntegration = ({ onLoadSample, onReset }: DecklistPlatformIntegrat
 				</button>
 			</div>
 			<div className="p-2.5 rounded bg-surface-base flex items-start gap-2 text-xs text-mana-black font-body-sm">
-				<span className="material-symbols-outlined text-arcane-gold text-size-16 shrink-0 mt-0.5">
-					info
-				</span>
+				<Info></Info>
 				<span>{t('format_hint')}</span>
 			</div>
 		</div>

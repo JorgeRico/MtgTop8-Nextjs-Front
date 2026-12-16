@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import QueryStatsIcon from '@/components/Icons/QueryStats';
-import { LeagueStandingsProps } from '../@/interfaces/league';
+import { LeagueStandingsProps } from '@/interfaces/league';
 
 const LeagueStandings = ({ standings, isLoading, year }: LeagueStandingsProps) => {
     const t = useTranslations('league.detail');

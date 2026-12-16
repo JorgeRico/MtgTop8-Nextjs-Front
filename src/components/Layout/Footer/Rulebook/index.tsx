@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { endpoints } from "@/endpoints";
+import ContactSupport from '@/components/Icons/ContactSupport';
+import Gavel from '@/components/Icons/Gavel';
 
 const Rulebook = () => {
 	const t = useTranslations('rulebook');
@@ -11,7 +13,7 @@ const Rulebook = () => {
 		<section className="mt-10 mb-10 bg-surface-card rounded-xl p-space-md md:p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-lg">
 			<div className="flex items-start gap-space-md">
 				<span className="material-symbols-outlined text-primary text-size-26">
-					gavel
+					<Gavel></Gavel>
 				</span>
 				<div className="flex flex-col gap-space-xs">
 					<h2 className="font-headline-sm text-headline-sm text-mana-white">
@@ -29,9 +31,7 @@ const Rulebook = () => {
 				className="px-space-md py-space-sm rounded-lg bg-surface-elevated hover:bg-primary-container hover:text-white text-on-surface font-label-md text-label-md transition-colors flex items-center gap-2 shrink-0"
 				href={endpoints.HTTP_CONTACT}
 			>
-				<span className="material-symbols-outlined text-size-18">
-					contact_support
-				</span>
+				<ContactSupport></ContactSupport>
 				<span>{t('contact')}</span>
 			</Link>
 		</section>

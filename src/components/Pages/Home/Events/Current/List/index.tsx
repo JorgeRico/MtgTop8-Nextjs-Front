@@ -3,14 +3,15 @@ import { LeagueType } from '@/types/schemas/league';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
-import { useAssetPath } from '@/hooks/useCommon';
 import { LeagueDetailProps } from '@/interfaces/league';
 import { WithBlured } from '@/types/constants/league';
+import ArrowForward from '@/components/Icons/ArrowForward';
+import { useAssetPath } from '@/hooks/useCommon';
 
 const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailProps>) => {
 	const t                            = useTranslations('league');
-	const { assetPath }                = useAssetPath('home');
 	const router                       = useRouter();
+	const { assetPath }                = useAssetPath('home');
 	const [isPending, startTransition] = useTransition();
 
 	const handlOnClick = (league: LeagueType) => {
@@ -76,7 +77,7 @@ const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailPro
 						type      = "button"
 					>
 						{isPending ? <ButtonSpinner /> : t('View league')}
-						<img src={`${assetPath}/full_arrow_forward.png`} alt="" style={{padding: '4px 0px 2px 3px'}}/>
+						<ArrowForward />
 					</button>
 				</div>
 			</div>

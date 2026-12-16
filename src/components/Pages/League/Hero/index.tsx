@@ -1,8 +1,8 @@
 'use client';
 
 import Hero from '@/components/Layout/Hero';
-import { HeroInfoBadge } from '../@/interfaces/badge';
-import { LeagueDetailProps } from '../@/interfaces/league';
+import { HeroInfoBadge } from '@/interfaces/badge';
+import { LeagueDetailProps } from '@/interfaces/league';
 import { useTranslations } from 'next-intl';
 import { leagueId } from '@/hooks/useLeague';
 import { getFormat } from '@/hooks/useCommon';

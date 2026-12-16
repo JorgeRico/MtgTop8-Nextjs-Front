@@ -1,6 +1,6 @@
 'use client';
 
-import { DeckSectionProps } from '../../@/interfaces/deck';
+import { DeckSectionProps } from '@/interfaces/deck';
 
 const DeckSection = ({section, onCardClick}: DeckSectionProps) => {
 	const total = section.cards.reduce((sum, card) => sum + card.num, 0);

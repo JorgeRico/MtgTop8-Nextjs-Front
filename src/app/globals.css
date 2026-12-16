@@ -1,6 +1,13 @@
 @import 'tailwindcss';
 
 @theme {
+  --font-inter-regular: 'Inter:Regular', Inter, sans-serif;
+  --font-inter-bold: 'Inter:Bold', sans-serif;
+  --font-inter-semibold: 'Inter:Semi Bold', sans-serif;
+  --font-jakarta-bold: 'Plus Jakarta Sans:Bold', sans-serif;
+  --font-jakarta-semibold: 'Plus Jakarta Sans:SemiBold', sans-serif;
+  --font-material-symbols: 'Material Symbols Outlined';
+
   --text-size-10: 10px;
   --text-size-11: 11px;
   --text-size-13: 13px;
@@ -30,7 +37,13 @@
   --color-goldenrod: goldenrod;
   --color-home-action: #ea580c;
   --color-home-action-hover: #c2410c;
+  --color-social-card-hover: #252a30;
 
+  --brightness-112: 1.12;
+
+  --max-width-broadcast-copy: 36rem;
+
+  --basis-broadcast: 420px;
   --spacing-flag: 13.333px;
   --spacing-chevron: 4.317px;
   --spacing-chevron-width: 7px;
@@ -42,13 +55,19 @@
   --spacing-social-27-5: 27.5px;
   --spacing-social-21-5: 21.5px;
   --spacing-social-23: 23px;
+  --spacing-league-card: 101px;
   --spacing-233: 233px;
   --spacing-870: 870px;
   --spacing-90vh: 90vh;
   --spacing-65vh: 65vh;
+  --spacing-social-card-top: 19px;
   --inset-dropdown: calc(100% + 8px);
 
   --leading-14: 14px;
+  --leading-15: 15px;
+  --duration-160: 160ms;
+  --ease-contact: ease;
+  --tracking-0-02: 0.02em;
   --tracking-0-14: 0.14px;
   --tracking-0-24: 0.24px;
   --tracking-0-55: 0.55px;
@@ -65,32 +84,36 @@
   --shadow-hairline: 0 1px 1px rgb(0 0 0 / 5%);
   --shadow-card-soft:
     0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --shadow-black-5: rgb(0 0 0 / 5%);
+  --shadow-black-10: rgb(0 0 0 / 10%);
+  --shadow-black-22: rgb(0 0 0 / 22%);
+  --shadow-social-hover: 0 8px 18px rgb(0 0 0 / 22%);
+  --shadow-live-pulse: 0 0 0 0 rgb(239 68 68 / 35%);
 
   --animate-current-status-blink: current-status-blink 1.5s ease-in-out infinite;
   --animate-circuit-live-blink: circuit-live-blink 1.5s ease-in-out infinite;
-}
-
-body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: var(--text-primary);
-  margin: 0;
-  padding: 0;
-  font-size: 16px;
-  height: 100vh;
+  --animate-live-dot:
+    live-pulse 2.4s ease-out infinite,
+    broadcast-live-blink 1.5s ease-in-out infinite;
 }
 
 :root {
+  --font-system:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
   --background-even: #112230;
   --background-red: rgba(169, 54, 10, 1);
   --background-modal-block: rgba(0, 0, 0, 0.4);
   --background-modal-content: rgb(3 20 32 / 90%);
-  --text-primary: white;
-  --color-gray: gray;
+  --text-primary: #ffffff;
+  --color-gray: #808080;
   --border-modal: rgb(3 20 32);
+  --surface-app: #090d12;
+  --selection-text: #ffffff;
+  --pulse-red-start: rgb(239 68 68 / 35%);
+  --pulse-red-end: rgb(239 68 68 / 0%);
+  --color-transparent: transparent;
   --surface: #101419;
   --surface-container-lowest: #0a0e13;
   --arcane-gold: #eab308;
@@ -130,527 +153,6 @@ body {
   --primary-fixed: #ffdbca;
   --on-background: #e0e2ea;
   --color-cyan: cyan;
-}
-
-.width-1280 {
-  max-width: 1280px;
-}
-
-.bg-surface-card {
-  background: var(--surface-card);
-}
-
-.container {
-  width: 1260px;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-@media (max-width: 1260px) {
-  .container {
-    width: 100%;
-    padding: 0 16px;
-  }
-}
-
-@layer base {
-  :root {
-    color: #f8fafc;
-    background: #090d12;
-    font-family: 'Inter:Regular', Inter, sans-serif;
-    font-synthesis: none;
-  }
-
-  body {
-    min-width: 320px;
-    min-height: 100dvh;
-    background: #090d12;
-  }
-
-  button,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  button {
-    cursor: pointer;
-  }
-}
-
-@font-face {
-  font-family: 'Inter:Bold';
-  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: 'Inter:Regular';
-  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: 'Plus Jakarta Sans:Bold';
-  src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: 'Plus Jakarta Sans:SemiBold';
-  src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-}
-
-@font-face {
-  font-family: 'Inter:Semi Bold';
-  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-}
-
-@layer components {
-}
-
-@keyframes live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(239 68 68 / 35%);
-  }
-  60%,
-  100% {
-    box-shadow: 0 0 0 6px rgb(239 68 68 / 0%);
-  }
-}
-
-@keyframes current-status-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.blink {
-  animation: blink 1.4s ease-in-out infinite;
-}
-
-.blured {
-  filter: blur(4px);
-  pointer-events: none;
-  user-select: none;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes circuit-live-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.archive-page {
-  /* min-height: 100dvh; */
-  /* background: #0a0e13; */
-  padding: 2px 2px 0;
-}
-
-.past-leagues {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.heading-icon {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
-}
-
-.heading-icon img {
-  display: block;
-}
-
-.section-heading h2 {
-  font-family: 'Plus Jakarta Sans:SemiBold', sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 24px;
-}
-
-.section-heading p {
-  color: #94a3b8;
-  font-family: 'Inter:Regular', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-}
-
-.season-picker {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.season-picker span,
-.season-picker button {
-  color: #94a3b8;
-  font-family: 'Inter:Bold', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  letter-spacing: 0.55px;
-  white-space: nowrap;
-}
-
-.season-picker span {
-  padding-right: 8px;
-}
-
-.season-picker button {
-  border-radius: 4px;
-  padding: 4px 10px;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.season-picker button:hover {
-  color: #f8fafc;
-}
-
-.season-picker button.active {
-  color: #f8fafc;
-  background: #1a222d;
-}
-
-.league-stack {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.league-card {
-  display: flex;
-  width: 100%;
-  min-height: 101px;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 12px;
-  padding: 10px 20px;
-  box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
-}
-
-.league-summary {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 16px;
-}
-
-.medal-icon {
-  display: flex;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: var(--surface-container);
-}
-
-.medal-icon img,
-.card-actions img {
-  display: block;
-  flex: 0 0 auto;
-}
-
-.league-copy {
-  min-width: 0;
-}
-
-.winner-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #94a3b8;
-  font-family: 'Inter:Bold', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  letter-spacing: 0.55px;
-  white-space: nowrap;
-}
-
-.winner-row .dot {
-  font-family: 'Inter:Regular', sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0;
-}
-
-.winner-row .winner {
-  color: var(--primary);
-}
-
-.league-copy h2 {
-  padding-top: 2px;
-  color: #f8fafc;
-  font-family: 'Plus Jakarta Sans:SemiBold', sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 24px;
-}
-
-.league-meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-top: 4px;
-  color: #94a3b8;
-  font-family: 'Inter:Regular', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  white-space: nowrap;
-}
-
-.league-meta .completed {
-  color: #10b981;
-}
-
-.card-actions {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-}
-
-.card-actions button {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  border-radius: 8px;
-  padding: 8px 14px;
-  color: #f8fafc;
-  font-family: 'Inter:Semi Bold', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
-  letter-spacing: 0.24px;
-  white-space: nowrap;
-  transition:
-    filter 150ms ease,
-    transform 150ms ease;
-}
-
-.card-actions button:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-.card-actions button:active {
-  transform: translateY(0);
-}
-
-.secondary-action {
-  background: var(--surface-container);
-  border: 1px solid var(--color-goldenrod);
-}
-
-.card-actions .primary-action {
-  background: var(--color-home-action);
-  padding-inline: 16px;
-  border: 1px solid var(--color-goldenrod);
-  box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
-}
-
-button:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-@media (max-width: 760px) {
-  .archive-page {
-    padding: 16px;
-  }
-
-  .section-header {
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .season-picker {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  .season-picker span {
-    width: 100%;
-    padding-right: 0;
-    text-align: right;
-  }
-
-  .league-card {
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .winner-row,
-  .league-meta {
-    flex-wrap: wrap;
-    white-space: normal;
-  }
-
-  .card-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-
-@media (max-width: 560px) {
-  .section-header,
-  .league-card {
-    flex-direction: column;
-  }
-
-  .section-header {
-    align-items: stretch;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-  }
-
-  .section-heading p {
-    margin-top: 2px;
-  }
-
-  .season-picker {
-    justify-content: flex-start;
-  }
-
-  .season-picker span {
-    width: auto;
-    padding-right: 4px;
-    text-align: left;
-  }
-
-  .league-card {
-    padding: 18px;
-  }
-
-  .league-summary {
-    align-items: flex-start;
-  }
-
-  .medal-icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .winner-row .dot {
-    display: none;
-  }
-
-  .winner-row .winner {
-    width: 100%;
-  }
-
-  .card-actions {
-    width: 100%;
-    flex-direction: row;
-  }
-
-  .card-actions button {
-    flex: 1;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 390px) {
-  .league-summary {
-    gap: 10px;
-  }
-
-  .league-meta {
-    gap: 6px 12px;
-  }
-
-  .card-actions {
-    flex-direction: column;
-  }
-}
-
-/* fallback */
-@font-face {
-  font-family: 'Material Symbols Outlined';
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v385/kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1USv9ls.woff2)
-    format('woff2');
-}
-
-/* Icon base class lives in @layer base so that Tailwind utilities such as
-   text-[18px] can override the default font-size. Unlayered rules always beat
-   layered ones, which previously pinned every icon to 24px. */
-@layer base {
-  .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined';
-    font-weight: normal;
-    font-style: normal;
-    font-size: 24px;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    display: inline-block;
-    white-space: nowrap;
-    word-wrap: normal;
-    direction: ltr;
-    -webkit-font-feature-settings: 'liga';
-    -webkit-font-smoothing: antialiased;
-  }
 }
 
 @theme inline {
@@ -709,15 +211,7 @@ button:focus-visible {
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-display-hero: 'Plus Jakarta Sans', sans-serif;
   --font-display-hero-mobile: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-body-sm: 'Inter', sans-serif;
-  --font-body-md: 'Inter', sans-serif;
-  --font-body-lg: 'Inter', sans-serif;
-  --font-label: 'Inter', sans-serif;
-  --font-label-sm: 'Inter', sans-serif;
-  --font-label-md: 'Inter', sans-serif;
-  --font-label-lg: 'Inter', sans-serif;
-  --font-stat-mono: 'Inter', sans-serif;
+
 
   /* ── Radius ───────────────────────────────────────────────────────── */
   --radius-default: 0.25rem;
@@ -795,64 +289,83 @@ button:focus-visible {
   --text-stat-mono--font-weight: 700;
 }
 
-button.form-padding {
-  padding: 5px 0px;
+body {
+  font-family: var(--font-system);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  height: 100vh;
 }
 
-@layer components {
-  .league-detail,
-  .tournament-detail-stats {
-    position: relative;
+.width-1280 {
+  max-width: 1280px;
+}
+
+.bg-surface-card {
+  background: var(--surface-card);
+}
+
+.container {
+  width: 1260px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 1260px) {
+  .container {
     width: 100%;
-    max-width: 1280px;
-    min-height: calc(100dvh - 5rem);
-    margin-inline: auto;
-    color: var(--on-surface);
-    font-family: 'Inter:Regular', Inter, sans-serif;
-    font-size: 14px;
-    line-height: 20px;
+    padding: 0 16px;
+  }
+}
+
+@layer base {
+  :root {
+    color: var(--mana-white);
+    background: var(--surface-app);
+    font-family: var(--font-inter-regular);
+    font-synthesis: none;
   }
 
-  .league-detail::before,
-  .tournament-detail-stats::before,
-  .league-detail::after,
-  .tournament-detail-stats::after {
-    position: absolute;
-    z-index: -1;
-    border-radius: 9999px;
-    content: '';
-    pointer-events: none;
-    filter: blur(80px);
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    background: var(--surface-app);
   }
 
-  .league-detail::before,
-  .tournament-detail-stats::before {
-    top: -8rem;
-    left: 12%;
-    width: 24rem;
-    height: 24rem;
-    background: var(--ember-glow);
+  button,
+  a {
+    -webkit-tap-highlight-color: var(--color-transparent);
   }
 
-  .league-detail::after,
-  .tournament-detail-stats::after {
-    top: 18rem;
-    right: -6rem;
-    width: 22rem;
-    height: 22rem;
-    background: var(--cyan-glow);
+  button {
+    cursor: pointer;
   }
+}
 
-  .league-detail ::selection,
-  .tournament-detail-stats ::selection {
-    background: var(--primary-container);
-    color: #fff;
+@layer base {
+  .material-symbols-outlined {
+    font-family: var(--font-material-symbols);
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
   }
+}
 
-  .league-detail [role='tabpanel'],
-  .tournament-detail-stats [role='tabpanel'] {
-    min-height: 16rem;
-  }
+button.form-padding {
+  padding: 5px 0px;
 }
 
 .icon-18 {
@@ -861,8 +374,50 @@ button.form-padding {
 }
 
 @layer base {
-    button {
-        padding: 10px 20px;
-    }
+  button {
+    padding: 5px 0px;
+  }
 }
 
+
+@utility contact-form-control {
+  &[aria-invalid='true'] {
+    border-color: var(--mana-red);
+  }
+}
+
+@utility contact-response-strong {
+  & strong {
+    font-family: var(--font-inter-bold);
+    font-weight: 700;
+  }
+}
+
+@utility contact-select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+
+@utility contact-select-chevron-hover {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23e0e2ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@utility contact-select-chevron-focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@utility contact-select-options {
+  & option {
+    background: var(--surface-card);
+    color: var(--on-surface);
+  }
+
+  & option:disabled {
+    background: var(--surface-base);
+    color: var(--mana-black);
+    -webkit-text-fill-color: var(--mana-black);
+    opacity: 1;
+  }
+}
