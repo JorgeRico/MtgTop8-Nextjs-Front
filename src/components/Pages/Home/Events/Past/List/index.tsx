@@ -3,35 +3,28 @@
 import { useTranslations } from 'next-intl';
 import { LeagueType } from '@/types/schemas/league';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import useAssetPath from '@/hooks/useAssetPath';
 import { PastLeaguesComponentProps } from '@/types/interfaces/league';
 
-export default function PastLeagues({leagues}: PastLeaguesComponentProps) {
-	const t                                     = useTranslations('past-leagues');
-	const { assetPath }                         = useAssetPath('home');
-	const router                                = useRouter();
-	const [isPending, startTransition]          = useTransition();
-	const [pendingLeagueId, setPendingLeagueId] = useState<string | null>(null);
+type PastLeaguesProps = PastLeaguesComponentProps & {
+	isBlured?: boolean;
+};
+
+export default function PastLeagues({leagues, isBlured = false}: PastLeaguesProps) {
+	const t             = useTranslations('past-leagues');
+	const { assetPath } = useAssetPath('home');
+	const router        = useRouter();
 
 	const handlOnClick = (league: LeagueType) => {
 		router.push('/leagues/' + league.id);
-	};
-
-	const handleViewLeague = (league: LeagueType) => {
-		setPendingLeagueId(league.id);
-		startTransition(() => {
-			router.push('/leagues/' + league.id);
-		});
 	};
 
 	return (
 		<main className="archive-page">
 			<section className="past-leagues" aria-labelledby="past-leagues-title">
 				<div className="league-stack" aria-live="polite">
-					{leagues.map((league, index) => (
-						<article className="league-card bg-surface-card mb-1.5" key={index}>
+					{leagues.map((league) => (
+						<article className={`league-card bg-surface-card mb-1.5 ${isBlured ? 'blink blured' : ''}`} key={league.id}>
 							<div className="league-summary">
 								<span className="medal-icon" aria-hidden="true">
 									<img src={`${assetPath}/badge.png`} alt="" />
@@ -59,25 +52,12 @@ export default function PastLeagues({leagues}: PastLeaguesComponentProps) {
 							<div className="card-actions">
 								<button
 									className = "secondary-action cursor-pointer"
+									disabled  = {isBlured}
 									type      = "button"
 									onClick   = {() => handlOnClick(league)}
 								>
 									<img src={`${assetPath}/list.png`} alt="" />
-									{t('Top 8 Decks')}
-								</button>
-								<button
-									aria-busy = {isPending && pendingLeagueId === league.id}
-									className = "primary-action cursor-pointer"
-									disabled  = {isPending && pendingLeagueId === league.id}
-									type      = "button"
-									onClick   = {() => handleViewLeague(league)}
-								>
-									{isPending && pendingLeagueId === league.id ? (
-										<ButtonSpinner />
-									) : (
-										t('View league')
-									)}
-									<img src={`${assetPath}/full_arrow_forward.png`} alt="" />
+									{t('Tournaments')}
 								</button>
 							</div>
 						</article>

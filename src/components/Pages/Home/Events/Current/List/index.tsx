@@ -6,7 +6,11 @@ import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import useAssetPath from '@/hooks/useAssetPath';
 import { LeagueDetailProps } from '@/types/interfaces/league';
 
-const CurrentComponent = ({league}: LeagueDetailProps) => {
+type CurrentComponentProps = LeagueDetailProps & {
+	isBlured?: boolean;
+};
+
+const CurrentComponent = ({league, isBlured = false}: CurrentComponentProps) => {
 	const t                            = useTranslations('league');
 	const { assetPath }                = useAssetPath('home');
 	const router                       = useRouter();
@@ -19,7 +23,7 @@ const CurrentComponent = ({league}: LeagueDetailProps) => {
 	};
 
 	return (
-		<article className="relative flex min-h-233 min-w-0 flex-col justify-between rounded-xl bg-surface-card p-6 shadow-card-soft transition-transform duration-200 hover:-translate-y-0.5">
+		<article className={`relative flex min-h-233 min-w-0 flex-col justify-between rounded-xl bg-surface-card p-6 shadow-card-soft transition-transform duration-200 ${isBlured ? 'blink blured' : 'hover:-translate-y-0.5'}`}>
 			<div className="flex w-full flex-col gap-4">
 				<div className="flex w-full items-start justify-between gap-3">
 					<div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-container">
@@ -69,13 +73,13 @@ const CurrentComponent = ({league}: LeagueDetailProps) => {
 					</div>
 					<button
 						aria-busy = {isPending}
-						className = "group cursor-pointer flex shrink-0 items-center gap-1 rounded-lg bg-primary-container px-4 py-2 font-inter-semibold text-sm leading-5 tracking-0-14 text-white shadow-hairline transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach disabled:opacity-80"
-						disabled  = {isPending}
+						className = "group cursor-pointer flex shrink-0 items-center gap-1 rounded-lg border border-goldenrod px-4 py-2 font-inter-semibold text-sm leading-5 tracking-0-14 text-white shadow-hairline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach disabled:opacity-80"
+						disabled  = {isPending || isBlured}
 						onClick   = {() => handlOnClick(league)}
 						type      = "button"
 					>
 						{isPending ? <ButtonSpinner /> : t('View league')}
-						<img src={`${assetPath}/full_arrow_forward.png`} alt="" />
+						<img src={`${assetPath}/full_arrow_forward.png`} alt="" style={{padding: '4px 0px 2px 3px'}}/>
 					</button>
 				</div>
 			</div>

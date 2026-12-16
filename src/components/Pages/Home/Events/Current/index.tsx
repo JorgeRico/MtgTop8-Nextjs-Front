@@ -3,19 +3,17 @@
 import endpoints from '@/types/server/endpoints';
 import { useState, useEffect } from 'react';
 import { getAxiosEndpoint } from '@/hooks/useApi';
-import { useTranslations } from 'next-intl';
 import { LeagueType } from '@/types/schemas/league';
 import { AxiosResponse } from 'axios';
 import CurrentComponent from '@/components/Pages/Home/Events/Current/List';
-import Spinner from '@/components/Spinner';
 import CurrentLeaguesHeader from '@/components/Pages/Home/Events/Current/Header';
+import { fakeCurrentLeagues } from '@/fakeData/fakeLeagues';
 
 const MIN_LOADING_MS = 1000;
 
 const CurrentEvents = ({title}: {title: string}) => {
 	const [ currentLeagues, setCurrentLeagues ] = useState<LeagueType[]>([]);
 	const [ isLoading, setIsLoading ]           = useState<boolean>(true);
-	const t                                     = useTranslations('current-leagues');
 
 	useEffect(() => {
 		let active = true;
@@ -64,13 +62,13 @@ const CurrentEvents = ({title}: {title: string}) => {
 						<CurrentLeaguesHeader title={title}></CurrentLeaguesHeader>
 					</header>
 					<div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-						{isLoading ? (
-							<Spinner label={t('loading-current-leagues')} />
-						) : (
-							currentLeagues.map((league, index) => (
-								<CurrentComponent key={index} league={league}></CurrentComponent>
+						{isLoading
+							? fakeCurrentLeagues.map((league) => (
+								<CurrentComponent key={league.id} league={league} isBlured />
 							))
-						)}
+							: currentLeagues.map((league) => (
+								<CurrentComponent key={league.id} league={league} />
+							))}
 					</div>
 				</section>
 			</main>

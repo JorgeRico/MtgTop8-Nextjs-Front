@@ -4,12 +4,11 @@ import PastLeaguesComponent from "@/components/Pages/Home/Events/Past/List";
 import endpoints from "@/types/server/endpoints";
 import { useState, useEffect } from "react";
 import { getAxiosEndpoint, addUrlPaginationParams } from '@/hooks/useApi';
-import { useTranslations } from 'next-intl';
 import { LeagueType, PastLeagues } from "@/types/schemas/league";
 import { AxiosResponse } from 'axios';
-import Spinner from '@/components/Spinner';
 import PastEventsFooter from '@/components/Pages/Home/Events/Past/Footer';
 import PastEventsHeader from '@/components/Pages/Home/Events/Past/Header';
+import { fakePastLeagues } from '@/fakeData/fakeLeagues';
 
 const MIN_LOADING_MS = 1000;
 
@@ -19,7 +18,6 @@ const PastEvents = ({title} : {title: string}) => {
     const [ totalPastLeagues, setTotalPastLeagues ] = useState<number>(0);
     const numItems : number                         = 5;
     const [ currentPage, setCurrentPage ]           = useState<number>(1);
-    const t                                         = useTranslations('past-leagues');
 
     useEffect(() => {
         let active = true;
@@ -69,12 +67,9 @@ const PastEvents = ({title} : {title: string}) => {
                                 numItems         = {numItems} 
                                 currentPage      = {currentPage} 
                                 setCurrentPage   = {setCurrentPage}
+                                isLoading        = {isLoading}
                             />
-                            {isLoading ? (
-                                <Spinner label={t('loading-past-leagues')} />
-                            ) : (
-                                <PastLeaguesComponent leagues={pastLeagues}></PastLeaguesComponent>
-                            )}
+                            <PastLeaguesComponent leagues={isLoading ? fakePastLeagues : pastLeagues} isBlured={isLoading}></PastLeaguesComponent>
                         </div>
                         <PastEventsFooter></PastEventsFooter>
                     </div>

@@ -8,7 +8,7 @@ const Pagination = ({ total, itemsPerPage, currentPage, setCurrentPage, isDisabl
     const [ pageArray, setPageArray ] = useState<number[]>([]);
     const t                           = useTranslations('language');
     
-    const handleClick = (number) => {
+    const handleClick = (number: number) => {
         setCurrentPage(number);
     }
 
@@ -38,7 +38,7 @@ const Pagination = ({ total, itemsPerPage, currentPage, setCurrentPage, isDisabl
                         <span>&#171;</span>
                     </button>
                     {pageArray?.map((number) => (
-                        <button key={number} aria-label={t('Current page')} disabled={number == currentPage} className={number != currentPage ? "cursor-pointer" : "active currentdisabled"} onClick={() => handleClick(number)}>{number}</button>
+                        <button key={number} aria-label={t('Current page')} disabled={isDisabled || number == currentPage} className={number != currentPage ? "cursor-pointer" : "active currentdisabled"} onClick={() => handleClick(number)}>{number}</button>
                     ))}
                     <button aria-label={t('Next page')} className={lastPage == currentPage ? "hidden" : "hidden cursor-pointer" } onClick={() => handleClickNext()}>
                         <span>&#187;</span>
