@@ -3,7 +3,7 @@ import type {IconProps} from '@/components/Icons/types';
 const SpinnerIcon = ({className = ''}: IconProps) => (
   <svg
     aria-hidden="true"
-    className={`common-spinner-icon animate-spin ${className}`}
+    className={`animate-spin ${className}`.trim()}
     fill="currentColor"
     viewBox="0 0 24 24"
   >

@@ -8,7 +8,6 @@ import { LeagueType } from '@/types/schemas/league';
 import { AxiosResponse } from 'axios';
 import CurrentComponent from '@/components/Pages/Home/Events/Current/List';
 import Spinner from '@/components/Spinner';
-import '@/app/styles/current_events.css';
 import CurrentLeaguesHeader from '@/components/Pages/Home/Events/Current/Header';
 
 const MIN_LOADING_MS = 1000;

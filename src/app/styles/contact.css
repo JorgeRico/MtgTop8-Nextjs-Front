@@ -165,8 +165,7 @@
 
   /* Validation */
   .contact-input[aria-invalid="true"],
-  .contact-select[aria-invalid="true"],
-  .contact-textarea[aria-invalid="true"] {
+  .contact-select[aria-invalid="true"] {
     border-color: #ef4444;
   }
 
@@ -199,8 +198,7 @@
   }
 
   .contact-input,
-  .contact-select,
-  .contact-textarea {
+  .contact-select {
     width: 100%;
     padding: 10px 14px;
     border: 1px solid #2a3649;
@@ -216,26 +214,18 @@
       border-color 160ms ease;
   }
 
-  .contact-textarea {
-    padding: 14px;
-    resize: vertical;
-  }
-
-  .contact-input::placeholder,
-  .contact-textarea::placeholder {
+  .contact-input::placeholder {
     color: #94a3b8;
     opacity: 1;
   }
 
   .contact-input:hover,
-  .contact-select:hover,
-  .contact-textarea:hover {
+  .contact-select:hover {
     border-color: #31353b;
   }
 
   .contact-input:focus,
-  .contact-select:focus,
-  .contact-textarea:focus {
+  .contact-select:focus {
     outline: none;
     border-color: #06b6d4;
     /* background-color (not the shorthand) so the select chevron survives focus */
@@ -510,68 +500,4 @@
     color: #f8fafc;
   }
 
-  /* FAQ */
-  .contact-faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
 
-  .contact-faq {
-    border-radius: 8px;
-    background: #0b0f14;
-    overflow: hidden;
-  }
-
-  .contact-faq__trigger {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 14px;
-    border: 0;
-    background: transparent;
-    color: #e0e2ea;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 160ms ease;
-  }
-
-  .contact-faq__trigger:hover {
-    background: #1a222d;
-  }
-
-  .contact-faq__trigger:focus-visible {
-    outline: 2px solid #06b6d4;
-    outline-offset: -2px;
-  }
-
-  .contact-faq__question {
-    font-family: "Inter:Semi Bold", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
-    letter-spacing: 0.02em;
-  }
-
-  .contact-faq__icon {
-    color: #31353b;
-    font-size: 18px;
-    flex: 0 0 auto;
-    transition: transform 160ms ease;
-  }
-
-  .contact-faq__trigger[aria-expanded="true"] .contact-faq__icon {
-    color: #06b6d4;
-    transform: rotate(180deg);
-  }
-
-  .contact-faq__answer {
-    padding: 14px 14px;
-    color: #94a3b8;
-    font-family: "Inter:Regular", sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-  }

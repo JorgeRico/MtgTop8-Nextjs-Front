@@ -2,7 +2,6 @@ import { NextIntlClientProvider } from 'next-intl';
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import "./globals.css";
-import "./styles/styles.css";
 import { getLocale } from 'next-intl/server';
 import type { Viewport, Metadata } from 'next';
 import { baseUrl } from "@/types/server/baseUrl";

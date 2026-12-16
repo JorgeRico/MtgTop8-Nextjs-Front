@@ -62,6 +62,9 @@
   --shadow-hairline: 0 1px 1px rgb(0 0 0 / 5%);
   --shadow-card-soft:
     0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+
+  --animate-current-status-blink: current-status-blink 1.5s ease-in-out infinite;
+  --animate-circuit-live-blink: circuit-live-blink 1.5s ease-in-out infinite;
 }
 
 body {
@@ -132,14 +135,6 @@ body {
 
 .bg-surface-card {
   background: var(--surface-card);
-}
-
-.tone-peach {
-  color: var(--primary);
-}
-
-.tone-cyan {
-  color: var(--color-cyan);
 }
 
 .container {
@@ -225,6 +220,28 @@ body {
   60%,
   100% {
     box-shadow: 0 0 0 6px rgb(239 68 68 / 0%);
+  }
+}
+
+@keyframes current-status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes circuit-live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
   }
 }
 
@@ -812,11 +829,14 @@ button.form-padding {
   }
 }
 
-.size-8-width {
-  width: calc(var(--spacing) * 8);
-}
-
 .icon-18 {
   width: 18px;
   height: 18px;
 }
+
+@layer base {
+    button {
+        padding: 10px 20px;
+    }
+}
+
