@@ -2,16 +2,7 @@
 
 import { useEffect } from 'react';
 import CloseIcon from '@/components/Icons/Close';
-
-interface CardModalState {
-	src  : string;
-	name : string;
-}
-
-interface StatsPanelProps {
-	cardModal    : CardModalState | null;
-	setCardModal : (cardModal: CardModalState | null) => void;
-}
+import { StatsPanelProps } from '@/interfaces/modal';
 
 const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {
 	
@@ -38,7 +29,7 @@ const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {
 					role="dialog"
 				>
 					<div
-						className="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-xl bg-surface-container-low shadow-2xl"
+						className="flex max-h-90vh w-full max-w-md flex-col overflow-hidden rounded-xl bg-surface-container-low shadow-2xl"
 						onClick={(event) => event.stopPropagation()}
 					>
 						<div className="flex items-center justify-between bg-surface-container p-space-md">
