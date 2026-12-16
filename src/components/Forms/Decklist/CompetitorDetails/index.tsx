@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import FormInput from '@/components/Forms/Input';
 import { FORMATS } from '@/fakeData/fakeDecklistData';
 import { DecklistCompetitorDetailsProps } from '@/interfaces/pdf';
+import Pin from '@/components/Icons/Pin';
+import Badge from '@/components/Icons/Badge';
 
 const inputClass = 'w-full bg-surface-base text-mana-white rounded-lg px-3.5 py-2.5 font-body-md text-body-md placeholder:text-mana-black/50 focus:outline-none focus:ring-2 focus:ring-primary shadow-inner';
 const labelClass = 'font-label-md text-label-md text-mana-white flex items-center justify-between';
@@ -16,9 +18,7 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 		<div className="bg-surface-card rounded-xl p-space-lg shadow-lg flex flex-col gap-space-md">
 			<div className="flex items-center justify-between pb-space-xs">
 				<div className="flex items-center gap-2">
-					<span className="material-symbols-outlined text-primary text-size-22">
-						badge
-					</span>
+					<Badge className="text-primary"></Badge>
 					<h2 className="font-headline-sm text-headline-sm text-mana-white">
 						{t('competitor_details')}
 					</h2>
@@ -76,11 +76,7 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 					</>
 				}
 				labelClassName   = {labelClass}
-				leadingIcon      = {
-					<span className="material-symbols-outlined absolute left-3 text-mana-black text-size-18">
-						pin
-					</span>
-				}
+				leadingIcon      = {<Pin className="absolute left-3 text-mana-black text-size-18"></Pin>}
 				name             = "dci-id"
 				onChange         = {(e) => onPlayerIdChange(e.target.value)}
 				placeholder      = {t('circuit_player_id_placeholder')}

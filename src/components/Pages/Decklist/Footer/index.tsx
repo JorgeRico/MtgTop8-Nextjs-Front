@@ -1,3 +1,4 @@
+import ChevronRight from '@/components/Icons/ChevronRight';
 import Gavel from '@/components/Icons/Gavel';
 import { useTranslations } from 'next-intl';
 
@@ -19,27 +20,19 @@ const DecklistFooter = () => {
 					</p>
 					<ul className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm text-mana-black">
 						<li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-							<span className="material-symbols-outlined text-mana-blue text-size-16">
-								chevron_right
-							</span>
+							<ChevronRight className="text-mana-blue"></ChevronRight>
 							<span>{t('mtr_rule_1')}</span>
 						</li>
 						<li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-							<span className="material-symbols-outlined text-mana-blue text-size-16">
-								chevron_right
-							</span>
+							<ChevronRight className="text-mana-blue"></ChevronRight>
 							<span>{t('mtr_rule_2')}</span>
 						</li>
 						<li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-							<span className="material-symbols-outlined text-mana-blue text-size-16">
-								chevron_right
-							</span>
+							<ChevronRight className="text-mana-blue"></ChevronRight>
 							<span>{t('mtr_rule_3')}</span>
 						</li>
 						<li className="flex items-center gap-2 bg-surface-base/60 p-2 rounded">
-							<span className="material-symbols-outlined text-mana-blue text-size-16">
-								chevron_right
-							</span>
+							<ChevronRight className="text-mana-blue"></ChevronRight>
 							<span>{t('mtr_rule_4')}</span>
 						</li>
 					</ul>

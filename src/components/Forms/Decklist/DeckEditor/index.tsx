@@ -3,6 +3,10 @@
 import { useTranslations } from 'next-intl';
 import FormTextArea from '@/components/Forms/TextArea';
 import { DeckEditorProps } from '@/interfaces/pdf';
+import CheckCircle from '@/components/Icons/CheckCircle';
+import Error from '@/components/Icons/Error';
+import ViewColumn from '@/components/Icons/ViewColumn';
+import AutoStories from '@/components/Icons/AutoStories';
 
 const textareaClassName = 'w-full bg-surface-base text-mana-white rounded-lg p-3.5 font-stat-mono text-body-md placeholder:text-mana-black/40 focus:outline-none focus:ring-2 shadow-inner resize-y leading-relaxed tracking-wide';
 
@@ -14,17 +18,13 @@ const DeckEditor = ({ isMainboardValid, isSideboardValid, mainboard, mainboardCo
 			<div className="bg-surface-card rounded-xl p-space-lg shadow-lg flex flex-col gap-space-sm relative">
 				<div className="flex flex-wrap items-center justify-between gap-2 pb-space-xs">
 					<div className="flex items-center gap-2">
-						<span className="material-symbols-outlined text-mana-blue text-size-22">
-							view_column
-						</span>
+						<ViewColumn className="text-mana-blue"></ViewColumn>
 						<h2 className="font-headline-sm text-headline-sm text-mana-white">
 							{t('mainboard_title')}
 						</h2>
 					</div>
 					<div className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-stat-mono text-label-md shadow-sm ${isMainboardValid ? 'bg-mana-green/15 text-mana-green' : 'bg-error-container/20 text-error'}`}>
-						<span className="material-symbols-outlined text-size-16">
-							{isMainboardValid ? 'check_circle' : 'error'}
-						</span>
+						{isMainboardValid ? <CheckCircle></CheckCircle> : <Error></Error> }
 						<span>{mainboardCount}</span> / 60 {t('cards')}
 					</div>
 				</div>
@@ -51,16 +51,14 @@ const DeckEditor = ({ isMainboardValid, isSideboardValid, mainboard, mainboardCo
 			<div className="bg-surface-card rounded-xl p-space-lg shadow-lg flex flex-col gap-space-sm relative">
 				<div className="flex flex-wrap items-center justify-between gap-2 pb-space-xs">
 					<div className="flex items-center gap-2">
-						<span className="material-symbols-outlined text-arcane-gold text-size-22">
-							auto_stories
-						</span>
+						<AutoStories className="text-arcane-gold"></AutoStories>
 						<h2 className="font-headline-sm text-headline-sm text-mana-white">
 							{t('sideboard_title')}
 						</h2>
 					</div>
 					<div className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-stat-mono text-label-md shadow-sm ${isSideboardValid ? 'bg-mana-green/15 text-mana-green' : 'bg-error-container/20 text-error'}`}>
 						<span className="material-symbols-outlined text-size-16">
-							{isSideboardValid ? 'check_circle' : 'error'}
+							{isSideboardValid ? <CheckCircle></CheckCircle> : <Error></Error>}
 						</span>
 						<span>{sideboardCount}</span> / 15 {t('cards')}
 					</div>

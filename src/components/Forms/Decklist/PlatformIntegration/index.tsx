@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { DecklistPlatformIntegrationProps } from '@/interfaces/pdf';
 import Info from '@/components/Icons/Info';
 import Download from '@/components/Icons/Download';
+import DeleteSweep from '@/components/Icons/DeleteSweep';
 
 const metaClass = 'font-label-sm text-label-sm text-mana-black';
 
@@ -34,9 +35,7 @@ const PlatformIntegration = ({ onLoadSample, onReset }: DecklistPlatformIntegrat
 					onClick={onReset}
 					type="button"
 				>
-					<span className="material-symbols-outlined text-size-16">
-						delete_sweep
-					</span>
+					<DeleteSweep></DeleteSweep>
 					<span>{t('reset_fields')}</span>
 				</button>
 			</div>

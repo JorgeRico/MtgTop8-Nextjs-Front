@@ -3,6 +3,9 @@
 import { useTranslations } from 'next-intl';
 import ActionButton from '@/components/Forms/ActionButton';
 import { DecklistExportPanelProps } from '@/interfaces/pdf';
+import VerifiedUser from '@/components/Icons/VerifiedUser';
+import Error from '@/components/Icons/Error';
+import Lock from '@/components/Icons/Lock';
 
 const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainboardValid, isSideboardValid, mainboardCount, onCopyPlaintext, playerId, showButton, showError, sideboardCount }: DecklistExportPanelProps) => {
 	const t       = useTranslations('decklist');
@@ -10,7 +13,7 @@ const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainbo
 
 	return (
 		<section className="bg-surface-card rounded-xl p-space-lg md:p-space-xl shadow-2xl mb-space-xl relative overflow-hidden">
-			<div className="absolute inset-0 bg-gradient-to-r from-primary-container/10 via-transparent to-mana-blue/10 pointer-events-none"></div>
+			<div className="absolute inset-0 bg-linear-to-r from-primary-container/10 via-transparent to-mana-blue/10 pointer-events-none"></div>
 				<div className="relative z-10 flex flex-col gap-space-lg">
 					<div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
 						<div>
@@ -23,9 +26,7 @@ const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainbo
 						</div>
 						<div className="flex items-center gap-2">
 							<span className="px-3 py-1 rounded bg-surface-elevated text-mana-white font-label-md text-label-md flex items-center gap-1.5 shadow-sm">
-							<span className="material-symbols-outlined text-size-16 text-mana-green">
-								lock
-							</span>
+							<Lock className="text-mana-green"></Lock>
 							{t('a4_ready')}
 							</span>
 						</div>
@@ -75,9 +76,7 @@ const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainbo
 								<span className={`font-stat-mono text-body-lg font-bold ${isLegal ? 'text-mana-green' : 'text-error'}`}>
 									{mainboardCount} / {sideboardCount}
 								</span>
-								<span className={`material-symbols-outlined text-size-18 ${isLegal ? 'text-mana-green' : 'text-error'}`}>
-									verified_user
-								</span>
+								<VerifiedUser className={`material-symbols-outlined text-size-18 ${isLegal ? 'text-mana-green' : 'text-error'}`}></VerifiedUser>
 							</div>
 							<span className={`text-size-11 ${isLegal ? 'text-mana-green' : 'text-error'}`}>
 								{isLegal ? t('decklist_legal') : t('decklist_illegal')}
@@ -124,9 +123,7 @@ const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainbo
 						className="flex items-center gap-2 rounded-lg bg-error-container/20 px-3.5 py-2.5 text-error text-xs font-body-sm"
 						role="alert"
 					>
-						<span className="material-symbols-outlined text-size-18">
-						error
-						</span>
+						<Error></Error>
 						<span>{errorMessage}</span>
 					</div>
 				)}

@@ -7,6 +7,7 @@ import FormSelect from '@/components/Forms/Select';
 import ContactSuccessToast from '@/components/Pages/Contact/SuccessToast';
 import useContactForm from '@/hooks/useContactForm';
 import ArrowForward from '@/components/Icons/ArrowForward';
+import Verified from '@/components/Icons/Verified';
 
 const ContactForm = () => {
   const t = useTranslations('contact');
@@ -93,9 +94,7 @@ const ContactForm = () => {
             <ArrowForward></ArrowForward>
           </button>
           <div className="contact-response-strong flex items-center gap-2 font-inter-regular text-size-12 font-normal leading-4 text-on-surface">
-            <span className="material-symbols-outlined text-arcane-gold text-size-18">
-              verified
-            </span>
+            <Verified className="text-mana-green"></Verified>
             <span>{t('response_time')}</span>
           </div>
         </div>

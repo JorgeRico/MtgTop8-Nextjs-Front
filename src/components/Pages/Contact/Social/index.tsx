@@ -4,6 +4,11 @@ import {useTranslations} from 'next-intl';
 import {platformData, Platform} from '@/types/constants/social';
 import Link from 'next/link';
 import OpenInNew from '@/components/Icons/OpenInNew';
+import Hub from '@/components/Icons/Hub';
+import InstagramIcon from '@/components/Icons/Instagram';
+import XIcon from '@/components/Icons/X';
+import YoutubeIcon from '@/components/Icons/Youtube';
+import TwitchIcon from '@/components/Icons/Twitch';
 
 const Social = () => {
   const t = useTranslations('contact');
@@ -11,9 +16,7 @@ const Social = () => {
   return (
     <div className="relative flex flex-col gap-6 overflow-hidden rounded-xl bg-surface-card p-6 shadow-card-soft md:p-8">
       <h2 className="flex items-center gap-2 font-jakarta-semibold text-size-18 font-semibold leading-6 text-arcane-gold">
-        <span className="material-symbols-outlined text-size-20 text-arcane-gold">
-          hub
-        </span>
+        <Hub className="text-arcane-gold"></Hub>
         {t('official_channels')}
       </h2>
 
@@ -34,9 +37,10 @@ const Social = () => {
                   className="flex size-9 shrink-0 items-center justify-center rounded-lg"
                   style={{background: data.bg, color: data.fg}}
                 >
-                  <span className="material-symbols-outlined text-size-20">
-                    {data.icon}
-                  </span>
+                    {data.icon == "photo_camera" && <InstagramIcon className="mt-1.25" height={25}></InstagramIcon>}
+                    {data.icon == "tag" && <XIcon className="mt-1.25" height={25}></XIcon>}
+                    {data.icon == "smart_display" && <YoutubeIcon className="mt-1.25" height={25}></YoutubeIcon>}
+                    {data.icon == "live_tv" && <TwitchIcon className="mt-1.25" height={25}></TwitchIcon>}
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 text-mana-white transition-colors duration-160 ease-contact group-hover:text-mana-blue">

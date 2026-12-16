@@ -1,5 +1,9 @@
 'use client';
 
+import ArrowForward from '@/components/Icons/ArrowForward';
+import ContentCopy from '@/components/Icons/ContentCopy';
+import PictureAsPdf from '@/components/Icons/PictureAsPdf';
+import Print from '@/components/Icons/Print';
 import {ButtonHTMLAttributes, ReactNode} from 'react';
 
 type ActionButtonVariant = 'primary' | 'secondary';
@@ -24,17 +28,19 @@ const ActionButton = ({ variant, leadingIcon, leadingIconClassName = 'text-size-
 		type      = {type}
 		{...props}
 	>
-		{leadingIcon && (
-			<span className={`material-symbols-outlined ${leadingIconClassName}`}>
-				{leadingIcon}
-			</span>
+		{leadingIcon == "picture_as_pdf" && (
+			<PictureAsPdf className={leadingIconClassName}></PictureAsPdf>
 		)}
+
+		{leadingIcon == "content_copy" && (
+			<ContentCopy className={leadingIconClassName}></ContentCopy>
+		)}
+
+		{leadingIcon == "print" && (
+			<Print className={leadingIconClassName}></Print>
+		)}
+
 		<span>{children}</span>
-		{trailingIcon && (
-			<span className={`material-symbols-outlined ${trailingIconClassName}`}>
-				{trailingIcon}
-			</span>
-		)}
 	</button>
 );
 

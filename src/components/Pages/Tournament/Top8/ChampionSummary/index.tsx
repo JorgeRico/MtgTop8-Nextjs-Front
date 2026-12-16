@@ -6,6 +6,7 @@ import GroupIcon from '@/components/Icons/Group';
 import TrophyIcon from '@/components/Icons/Trophy';
 import Spinner from '@/components/Spinner';
 import { ChampionSummaryProps } from '@/interfaces/tournament';
+import EmojiEvents from '@/components/Icons/EmojiEvents';
 
 const ChampionSummary = ({ champion, hasLoaded, isLoading, tournament }: ChampionSummaryProps) => {
 	const t = useTranslations('tournaments.detail');
@@ -25,9 +26,7 @@ const ChampionSummary = ({ champion, hasLoaded, isLoading, tournament }: Champio
 				<>
 					<div className="flex items-center gap-3 pt-1">
 						<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-container/20 text-primary">
-							<span className="material-symbols-outlined text-size-22">
-								emoji_events
-							</span>
+							<EmojiEvents></EmojiEvents>
 						</span>
 						<div className="min-w-0">
 							<span className="block text-body-sm text-mana-black">

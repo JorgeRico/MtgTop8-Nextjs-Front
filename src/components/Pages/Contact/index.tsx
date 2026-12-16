@@ -8,7 +8,7 @@ import Social from '@/components/Pages/Contact/Social';
 
 const Contact = () => {
   return (
-    <main className="relative w-full max-w-screen-xl mx-auto min-h-screen">
+    <main className="relative w-full max-w-7xl mx-auto min-h-screen">
       <div className="flex flex-col items-start gap-8">
         <ContactBreadcrumb></ContactBreadcrumb>
         <ContactHeader />

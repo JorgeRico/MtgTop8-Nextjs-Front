@@ -22,7 +22,7 @@ const TournamentTop8 = ({ hasLoaded, isLoading, players, tournament }: Tournamen
 			<div className={`flex shrink-0 flex-col justify-between gap-space-md overflow-hidden rounded-xl bg-surface-card transition-all duration-700 ease-in-out ${
 				isDeckOpen
 					? 'pointer-events-none max-h-0 -translate-y-2 p-0 opacity-0 lg:max-h-none lg:w-0 lg:-translate-x-4'
-					: 'max-h-[40rem] translate-y-0 p-space-md opacity-100 md:p-space-lg lg:w-1/3'
+					: 'max-h-160 translate-y-0 p-space-md opacity-100 md:p-space-lg lg:w-1/3'
 				}`}
 			>
 				<ChampionSummary

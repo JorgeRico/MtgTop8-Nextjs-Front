@@ -3,6 +3,8 @@ import { LeagueStagesProps } from '@/interfaces/league';
 import LeagueChampionItem from '@/components/Pages/League/Stages/Chapions/Item';
 import { toTimestamp } from '@/hooks/useLeague';
 import CheckCircle from '@/components/Icons/CheckCircle';
+import Groups from '@/components/Icons/Groups';
+import Timer from '@/components/Icons/Timer';
 
 const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) => {
 	const t = useTranslations('league.detail');
@@ -44,16 +46,12 @@ const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) 
                                 <div>
                                     <div className="flex items-center gap-space-sm mt-1 px-2 text-body-sm text-mana-black">
                                         <span className="flex items-center gap-1">
-                                            <span className="material-symbols-outlined text-size-16">
-                                                groups
-                                            </span>
+                                            <Groups></Groups>
                                             {item.players} {t('players')}
                                         </span>
                                         <span>•</span>
                                         <span className="flex items-center gap-1">
-                                            <span className="material-symbols-outlined text-size-16">
-                                                timer
-                                            </span>
+                                            <Timer></Timer>
                                             {item.leagueName}
                                         </span>
                                     </div>
