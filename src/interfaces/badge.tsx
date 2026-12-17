@@ -14,8 +14,9 @@ export interface HeroInfoProps {
 }
 
 export interface HeroProps {
-    badges       : HeroInfoBadge[];
-    description? : ReactNode;
-    title        : ReactNode;
-    titleSuffix? : ReactNode;
+    badges         : HeroInfoBadge[];
+    description?   : ReactNode;
+    title          : ReactNode;
+    titleSuffix?   : ReactNode;
+    topRightBadges?: HeroInfoBadge[];
 }

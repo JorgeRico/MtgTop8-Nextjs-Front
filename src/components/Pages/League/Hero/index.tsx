@@ -15,17 +15,18 @@ const LeagueHero = ({ league }: LeagueDetailProps) => {
     const leagueName = league.name;
     const year       = league.year;
     const format     = getFormat(league.isLegacy);
-    const isCurrent  = league.current ;
+    const isCurrent  = league.current;
+
+    const statusBadge: HeroInfoBadge = {
+        key     : 'status',
+        label   : isCurrent ? t('active_circuit') : t('archived_league'),
+        leading : (
+            <span className={`h-1.5 w-1.5 rounded-full ${isCurrent ? 'animate-pulse bg-mana-green-glow' : 'bg-primary'}`} />
+        ),
+        tone    : isCurrent ? 'green' : 'primary'
+    };
 
     const badges: HeroInfoBadge[] = [
-        {
-            key: 'status',
-            label: isCurrent ? t('active_circuit') : t('archived_league'),
-            leading: (
-                <span className={`h-1.5 w-1.5 rounded-full bg-primary ${isCurrent ? 'animate-pulse' : ''}`} />
-            ),
-            tone: 'primary'
-        },
         {
             key   : 'format', 
             label : format, 
@@ -34,21 +35,22 @@ const LeagueHero = ({ league }: LeagueDetailProps) => {
         {
             key   : 'season', 
             label : `${t('season')} ${year}`, 
-            tone  : 'surface'
+            tone  : 'secondary'
         },
         ...(venue ? [{key: 'venue', label: venue, tone: 'muted' as const}] : []),
     ];
 
     return (
         <Hero
-            badges      = {badges}
-            description = {tLeague('Description')}
-            title       = {leagueName}
-            titleSuffix = {
+            badges         = {badges}
+            description    = {tLeague('Description')}
+            title          = {leagueName}
+            titleSuffix    = {
                 <span className="font-mono text-size-11 font-label tracking-wider text-on-surface-variant/70">
                     #{leagueId(leagueName)}
                 </span>
             }
+            topRightBadges = {[statusBadge]}
         />
     );
 };

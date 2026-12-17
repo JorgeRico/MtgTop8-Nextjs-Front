@@ -64,3 +64,22 @@ export interface DeckPanelProps {
 	onExport  : () => void;
 	player    : PlayerType;
 }
+
+export interface TournamentListProps {
+    id         : number;
+    tournament : TournamentReduced | TournamentType;
+    isFake     : boolean;
+}
+
+export interface TournamentProps {
+    id           : number;
+    tournament   : TournamentReduced | TournamentType;
+    isNavigating?: boolean;
+}
+
+export interface TournamentReduced {
+    id      : string;
+    name    : string;
+    date    : string;
+    players : number;
+}

@@ -13,11 +13,10 @@ import LeagueStages from '@/components/Pages/League/Stages';
 import LeagueStandings from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';
 import { LeagueTabsProps } from '@/interfaces/league';
-import Sync from '@/components/Icons/Sync';
+import CheckCircle from '@/components/Icons/CheckCircle';
 
 const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average }: LeagueTabsProps) => {
 	const t         = useTranslations('league.detail');
-	const numStages = tournaments.length;
 	const lastSync  = tournaments.reduce( (latest, tournament) => tournament.date > latest ? tournament.date : latest, '' );
 
 	const tabs: Array<{id: LeagueTabType; icon: ReactNode; label: string}> = [
@@ -44,15 +43,15 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 
 	return (
 		<>
-			<div className="flex items-center justify-between overflow-x-auto pb-1 gap-space-xs">
-				<div className="flex items-center gap-space-xs bg-surface-card p-1 rounded-lg">
+			<div className="flex mt-5 items-center justify-between overflow-x-auto pb-1 gap-space-xs">
+				<div className="flex items-center gap-space-xs">
 					{tabs.map((tab) => {
 						const isActive = active === tab.id;
 
 						return (
 							<button
 								aria-selected = {isActive}
-								className     = {`px-space-md py-space-sm rounded-md font-label-lg text-label-lg transition-all flex items-center gap-2 whitespace-nowrap ${isActive ? 'bg-primary-container text-white shadow-orange-glow' : 'text-mana-black hover:text-mana-white hover:bg-surface-elevated'}`}
+								className     = {`mr-3 py-2 px-5 rounded-md font-label-lg text-label-lg transition-all flex items-center gap-2 whitespace-nowrap ${isActive ? 'bg-primary-container/90' : 'bg-primary-container/50'} text-white`}
 								key           = {tab.id}
 								onClick       = {() => setActive(tab.id)}
 								role          = "tab"
@@ -60,11 +59,6 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 							>
 								{tab.icon}
 								<span>{tab.label}</span>
-								{tab.id === leagueTabs.TOURNAMENTS && numStages > 0 && (
-									<span className={`px-1.5 py-0.5 rounded-full text-size-10 font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-surface-elevated text-mana-black'}`}>
-										{numStages}
-									</span>
-								)}
 							</button>
 						);
 					})}
@@ -72,8 +66,8 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 
 				{lastSync !== '' && (
 					<div className="hidden sm:flex items-center gap-space-xs text-mana-black font-label-sm text-label-sm whitespace-nowrap">
-						<Sync className="animate-spin text-mana-green" />
-						<span>{t('last_sync', {date: lastSync})}</span>
+						<CheckCircle />
+						<span className="ml-1">{t('last_sync', {date: lastSync})}</span>
 					</div>
 				)}
 			</div>
@@ -107,6 +101,7 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 						numTournaments = {tournaments.length}
 						tournaments    = {tournaments} 
 						average        = {average}
+                        isLoading      = {isLoading}
 					/>
                 )}
             </div>

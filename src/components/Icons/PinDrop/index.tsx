@@ -6,8 +6,10 @@ const PinDrop = ({ className = '' }: IconProps) => (
 		className={className}
 		fill="none"
 		preserveAspectRatio="none"
-		style={{display: 'block', width: '20px'}}
+		style={{display: 'block'}}
 		viewBox="0 0 24 24"
+        width="23"
+        height="23"
 		xmlns="http://www.w3.org/2000/svg"
 	>
 		<path 

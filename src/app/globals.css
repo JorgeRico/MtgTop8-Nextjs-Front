@@ -121,6 +121,7 @@
   --surface-container-high: #262a30;
   --tertiary: #d0bcff;
   --mana-green: #10b981;
+  --mana-green-glow: #0dca20;
   --mana-red: #ef4444;
   --cyan-glow: rgba(6, 182, 212, 0.15);
   --surface-card: #121820;
@@ -141,7 +142,7 @@
   --on-primary: #552100;
   --border-subtle: #2a3649;
   --surface-container-highest: #31353b;
-  --primary-container: #f97316;
+  --primary-container: #e90982;
   --secondary-container: #03b5d3;
   --surface-bright: #36393f;
   --outline: #a78b7d;
@@ -191,6 +192,7 @@
   --color-mana-blue: var(--mana-blue);
   --color-mana-red: var(--mana-red);
   --color-mana-green: var(--mana-green);
+  --color-mana-green-glow: var(--mana-green-glow);
 
   --color-arcane-gold: var(--arcane-gold);
   --color-cyan-glow: var(--cyan-glow);

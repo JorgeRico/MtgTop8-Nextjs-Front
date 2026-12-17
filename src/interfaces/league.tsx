@@ -16,12 +16,14 @@ export interface LeagueVenueProps {
 	numTournaments : number;
 	tournaments    : TournamentType[];
 	average        : number;
+    isLoading      : boolean;
 }
 
 export interface LeagueVenueLocationProps {
 	league         : LeagueType;
 	numTournaments : number;
 	average        : number;
+    isLoading      : boolean
 }
 
 export interface LeagueTabsProps {
