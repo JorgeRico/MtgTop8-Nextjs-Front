@@ -14,6 +14,7 @@ const MIN_LOADING_MS = 1000;
 const CurrentEvents = ({title}: {title: string}) => {
 	const [ currentLeagues, setCurrentLeagues ] = useState<LeagueType[]>([]);
 	const [ isLoading, setIsLoading ]           = useState<boolean>(true);
+	const [ hasMounted, setHasMounted ]         = useState<boolean>(false);
 
 	useEffect(() => {
 		let active = true;
@@ -40,6 +41,7 @@ const CurrentEvents = ({title}: {title: string}) => {
 				}
 				if (active) {
 					setIsLoading(false);
+					setHasMounted(true);
 				}
 			}
 		}
@@ -62,13 +64,20 @@ const CurrentEvents = ({title}: {title: string}) => {
 						<CurrentLeaguesHeader title={title}></CurrentLeaguesHeader>
 					</header>
 					<div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-						{isLoading
-							? fakeCurrentLeagues.map((league) => (
-								<CurrentComponent key={league.id} league={league} isBlured />
-							))
-							: currentLeagues.map((league) => (
+						{hasMounted
+							? currentLeagues.map((league) => (
 								<CurrentComponent key={league.id} league={league} />
-							))}
+							))
+							: isLoading
+							? fakeCurrentLeagues.map((league) => (
+								<CurrentComponent
+									key={league.id}
+									league={league}
+									isBlured
+								/>
+							))
+							: null
+						}
 					</div>
 				</section>
 			</main>

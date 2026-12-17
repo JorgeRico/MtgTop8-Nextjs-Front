@@ -21,7 +21,7 @@ const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailPro
 	};
 
 	return (
-		<article className={`relative flex min-h-233 min-w-0 flex-col justify-between rounded-xl bg-surface-card p-6 shadow-card-soft transition-transform duration-200 ${isBlured ? 'blink blured' : 'hover:-translate-y-0.5'}`}>
+		<article className={`relative flex min-h-233 min-w-0 flex-col justify-between rounded-xl bg-surface-card p-6 shadow-card-soft transition-transform duration-200 ${isBlured ? 'blink blured' : ''}`}>
 			<div className="flex w-full flex-col gap-4">
 				<div className="flex w-full items-start justify-between gap-3">
 					<div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-container">
@@ -51,7 +51,7 @@ const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailPro
 						</span>
 					</div>
 					<h3 className="font-jakarta-semibold text-lg leading-6 text-slate-50">
-						{league.name}
+						{league.name} {league.year}
 					</h3>
 					<p className="pt-1 font-inter-regular text-xs leading-4 text-slate-400">
 						{t('Description')}

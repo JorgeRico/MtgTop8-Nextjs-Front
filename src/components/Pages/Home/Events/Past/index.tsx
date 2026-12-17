@@ -67,7 +67,7 @@ const PastEvents = ({title} : {title: string}) => {
                                 numItems         = {numItems} 
                                 currentPage      = {currentPage} 
                                 setCurrentPage   = {setCurrentPage}
-                                isLoading        = {isLoading}
+                                isLoading        = {false}
                             />
                             <PastLeaguesComponent leagues={isLoading ? fakePastLeagues : pastLeagues} isBlured={isLoading}></PastLeaguesComponent>
                         </div>

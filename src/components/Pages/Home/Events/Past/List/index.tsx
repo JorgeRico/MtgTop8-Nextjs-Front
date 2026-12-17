@@ -47,7 +47,7 @@ export default function PastLeagues({
                 </span>
                 <div className="league-copy min-w-0">
                   <h2 className="pt-0.5 font-jakarta-semibold text-size-18 font-semibold leading-6 text-mana-white">
-                    {league.name}
+                    {league.name} {league.year}
                   </h2>
                   <div className="winner-row flex items-center gap-2 font-inter-bold text-size-11 font-bold leading-14 tracking-0-55 whitespace-nowrap text-mana-black">
                     <span className="dot winner font-inter-regular text-size-16 font-normal leading-6 tracking-normal">
