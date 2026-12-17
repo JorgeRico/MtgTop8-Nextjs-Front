@@ -26,3 +26,8 @@ export const statsSchema = {
 	CARD_TYPE_OPTIONS,
 	isCardTypeSection
 };
+
+export type Stat = {
+    label: string;
+    value: string;
+};
