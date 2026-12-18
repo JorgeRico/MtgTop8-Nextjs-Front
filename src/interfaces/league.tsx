@@ -43,6 +43,11 @@ export interface LeagueStagesProps {
 	isLoading   : boolean;
 }
 
+export interface LeagueStagesHeaderProps {
+    item  : TournamentType;
+    stage : number;
+}
+
 export interface LeagueChampionProps {
 	champion  : LeagueChampionType | undefined;
 	isLoading : boolean;

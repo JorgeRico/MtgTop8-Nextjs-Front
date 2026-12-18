@@ -9,17 +9,17 @@ const LeagueChampionItem = ({ champion, isLoading }: LeagueChampionProps) => {
     return (
         <>
             {isLoading ? (
-                <div className="mt-3 p-2.5 rounded bg-surface-base/80 flex min-h-14 items-center justify-center">
+                <div className="mt-1 p-2.5 rounded bg-surface-base/80 flex min-h-14 items-center justify-center">
                     <Spinner label={t('loading_winners')} />
                 </div>
             ) : champion ? (
-                <div className="mt-3 p-2.5 rounded bg-surface-base/80 flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-arcane-gold/20 text-arcane-gold flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="mt-1 p-2.5 rounded bg-surface-base/80 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5 px-2 py-1.5">
+                        <div className="w-8 h-8 mr-3 rounded-full bg-arcane-gold/20 text-arcane-gold flex items-center justify-center font-bold text-xs shrink-0">
                             <MilitaryTech></MilitaryTech>
                         </div>
                         <div className="flex flex-col">
-                            <span className="font-label-sm text-label-sm text-mana-black uppercase">
+                            <span className="mb-2 font-label-sm text-label-sm text-mana-black uppercase">
                                 {t('champion')}
                             </span>
                             <span className="font-label-lg text-label-lg text-mana-white">
