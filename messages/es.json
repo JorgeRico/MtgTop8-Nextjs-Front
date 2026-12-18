@@ -185,7 +185,8 @@
     "Most played cards and main deck and sideboard card stats": "Estadisticas de las cartas más jugadas, tanto en el mainboard y en el sideboard",
     "Total": "Total",
     "Name": "Nombre",
-    "View": "Ver"
+    "View": "Ver",
+    "select_category": "Selecciona una categoría para ver los resultados"
   },
   "errors": {
     "league": {

@@ -4,28 +4,24 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import useStatsSections from '@/hooks/useStatsSections';
 import { CardModalState, StatsSectionResult, StatSectionConfig, StatsPanelDataProps } from '@/interfaces/stats';
-import StatsPanelModal from '@/components/Layout/Stats/Data/Modal';
+import StatsPanelModal from '@/components/Pages/League/Stats/Data/Modal';
 import InfoIcon from '@/components/Icons/Info';
-import StatsPanelDataHeader from '@/components/Layout/Stats/Data/Header';
+import StatsPanelDataHeader from '@/components/Pages/League/Stats/Data/Header';
+import { placeholderItems } from '@/fakeData/fakeCardStats';
+import LayersIcon from '@/components/Icons/Layers';
 
 const StatsPanelData = ({configs}: StatsPanelDataProps) => {
-	const t                         = useTranslations('tournaments.detail');
-	const {sections}                = useStatsSections(configs);
-	const [cardModal, setCardModal] = useState<CardModalState | null>(null);
+	const t                           = useTranslations('tournaments.detail');
+	const tStats                      = useTranslations('stats');
+	const [selectedId, setSelectedId] = useState<string | null>(configs[0]?.id ?? null);
+	const {sections}                  = useStatsSections(configs, selectedId ? [selectedId] : []);
+	const [cardModal, setCardModal]   = useState<CardModalState | null>(null);
+
+	const selectSection = (id: string) => {
+		setSelectedId(id);
+	};
 
 	const sectionBlock = ( section: StatsSectionResult | undefined, config: StatSectionConfig ) => {
-		const placeholderItems = [
-			{ name: 'Loading card name', num: 0 },
-			{ name: 'Loading card name', num: 0 },
-			{ name: 'Loading card name', num: 0 },
-            { name: 'Loading card name', num: 0 },
-			{ name: 'Loading card name', num: 0 },
-			{ name: 'Loading card name', num: 0 },
-            { name: 'Loading card name', num: 0 },
-			{ name: 'Loading card name', num: 0 },
-			{ name: 'Loading card name', num: 0 },
-		];
-
 		return (
 			<>
 				<div className="divide-y divide-outline-variant/10">
@@ -96,22 +92,42 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 		);
 	};
 
+	const selectedConfig  = configs.find((config) => config.id === selectedId);
+	const selectedSection = selectedId ? sections[selectedId] : undefined;
+
 	return (
 		<>
-			<div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-				{configs.map((config) => {
-					const section = sections[config.id];
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+				<div className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
+					{configs.map((config) => (
+						<StatsPanelDataHeader
+							config      = {config}
+							section     = {sections[config.id]}
+							isSelected  = {selectedId === config.id}
+							key         = {config.id}
+							onSelect    = {() => selectSection(config.id)}
+						/>
+					))}
+				</div>
 
-					return (
-						<section
-							className="overflow-hidden rounded-xl mb-2 border border-outline-variant/20 bg-surface-container/40 shadow-lg"
-							key={config.id}
-						>
-							<StatsPanelDataHeader config={config} section={section} />
-							{sectionBlock(section, config)}
-						</section>
-					);
-				})}
+				<section className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
+					{selectedConfig ? (
+						<>
+							<header className="flex items-center justify-between border-b border-outline-variant/15 bg-primary-container/20 px-5 py-3">
+								<h3 className="ml-2 flex items-center gap-2 font-headline-sm text-headline-sm text-mana-white">
+                                    <span className={`h-2 w-2 rounded-full ${selectedConfig.accent}`} />
+                                    <LayersIcon /> {selectedConfig.label}
+								</h3>
+							</header>
+							{sectionBlock(selectedSection, selectedConfig)}
+						</>
+					) : (
+						<div className="flex min-h-56 items-center justify-center gap-2 px-5 py-10 text-body-sm text-mana-black">
+							<InfoIcon className="icon-18 shrink-0" />
+							{tStats('select_category')}
+						</div>
+					)}
+				</section>
 			</div>
 			<StatsPanelModal cardModal={cardModal} setCardModal={setCardModal} />
 		</>

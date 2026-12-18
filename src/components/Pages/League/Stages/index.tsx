@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import QueryStatsIcon from '@/components/Icons/QueryStats';
 import { LeagueStagesProps } from '@/interfaces/league';
 import LeagueChampions from '@/components/Pages/League/Stages/Chapions';
 
@@ -17,22 +16,6 @@ const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) 
 
 	return (
 		<div className="flex flex-col gap-space-lg">
-			<section className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
-				<header className="flex flex-col gap-2 border-b border-outline-variant/15 bg-surface-container-low/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-					<div className="flex items-center gap-3">
-						<QueryStatsIcon className="size-6 shrink-0 text-primary" />
-						<div>
-							<h2 className="font-headline-md text-headline-md text-mana-white">
-								{t('circuit_stages')}
-							</h2>
-							<p className="font-body-sm text-body-sm text-mana-black">
-								{t('circuit_stages_desc')}
-							</p>
-						</div>
-					</div>
-				</header>
-			</section>
-
 			<LeagueChampions tournaments={tournaments} champions={champions} isLoading={isLoading} />
 		</div>
 	);

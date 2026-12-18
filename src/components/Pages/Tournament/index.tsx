@@ -6,7 +6,7 @@ import { endpoints } from "@/endpoints";
 import { PlayerType } from '@/types/schemas/player';
 import BreadCrumbItem from '@/components/Pages/Tournament/Breadcrumb';
 import Rulebook from '@/components/Layout/Footer/Rulebook';
-import StatsPanel from '@/components/Layout/Stats';
+import StatsPanel from '@/components/Pages/League/Stats';
 import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';

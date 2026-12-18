@@ -1,6 +1,7 @@
 import { LeagueType } from '@/types/schemas/league';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueTabType } from "@/types/constants/league";
+import { ReactNode } from 'react';
 
 export interface LeagueComponentProps {
 	id            : string;
@@ -58,7 +59,6 @@ export interface PastLeaguesComponentProps {
 export interface LeagueStandingsProps {
 	standings  : Array<LeagueStandingType>;
 	isLoading  : boolean;
-	year       : string;
 }
 
 export interface ExtendedStandingType extends LeagueStandingType {
@@ -100,3 +100,17 @@ export interface PastLeaguesHeaderProps {
     setCurrentPage   : (page: number) => void;
     isLoading?       : boolean;
 };
+
+export interface DescriptionItemProps {
+    isLoading : boolean;
+    icon      : ReactNode;
+    value     : number;
+    text      : string;
+}
+
+export interface ItemProps {
+    link   : string;
+    icon   : ReactNode;
+    text   : string;
+    bottom : string;
+}

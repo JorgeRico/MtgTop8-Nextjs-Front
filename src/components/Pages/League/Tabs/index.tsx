@@ -8,7 +8,7 @@ import MapIcon from '@/components/Icons/Map';
 import TrophyIcon from '@/components/Icons/Trophy';
 import { leagueTabs, LeagueTabType } from '@/types/constants/league';
 import LeagueVenue from '@/components/Pages/League/Venue';
-import StatsPanel from '@/components/Layout/Stats';
+import StatsPanel from '@/components/Pages/League/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
 import LeagueStandings from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';
@@ -71,6 +71,7 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 					</div>
 				)}
 			</div>
+            <section className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg"></section>
 			<div role="tabpanel">
 				{active === leagueTabs.TOURNAMENTS && (
 					<LeagueStages
@@ -84,7 +85,6 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 					<LeagueStandings
 						standings = {standings}
 						isLoading = {isLoading}
-						year      = {league.year}
 					/>
 				)}
 

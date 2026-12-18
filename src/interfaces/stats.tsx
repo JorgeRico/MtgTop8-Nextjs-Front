@@ -20,8 +20,10 @@ export interface StatsPanelProps {
 }
 
 export interface StatsPanelDataHeaderProps {
-	section? : StatsSectionResult;
-	config   : StatSectionConfig;
+	section?    : StatsSectionResult;
+	config      : StatSectionConfig;
+	isSelected  : boolean;
+	onSelect    : () => void;
 }
 
 export interface CardModalState {

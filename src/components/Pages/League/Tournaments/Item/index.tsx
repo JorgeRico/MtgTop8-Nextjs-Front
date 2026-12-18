@@ -46,7 +46,7 @@ const TournamentItem = ({ id, tournament, isFake }: TournamentListProps) => {
 			) : (
 				<Link
 					aria-busy = {isNavigating}
-					className = "group p-5 mb-1 flex items-center justify-between gap-space-sm rounded bg-surface-base transition-colors hover:bg-surface-elevated"
+					className = "group py-4 px-3 mb-1 flex items-center justify-between gap-space-sm rounded bg-surface-base transition-colors hover:bg-surface-elevated"
 					href      = {`${endpoints.HTTP_TOURNAMENT}${tournament.id}`}
 					onClick   = {handleClick}
 				>

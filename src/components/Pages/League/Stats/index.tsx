@@ -1,7 +1,6 @@
 'use client';
 
-import StatsPanelHeader from '@/components/Layout/Stats/Header';
-import StatsPanelData from '@/components/Layout/Stats/Data';
+import StatsPanelData from '@/components/Pages/League/Stats/Data';
 import useStatsConfigs from '@/hooks/useStatsConfigs';
 import { StatsPanelProps } from '@/interfaces/stats';
 
@@ -10,7 +9,6 @@ const StatsPanel = ({id, isLeague = false}: StatsPanelProps) => {
 
 	return (
 		<div className="flex w-full flex-col gap-space-lg">
-			<StatsPanelHeader />
 			<StatsPanelData configs={configs} />
 		</div>
 	);
