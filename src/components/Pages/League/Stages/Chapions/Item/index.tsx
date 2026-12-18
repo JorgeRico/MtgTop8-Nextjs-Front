@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import Spinner from '@/components/Spinner';
 import { LeagueChampionProps } from '@/interfaces/league';
 import MilitaryTech from '@/components/Icons/MilitaryTech';
 
@@ -9,8 +8,17 @@ const LeagueChampionItem = ({ champion, isLoading }: LeagueChampionProps) => {
     return (
         <>
             {isLoading ? (
-                <div className="mt-1 p-2.5 rounded bg-surface-base/80 flex min-h-14 items-center justify-center">
-                    <Spinner label={t('loading_winners')} />
+                <div className="mt-1 p-2.5 rounded bg-surface-base/80 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5 px-2 py-1.5">
+                        <div className="w-8 h-8 mr-3 rounded-full bg-surface-container flex items-center justify-center shrink-0" />
+                        <div className="flex flex-col gap-2">
+                            <span className="h-2.5 w-20 rounded bg-surface-container" />
+                            <span className="h-4 w-36 rounded bg-surface-container" />
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container">
+                        <span className="h-3 w-24 rounded bg-surface-container" />
+                    </div>
                 </div>
             ) : champion ? (
                 <div className="mt-1 p-2.5 rounded bg-surface-base/80 flex items-center justify-between">

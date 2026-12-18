@@ -49,7 +49,8 @@ const LeagueStages = ({ tournaments, champions, isLoading }: LeagueStagesProps) 
 
                 return (
                     <div
-                        className="pb-3 bg-surface-card rounded-xl p-space-md transition-all flex flex-col justify-between gap-space-md relative overflow-hidden"
+                        aria-busy={isLoading}
+                        className={`pb-3 bg-surface-card rounded-xl p-space-md transition-all flex flex-col justify-between gap-space-md relative overflow-hidden ${isLoading ? 'blink blured' : ''}`}
                         key={item.id}
                     >
                         <div className="flex flex-col gap-space-xs">
