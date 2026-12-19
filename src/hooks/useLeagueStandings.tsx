@@ -71,19 +71,31 @@ const useLeagueStandings = ( tournaments: Array<TournamentType> ): UseLeagueStan
 					}
 
 					players.forEach((player) => {
-						const key = String(player.id);
+						const name = player.name?.trim() || `Player ${player.id}`;
+						const key = name.toLowerCase();
 						const current = standingsMap.get(key) || {
-							name: player.name,
+							name,
 							stages: 0,
 							deck: player.deckName,
 							points: 0,
 							wins: 0,
-							deckCounts: {}
+							deckCounts: {},
+							results: []
 						};
 
+						const points = POINTS_BY_POSITION[player.position] ?? 0;
 						current.stages += 1;
-						current.points += POINTS_BY_POSITION[player.position] ?? 0;
+						current.points += points;
 						current.wins += player.position === 1 ? 1 : 0;
+						current.results.push({
+							tournamentId   : tournament.id,
+							tournamentName : tournament.name,
+							date           : tournament.date,
+							position       : player.position,
+							deck           : player.deckName,
+							points,
+							stage          : tournaments.length - index
+						});
 
 						const deck = player.deckName.trim();
 						if (deck !== '') {
@@ -102,7 +114,12 @@ const useLeagueStandings = ( tournaments: Array<TournamentType> ): UseLeagueStan
 
 						return {
 							...standing,
-							deck: mostPlayedDeck ? mostPlayedDeck[0] : standing.deck
+							deck: mostPlayedDeck ? mostPlayedDeck[0] : standing.deck,
+							results: [...standing.results].sort(
+								(first, second) =>
+									first.position - second.position ||
+									second.points - first.points
+							)
 						};
 					})
 					.sort(

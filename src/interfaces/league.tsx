@@ -66,6 +66,11 @@ export interface LeagueStandingsProps {
 	isLoading  : boolean;
 }
 
+export interface LeagueListStandingsProps {
+    row   : LeagueStandingType;
+    index : number;
+}
+
 export interface ExtendedStandingType extends LeagueStandingType {
   	deckCounts : Record<string, number>;
 }
@@ -78,12 +83,23 @@ export interface UseLeagueStandingsType {
 }
 
 
+export interface LeagueStandingResult {
+	tournamentId   : number;
+	tournamentName : string;
+	date           : string;
+	position       : number;
+	deck           : string;
+	points         : number;
+	stage          : number;
+}
+
 export interface LeagueStandingType {
-	name   : string;
-	stages : number;
-	deck   : string;
-	points : number;
-	wins   : number;
+	name    : string;
+	stages  : number;
+	deck    : string;
+	points  : number;
+	wins    : number;
+	results : LeagueStandingResult[];
 };
 
 export interface LeagueChampionType {
