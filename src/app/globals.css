@@ -118,6 +118,7 @@
   --surface: #101419;
   --surface-container-lowest: #0a0e13;
   --arcane-gold: #eab308;
+  --gold: #ffd200;
   --surface-container-high: #262a30;
   --tertiary: #d0bcff;
   --mana-green: #10b981;
@@ -195,6 +196,7 @@
   --color-mana-green-glow: var(--mana-green-glow);
 
   --color-arcane-gold: var(--arcane-gold);
+  --color-gold: var(--gold);
   --color-cyan-glow: var(--cyan-glow);
   --color-ember-glow: var(--ember-glow);
 

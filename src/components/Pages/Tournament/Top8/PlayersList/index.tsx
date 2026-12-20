@@ -10,12 +10,12 @@ const PlayersList = ({ actions, deck, hasLoaded, isLoading, players }: PlayersLi
 
 	return (
 		<>
-			<div className="flex items-center justify-between">
-				<h2 className="font-headline-md text-headline-md text-mana-white tracking-tight">
+			<div className="flex items-center justify-between mb-2">
+				<h2 className="font-headline-md text-headline-md text-gold tracking-tight">
 					{t('top8')}
 				</h2>
 				{!isLoading && (
-					<span className="text-xs text-mana-blue font-bold">
+					<span className="text-xs text-gold font-bold">
 						{players.length} {t('players')}
 					</span>
 				)}

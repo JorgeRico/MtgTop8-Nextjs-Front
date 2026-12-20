@@ -21,16 +21,16 @@ const LeagueHero = ({ league }: LeagueDetailProps) => {
         key     : 'status',
         label   : isCurrent ? t('active_circuit') : t('archived_league'),
         leading : (
-            <span className={`h-1.5 w-1.5 rounded-full ${isCurrent ? 'animate-pulse bg-mana-green-glow' : 'bg-primary'}`} />
+            <span className={`h-1.5 w-1.5 rounded-full ${isCurrent ? 'animate-pulse bg-gold' : 'bg-primary'}`} />
         ),
-        tone    : isCurrent ? 'green' : 'primary'
+        tone    : isCurrent ? 'gold' : 'primary'
     };
 
     const badges: HeroInfoBadge[] = [
         {
             key   : 'format', 
             label : format, 
-            tone  : 'secondary'
+            tone  : 'gold'
         },
         {
             key   : 'season', 

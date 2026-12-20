@@ -17,7 +17,7 @@ const DecklistMainboard = ({cards}: DecklistProps) => {
 		setCardModal({src: card.imgUrl, name: card.name});
 	};
 
-    const mainboardSections: DeckSectionData[] = [
+    const mainboardSections: DeckSectionData[] = ([
 		{
 			id       : 'planeswalkers',
 			label    : t('Planeswalkers'),
@@ -49,7 +49,7 @@ const DecklistMainboard = ({cards}: DecklistProps) => {
             label    : t('Lands'), 
             cardType : statsTypes.LAND
         }
-	].map(({id, label, cardType}) => ({
+	] as const).map(({id, label, cardType}) => ({
 		id,
 		label,
 		cards: cards.filter((card) => card.cardType === cardType)

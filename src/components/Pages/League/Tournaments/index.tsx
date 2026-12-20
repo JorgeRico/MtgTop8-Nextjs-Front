@@ -23,10 +23,10 @@ const LeagueVenueTournaments = ({ tournaments }: LeagueVenueTournamentProps) => 
 		<>
 			<div className="lg:col-span-6 bg-surface-card rounded-xl p-space-md flex flex-col gap-space-sm">
 				<div className="flex items-center justify-between mb-2 px-2">
-					<h2 className="font-headline-md text-headline-md text-mana-white tracking-tight">
+					<h2 className="font-headline-md text-headline-md text-gold tracking-tight">
 						{t('venue_schedule')}
 					</h2>
-					<span aria-busy={isLoading} className="flex items-center text-xs text-mana-blue font-bold">
+					<span aria-busy={isLoading} className="flex items-center text-xs text-gold font-bold">
 						{isLoading ? (
 							<span className="spinner flex items-center gap-2">
 								<ButtonSpinner className="size-4" />

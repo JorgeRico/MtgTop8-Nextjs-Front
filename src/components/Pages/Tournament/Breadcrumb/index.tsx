@@ -19,7 +19,6 @@ const TournamentBreadcrumb = ({currentId, tournament}: TournamentDetailProps) =>
                         label: tHeader('breadcrumb.home')
                     },
 					{
-                        href: endpoints.HTTP_LEAGUE, 
                         label: tHeader('breadcrumb.league')
                     },
 					{
@@ -27,7 +26,7 @@ const TournamentBreadcrumb = ({currentId, tournament}: TournamentDetailProps) =>
 						label: `${tournament.leagueName} ${tournament.year}`
 					},
 					{
-                        label: `${tournament.name} (Event #${currentId})`
+                        label: `${tournament.name} · ${tournament.date}`
                     }
 				]}
 			/>

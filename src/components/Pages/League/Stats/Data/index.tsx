@@ -24,7 +24,7 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 	const sectionBlock = ( section: StatsSectionResult | undefined, config: StatSectionConfig ) => {
 		return (
 			<>
-				<div className="divide-y divide-outline-variant/10">
+				<div className="mt-5 mb-3 divide-y divide-outline-variant/10">
 					{!section || section.isLoading ? (
 						<div className="blink blured">
 							{placeholderItems.map((item, index) => (

@@ -6,7 +6,7 @@ const Home = ({ className = '' }: IconProps) => (
         className={className}
         fill="none"
         preserveAspectRatio="none"
-        style={{width: '18px', height: '18px'}}
+        style={{width: '22px', height: '22px'}}
         viewBox="0 -960 960 960"
         xmlns="http://www.w3.org/2000/svg"
     >

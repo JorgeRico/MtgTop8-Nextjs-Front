@@ -1,7 +1,8 @@
 import { CardType } from '@/types/schemas/card';
+import type { StatsSectionId } from '@/types/constants/stats';
 
 export interface DeckSectionData {
-	id    : string;
+	id    : StatsSectionId;
 	label : string;
 	cards : CardType[];
 }

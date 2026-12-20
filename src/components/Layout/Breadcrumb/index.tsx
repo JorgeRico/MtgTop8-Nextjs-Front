@@ -7,17 +7,17 @@ const BreadcrumbNav = ({ ariaLabel = "Breadcrumb", className = "", items }: Brea
     return (
         <nav
             aria-label={ariaLabel}
-            className={`flex items-center gap-1 text-xs leading-4 font-normal text-slate-200 font-['Inter:Regular',sans-serif] ${className}`.trim()}
+            className={`flex items-center gap-1 text-xs leading-4 font-bold text-slate-200 font-['Inter:Regular',sans-serif] ${className}`.trim()}
         >
             {items.map((item, index) => {
                 const isCurrent = index === items.length - 1;
 
                 return (
                     <Fragment key={`${item.label}-${index}`}>
-                        {index > 0 && <span aria-hidden="true" className="text-[#36393f]">/</span>}
+                        {index > 0 && <span aria-hidden="true" className="px-1">/</span>}
                         {item.href && !isCurrent ? (
-                            <Link className="flex items-center gap-1 text-slate-200 no-underline transition-colors duration-150 hover:text-primary" href={item.href}>
-                                {item.icon && <Home></Home>}
+                            <Link className="flex items-center gap-1 text-size-11 text-slate-200 no-underline transition-colors duration-150 hover:text-primary" href={item.href}>
+                                {item.icon && <Home className="mb-1.5 mr-1"></Home>}
                                 <span>{item.label}</span>
                             </Link>
                         ) : (

@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { endpoints } from "@/endpoints";
 import { StatSectionConfig } from '@/interfaces/stats';
-import { statsSchema, StatsSectionId } from '@/types/constants/stats';
+import { STATS_SECTION_ACCENTS, statsSchema, StatsSectionId } from '@/types/constants/stats';
 
 const buildEndpoint = ( id: string, section: StatsSectionId, isLeague: boolean ): string => {
 	if (statsSchema.isCardTypeSection(section)) {
@@ -24,61 +24,61 @@ const useStatsConfigs = ( id: string, isLeague: boolean ): StatSectionConfig[] =
 			{
 				id       : 'top-cards',
 				label    : tStats('Top Cards'),
-				accent   : 'bg-primary',
+				accent   : STATS_SECTION_ACCENTS['top-cards'],
 				endpoint : buildEndpoint(id, 'top-cards', isLeague)
 			},
 			{
 				id       : 'mainboard',
 				label    : tStats('Top Mainboard Cards'),
-				accent   : 'bg-emerald-500',
+				accent   : STATS_SECTION_ACCENTS.mainboard,
 				endpoint : buildEndpoint(id, 'mainboard', isLeague)
 			},
 			{
 				id       : 'sideboard',
 				label    : tStats('Top Sideboard Cards'),
-				accent   : 'bg-mana-blue',
+				accent   : STATS_SECTION_ACCENTS.sideboard,
 				endpoint : buildEndpoint(id, 'sideboard', isLeague)
 			},
 			{
 				id       : 'artifacts',
 				label    : tStats('Top Artifacts'),
-				accent   : 'bg-arcane-gold',
+				accent   : STATS_SECTION_ACCENTS.artifacts,
 				endpoint : buildEndpoint(id, 'artifacts', isLeague)
 			},
 			{
 				id       : 'sorceries',
 				label    : tStats('Top Sorceries'),
-				accent   : 'bg-primary',
+				accent   : STATS_SECTION_ACCENTS.sorceries,
 				endpoint : buildEndpoint(id, 'sorceries', isLeague)
 			},
 			{
 				id       : 'enchantments',
 				label    : tStats('Top Enchantments'),
-				accent   : 'bg-tertiary',
+				accent   : STATS_SECTION_ACCENTS.enchantments,
 				endpoint : buildEndpoint(id, 'enchantments', isLeague)
 			},
 			{
 				id       : 'planeswalkers',
 				label    : tStats('Top Planeswalkers'),
-				accent   : 'bg-mana-blue',
+				accent   : STATS_SECTION_ACCENTS.planeswalkers,
 				endpoint : buildEndpoint(id, 'planeswalkers', isLeague)
 			},
 			{
 				id       : 'lands',
 				label    : tStats('Top Lands'),
-				accent   : 'bg-emerald-500',
+				accent   : STATS_SECTION_ACCENTS.lands,
 				endpoint : buildEndpoint(id, 'lands', isLeague)
 			},
 			{
 				id       : 'creatures',
 				label    : tStats('Top Creatures'),
-				accent   : 'bg-mana-green',
+				accent   : STATS_SECTION_ACCENTS.creatures,
 				endpoint : buildEndpoint(id, 'creatures', isLeague)
 			},
 			{
 				id       : 'instants',
 				label    : tStats('Top Instants'),
-				accent   : 'bg-primary-container',
+				accent   : STATS_SECTION_ACCENTS.instants,
 				endpoint : buildEndpoint(id, 'instants', isLeague)
 			}
 		],

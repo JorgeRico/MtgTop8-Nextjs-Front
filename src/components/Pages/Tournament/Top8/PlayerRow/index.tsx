@@ -20,18 +20,18 @@ const PlayerRow = ({actions, deck, index, isOpen, player}: PlayerRowProps) => {
 						#{player.position || index + 1}
 					</span>
 					<div className="min-w-0">
-						<span className="block font-label-lg text-label-lg text-mana-white truncate">
+						<span className="mb-1 block font-label-lg text-label-lg text-mana-white truncate">
 							{player.name}
 						</span>
-						<span className="block text-body-sm text-mana-black truncate">
+						<span className="block text-body-sm text-gold truncate">
 							{player.deckName}
 						</span>
 					</div>
 				</div>
 				{isOpen ? (
-					<ExpandLess className="text-size-18 text-mana-black transition-colors group-hover:text-primary shrink-0 w-6.25" />
+					<ExpandLess className="text-size-18 text-mana-black transition-colors group-hover:text-gold shrink-0 w-6.25" />
 				) : (
-					<ExpandMore className="text-size-18 text-mana-black transition-colors group-hover:text-primary shrink-0 w-6.25" />
+					<ExpandMore className="text-size-18 text-mana-black transition-colors group-hover:text-gold shrink-0 w-6.25" />
 				)}
 			</button>
 

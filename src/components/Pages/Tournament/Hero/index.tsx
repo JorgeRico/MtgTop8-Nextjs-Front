@@ -15,11 +15,8 @@ const TournamentDetailHero = ({ currentId, title, tournament }: TournamentDetail
 	const badges: HeroInfoBadge[] = [
 		{
 			key     : 'sanctioned',
-			label   : `Sanctioned ${getFormat(tournament.format)}`,
-			leading : (
-				<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
-			),
-			tone    : 'primary'
+			label   : `${getFormat(tournament.format)}`,
+			tone    : 'gold'
 		},
 		{
 			key   : 'rel', 
@@ -27,14 +24,14 @@ const TournamentDetailHero = ({ currentId, title, tournament }: TournamentDetail
 			tone  : 'secondary'
 		},
 		{
+			key   : 'season',
+			label : `Temporada ${tournament.year}`,
+			tone  : 'muted'
+		},
+        {
 			key   : 'event-id',
 			label : `EVENT ID: #${currentId}`,
 			mono  : true,
-			tone  : 'surface'
-		},
-		{
-			key   : 'season',
-			label : `Temporada ${tournament.year}`,
 			tone  : 'muted'
 		}
 	];

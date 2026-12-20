@@ -13,7 +13,7 @@ const StatsPanelDataHeader = ({config, section, isSelected, onSelect}: StatsPane
 			<h3 className="font-headline-sm text-headline-sm text-mana-white">
 				<button
 					aria-pressed = {isSelected}
-					className    = "flex w-full items-center gap-2 px-5 py-3 text-left"
+					className    = {`${config.id === 'mainboard' ? 'mt-2.5 ' : ''}flex w-full items-center gap-2 px-5 py-3 text-left`}
 					onClick      = {onSelect}
 					type         = "button"
 				>

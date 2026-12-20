@@ -50,7 +50,7 @@ const LeagueVenueLocation = ({ league, numTournaments, average, isLoading }: Lea
 	return (
 		<>
 			<div className="flex flex-col gap-space-sm">
-				<div className="flex items-center mt-1.5 mb-3 gap-2 text-primary font-label-sm text-label-sm uppercase">
+				<div className="flex items-center mt-1.5 mb-3 gap-2 text-gold font-label-sm text-label-sm uppercase">
 					<YellowCup></YellowCup>
 					<span>{t('venue_headquarters')}</span>
 				</div>

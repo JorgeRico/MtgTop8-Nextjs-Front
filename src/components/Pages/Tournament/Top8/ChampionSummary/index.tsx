@@ -13,9 +13,9 @@ const ChampionSummary = ({ champion, hasLoaded, isLoading, tournament }: Champio
 
 	return (
 		<div className="flex flex-col gap-space-sm">
-			<div className="flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
-				<TrophyIcon className="size-[16px]" />
-				<span>{t('top8_label')}</span>
+			<div className="mb-2 flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
+				<TrophyIcon className="size-4 text-gold" />
+				<span className="text-gold">{t('top8_label')}</span>
 			</div>
 
 			{isLoading ? (
@@ -25,33 +25,33 @@ const ChampionSummary = ({ champion, hasLoaded, isLoading, tournament }: Champio
 			) : champion ? (
 				<>
 					<div className="flex items-center gap-3 pt-1">
-						<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-container/20 text-primary">
+						<span className="mt-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-container/40 text-gold">
 							<EmojiEvents></EmojiEvents>
 						</span>
 						<div className="min-w-0">
-							<span className="block text-body-sm text-mana-black">
+							<span className="mb-3 block text-body-sm text-mana-black">
 								{t('champion')}
 							</span>
-							<span className="block truncate font-headline-md text-headline-md text-mana-white">
+							<span className="mb-1 block truncate font-headline-md text-headline-md text-mana-white">
 								{champion.name}
 							</span>
-							<span className="block truncate text-body-sm text-mana-blue">
+							<span className="block truncate text-body-sm text-gold font-bold">
 								{champion.deckName}
 							</span>
 						</div>
 					</div>
 
 					<div className="mt-4 flex flex-col gap-2 text-body-sm">
-						<div className="flex items-center gap-2">
-							<GroupIcon className="icon-18 text-mana-green" />
-							<span className="text-mana-white">
-								{tournament.players} {t('players')}
-							</span>
-						</div>
-						<div className="flex items-center gap-2">
+						<div className="flex items-center gap-2 mb-1">
 							<CalendarMonthIcon className="icon-18 text-mana-blue" />
-							<span className="text-mana-white">{tournament.date}</span>
-						</div>
+                                <span className="text-mana-white">{tournament.date}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <GroupIcon className="icon-18 text-mana-green" />
+                            <span className="text-mana-white">
+                                {tournament.players} {t('players')}
+                            </span>
+                        </div>
 					</div>
 				</>
 			) : hasLoaded ? (
