@@ -31,7 +31,7 @@ const SocialCards = () => {
             {link.label_footer}
           </span>
         </span>
-        <span className="w-full pl-1.25 pt-1 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 text-mana-white">
+        <span className="w-full mt-3 mb-2 pl-1.25 pt-1 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 text-mana-white">
           {link.name}
         </span>
         <span className="whitespace-nowrap pl-1.25 font-inter-regular text-size-12 font-normal leading-4 text-mana-black">
@@ -48,7 +48,7 @@ const SocialCards = () => {
         aria-labelledby="broadcast-heading"
       >
         <div className="broadcast-copy flex min-w-0 max-w-broadcast-copy basis-broadcast flex-col items-start gap-1 max-1050:basis-auto">
-          <div className="flex items-center gap-2 font-inter-bold text-size-11 font-bold leading-14 tracking-0-55 text-mana-red">
+          <div className="flex mb-2 items-center gap-2 font-inter-bold text-size-11 font-bold leading-14 tracking-0-55 text-mana-red">
             <span
               className="live-dot size-2.5 shrink-0 animate-live-dot rounded-full bg-mana-red shadow-live-pulse motion-reduce:animate-none"
               aria-hidden="true"
@@ -57,11 +57,11 @@ const SocialCards = () => {
           </div>
           <h1
             id="broadcast-heading"
-            className="font-jakarta-semibold text-size-18 font-semibold leading-6 text-mana-white"
+            className="mb-2 font-jakarta-semibold text-size-18 font-semibold leading-6 text-mana-white"
           >
             {t('follow_catalan_legacy_online')}
           </h1>
-          <p className="max-w-broadcast-copy font-inter-regular text-size-12 font-normal leading-4 text-mana-black">
+          <p className="max-w-broadcast-copy font-inter-regular text-size-12 font-normal leading-6 text-mana-black">
             {t('watch_feature_match_replays')}
           </p>
         </div>

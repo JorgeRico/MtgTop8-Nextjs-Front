@@ -85,7 +85,7 @@ const ContactForm = () => {
 
                 <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
                     <button
-                        className="group flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg bg-primary-container px-4 py-3.5 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 whitespace-nowrap text-mana-white shadow-hairline transition-all duration-160 ease-contact hover:-translate-y-px hover:brightness-112 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
+                        className="group flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg bg-primary-container px-4 py-3.5 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 whitespace-nowrap text-mana-white hover:border-0 sm:w-auto border border-darkgray/50"
                         type="submit"
                     >
                         <span>{t('send_message')}</span>

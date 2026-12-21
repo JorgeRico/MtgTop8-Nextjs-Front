@@ -1,5 +1,4 @@
 import Logo from '@/components/Logo';
-import Nav from '@/components/Layout/Header/Nav';
 import SocialLinks from '@/components/Layout/Social/Header';
 import Language from '@/components/Language/Language';
 
@@ -11,7 +10,6 @@ const Header = () => {
 				<div className="flex shrink-0 items-center gap-2 sm:gap-4">
 					<SocialLinks />
 					<Language />
-					<Nav />
 				</div>
 			</div>
 		</header>

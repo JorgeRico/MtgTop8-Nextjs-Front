@@ -14,7 +14,7 @@ function Footer() {
                             <Logo />
                         </div>
 
-                        <p className="body-copy mt-8 mb-4 text-xs leading-4 text-slate-400">
+                        <p className="body-copy mt-8 text-xs leading-6 text-slate-400">
                             {t("description")}
                         </p>
                     </div>
@@ -27,7 +27,7 @@ function Footer() {
                     </nav>
                 </div>
 
-                <div className="flex flex-col gap-2 pt-4">
+                <div className="flex flex-col gap-2">
                     <p className="body-copy text-xs leading-4 text-slate-400">
                         {t("copyright")}
                     </p>
