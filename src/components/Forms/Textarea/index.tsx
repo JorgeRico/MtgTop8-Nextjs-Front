@@ -45,7 +45,7 @@ function TextAreaField({
   return (
     <div className={containerClassName}>
       {label !== undefined && (
-        <label className={labelClassName} htmlFor={id}>
+        <label className={`mb-2.5 ${labelClassName}`} htmlFor={id}>
           {label} {required && <span className={fieldClasses.required}>*</span>}
         </label>
       )}

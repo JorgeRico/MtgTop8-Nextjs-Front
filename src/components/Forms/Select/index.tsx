@@ -19,7 +19,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
     return (
       <div className={fieldClasses.container}>
-        <label className={fieldClasses.label} htmlFor={props.id}>
+        <label className={`mb-2.5 ${fieldClasses.label}`} htmlFor={props.id}>
           {label} {required && <span className={fieldClasses.required}>*</span>}
         </label>
         <select

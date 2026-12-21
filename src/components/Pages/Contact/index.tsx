@@ -1,30 +1,28 @@
 'use client';
 
 import ContactBreadcrumb from '@/components/Pages/Contact/Breadcrumb';
-import ContactHeader from '@/components/Pages/Contact/Header';
+import ContactHero from '@/components/Pages/Contact/Hero';
 import ContactForm from '@/components/Pages/Contact/BodyForm';
-import Social from '@/components/Pages/Contact/Social';
-
+import SocialCards from '@/components/Layout/Social/Home/SocialCards';
 
 const Contact = () => {
-  return (
-    <main className="relative w-full max-w-7xl mx-auto min-h-screen">
-      <div className="flex flex-col items-start gap-8">
-        <ContactBreadcrumb></ContactBreadcrumb>
-        <ContactHeader />
+    return (
+        <main >
+            
+                <ContactBreadcrumb></ContactBreadcrumb>
+                <div className="mt-5">
+                <ContactHero />
+                </div>
 
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          <section className="lg:col-span-7">
-            <ContactForm />
-          </section>
-
-          <aside className="flex flex-col gap-6 lg:col-span-5">
-            <Social />
-          </aside>
-        </div>
-      </div>
-    </main>
-  );
+                
+                    
+                        <ContactForm />
+                    
+                
+                <SocialCards></SocialCards>
+            
+        </main>
+    );
 };
 
 export default Contact;

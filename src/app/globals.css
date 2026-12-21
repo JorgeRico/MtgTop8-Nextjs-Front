@@ -2,6 +2,9 @@
 @import './styles/animations.css';
 
 @custom-variant max-1120 (@media (max-width: 1120px));
+@custom-variant max-1050 (@media (max-width: 1050px));
+@custom-variant max-700 (@media (max-width: 700px));
+@custom-variant max-420 (@media (max-width: 420px));
 
 @theme {
   --font-inter-regular: 'Inter:Regular', Inter, sans-serif;
