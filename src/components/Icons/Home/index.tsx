@@ -3,10 +3,9 @@ import type {IconProps} from '@/components/Icons/types';
 const Home = ({ className = '' }: IconProps) => (
     <svg
         aria-hidden="true"
-        className={className}
+        className={`size-22 ${className}`}
         fill="none"
         preserveAspectRatio="none"
-        style={{width: '22px', height: '22px'}}
         viewBox="0 -960 960 960"
         xmlns="http://www.w3.org/2000/svg"
     >

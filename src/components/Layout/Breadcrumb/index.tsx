@@ -7,7 +7,7 @@ const BreadcrumbNav = ({ ariaLabel = "Breadcrumb", className = "", items }: Brea
     return (
         <nav
             aria-label={ariaLabel}
-            className={`flex items-center gap-1 text-xs leading-4 font-bold text-slate-200 font-['Inter:Regular',sans-serif] ${className}`.trim()}
+            className={`flex items-center gap-1 text-xs leading-4 font-bold text-slate-200 font-inter-regular ${className}`.trim()}
         >
             {items.map((item, index) => {
                 const isCurrent = index === items.length - 1;

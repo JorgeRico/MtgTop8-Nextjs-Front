@@ -40,7 +40,7 @@ const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailPro
 
 				<div className="flex w-full flex-col gap-1">
 					<div className="flex min-w-0 items-center gap-2">
-						<span className="truncate font-inter-semibold text-size-11 leading-14 tracking-0-55 text-peach">
+						<span className="truncate font-inter-semibold text-size-11 leading-14 tracking-0-55 text-gold">
 							{'league.organizer'}
 						</span>
 						<span className="font-inter-regular text-base leading-6 text-slate-400">
@@ -71,13 +71,12 @@ const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailPro
 					</div>
 					<button
 						aria-busy = {isPending}
-						className = "group cursor-pointer flex shrink-0 items-center gap-1 rounded-lg border border-goldenrod px-4 py-2 font-inter-semibold text-sm leading-5 tracking-0-14 text-white shadow-hairline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach disabled:opacity-80"
+						className = "group cursor-pointer flex shrink-0 items-center gap-1 rounded-lg border border-darkgray/50 bg-primary-container/90 px-4 py-2 font-bold text-sm leading-5 tracking-0-14 text-white hover:border-0 disabled:opacity-80"
 						disabled  = {isPending || isBlured}
 						onClick   = {() => handlOnClick(league)}
 						type      = "button"
 					>
 						{isPending ? <ButtonSpinner /> : t('View league')}
-						<ArrowForward />
 					</button>
 				</div>
 			</div>

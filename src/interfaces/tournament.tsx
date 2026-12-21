@@ -9,6 +9,10 @@ export interface TournamentTabsProps {
 }
 
 export interface TournamentDetailProps {
+	tournament : TournamentType;
+}
+
+export interface TournamentDetailWithIdProps {
 	currentId  : string;
 	tournament : TournamentType;
 }

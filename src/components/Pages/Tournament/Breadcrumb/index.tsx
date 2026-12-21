@@ -5,7 +5,7 @@ import { endpoints } from "@/endpoints";
 import { TournamentDetailProps } from '@/interfaces/tournament';
 import Breadcrumb from '@/components/Layout/Breadcrumb';
 
-const TournamentBreadcrumb = ({currentId, tournament}: TournamentDetailProps) => {
+const TournamentBreadcrumb = ({tournament}: TournamentDetailProps) => {
 	const tHeader  = useTranslations('header');
 	
 	return (

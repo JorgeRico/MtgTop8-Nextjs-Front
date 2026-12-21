@@ -4,7 +4,7 @@ const ArrowForward = () => {
     const { assetPath } = useAssetPath('home');
     
     return (
-        <img src={`${assetPath}/full_arrow_forward.png`} alt="" style={{padding: '4px 0px 2px 3px'}}/>
+        <img src={`${assetPath}/full_arrow_forward.png`} alt="" className="pt-1 pb-0.5 pl-0.75"/>
     );
 };
 

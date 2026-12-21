@@ -45,7 +45,7 @@ const ListStandings = ({ row, index }: LeagueListStandingsProps) => {
                         <td colSpan={6} className="px-4 py-3">
                             <div className="rounded-lg border border-outline-variant/10 bg-surface-card overflow-x-auto">
                                 <div className="flex min-w-full justify-center">
-                                    <div className="grid w-max grid-cols-[max-content_max-content_max-content_max-content_max-content] items-center gap-x-6">
+                                    <div className="grid w-max grid-cols-5-max items-center gap-x-6">
                                     <div className="col-span-5 grid grid-cols-subgrid items-center gap-x-15 px-4 py-2 font-label-sm text-label-sm text-mana-black uppercase tracking-wider bg-surface-elevated/40">
                                         <span className="text-center">{t('stage')}</span>
                                         <span className="text-center">{t('position')}</span>

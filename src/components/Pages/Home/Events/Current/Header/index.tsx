@@ -14,10 +14,10 @@ const CurrentLeaguesHeader = ({title}: {title: string}) => {
                         <YellowCup></YellowCup>
                     </div>
                     <div>
-                        <h2 className="mb-2 text-lg leading-6 font-semibold text-mana-white font-['Plus_Jakarta_Sans:SemiBold','Plus_Jakarta_Sans',sans-serif]" id="current-leagues-title">
+                        <h2 className="mb-2 text-lg leading-6 font-semibold text-mana-white font-jakarta-semibold" id="current-leagues-title">
                             {title}
                         </h2>
-                        <p className="text-xs leading-4 font-normal text-mana-black font-['Inter:Regular',sans-serif]">
+                        <p className="text-xs leading-4 font-normal text-mana-black font-inter-regular">
                             {t('Explore current leagues, view standings, round pairings, and decklists')}
                         </p>
                     </div>

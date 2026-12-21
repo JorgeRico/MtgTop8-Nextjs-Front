@@ -3,10 +3,9 @@ import type {IconProps} from '@/components/Icons/types';
 const Download = ({ className = '' }: IconProps) => (
     <svg
         aria-hidden="true"
-        className={className}
+        className={`size-4 ${className}`}
         fill="none"
         preserveAspectRatio="none"
-        style={{width: '16px', height: '16px'}}
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
     >

@@ -11,7 +11,7 @@ export default function Spinner({label}: SpinnerProps) {
 			role="status"
 			aria-live="polite"
 		>
-			<SpinnerIcon className="block size-[18px] shrink-0" />
+			<SpinnerIcon className="block size-pip shrink-0" />
 			<span>{label}</span>
 		</div>
 	);

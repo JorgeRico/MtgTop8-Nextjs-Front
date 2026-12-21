@@ -10,10 +10,10 @@ import StatsPanel from '@/components/Pages/League/Stats';
 import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';
-import { TournamentDetailProps } from '@/interfaces/tournament';
+import { TournamentDetailWithIdProps } from '@/interfaces/tournament';
 import { tournamentTabs, TournamentTabType } from '@/types/constants/tournament';
 
-const TournamentDetail = ({currentId, tournament}: TournamentDetailProps) => {
+const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) => {
 	const [ players, setPlayers ]               = useState<PlayerType[]>([]);
 	const [ playersLoading, setPlayersLoading ] = useState(true);
 	const [ playersLoaded, setPlayersLoaded ]   = useState(false);
@@ -44,10 +44,7 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailProps) => {
 	return (
 		<main>
 			<div className="tournament-detail-stats width-1280 flex flex-col gap-space-lg">
-				<BreadCrumbItem 
-					currentId  = {currentId}
-					tournament = {tournament} 
-				/>
+				<BreadCrumbItem tournament = {tournament} />
 
 				<TournamentDetailHero
 					currentId  = {currentId}

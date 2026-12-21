@@ -1,18 +1,11 @@
 'use client'
 
-import { Fragment, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { LeagueStandingsProps } from '@/interfaces/league';
-import ChevronDownIcon from '@/components/Icons/ChevronDown';
 import ListStandings from '@/components/Pages/League/Players/List';
 
 const LeagueStandings = ({ standings, isLoading }: LeagueStandingsProps) => {
     const t = useTranslations('league.detail');
-    const [expandedPlayer, setExpandedPlayer] = useState<string | null>(null);
-
-    const togglePlayer = (name: string) => {
-        setExpandedPlayer((current) => (current === name ? null : name));
-    };
 
     return (
         <>

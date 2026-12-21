@@ -3,10 +3,9 @@ import type {IconProps} from '@/components/Icons/types';
 const PinDrop = ({ className = '' }: IconProps) => (
 	<svg
 		aria-hidden="true"
-		className={className}
+		className={`block ${className}`}
 		fill="none"
 		preserveAspectRatio="none"
-		style={{display: 'block'}}
 		viewBox="0 0 24 24"
         width="23"
         height="23"

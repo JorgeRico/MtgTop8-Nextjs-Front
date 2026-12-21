@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './styles/animations.css';
 
+@custom-variant max-1120 (@media (max-width: 1120px));
+
 @theme {
   --font-inter-regular: 'Inter:Regular', Inter, sans-serif;
   --font-inter-bold: 'Inter:Bold', sans-serif;
@@ -8,6 +10,19 @@
   --font-jakarta-bold: 'Plus Jakarta Sans:Bold', sans-serif;
   --font-jakarta-semibold: 'Plus Jakarta Sans:SemiBold', sans-serif;
   --font-material-symbols: 'Material Symbols Outlined';
+
+  --tracking-tight-02: -0.2px;
+  --tracking-tight-07: -0.7px;
+  --tracking-tight-08: -0.8px;
+
+  --outline-offset-3: 3px;
+
+  --grid-template-columns-5-max: repeat(5, max-content);
+  --grid-template-columns-320-1fr: minmax(0, 320px) minmax(0, 1fr);
+
+  --max-h-75vh: 75vh;
+
+  --transition-property-stats-card: transform, border-color, background-color;
 
   --text-size-10: 10px;
   --text-size-11: 11px;
@@ -20,6 +35,7 @@
   --text-size-24: 24px;
   --text-size-26: 26px;
   --text-size-28: 28px;
+  --text-size-32: 32px;
   --text-size-320: 320px;
 
   --color-slate-400: #94a3b8;
@@ -28,14 +44,19 @@
   --color-slate-200: #e0e2ea;
   --color-slate-400-80: rgb(148 163 184 / 80%);
   --color-peach: #ffb690;
+  --color-peach-35: rgb(255 182 144 / 35%);
+  --color-cyan-500: #06b6d4;
+  --color-red-500: #ef4444;
   --color-emerald-500: #10b981;
   --color-slate-950: #0f172a;
   --color-emerald-950: #052e16;
   --color-surface-hover: #263240;
+  --color-surface-card-hover: #161e27;
   --color-brick: #b94406;
   --color-primary-hover: #ea680b;
   --color-emerald-500-20: rgb(16 185 129 / 20%);
   --color-goldenrod: goldenrod;
+  --color-darkgray: darkgray;
   --color-home-action: #ea580c;
   --color-home-action-hover: #c2410c;
   --color-social-card-hover: #252a30;
@@ -46,6 +67,7 @@
 
   --basis-broadcast: 420px;
   --spacing-flag: 13.333px;
+  --spacing-22: 22px;
   --spacing-chevron: 4.317px;
   --spacing-chevron-width: 7px;
   --spacing-pip: 18px;
@@ -82,6 +104,10 @@
   --shadow-orange-glow-xl: 0 0 32px rgb(249 115 22 / 60%);
   --shadow-emerald-glow: 0 0 12px rgb(16 185 129 / 30%);
   --shadow-red-glow: 0 0 8px rgb(239 68 68 / 60%);
+  --shadow-cyan-glow-dot: 0 0 8px rgb(6 182 212 / 80%);
+  --shadow-red-glow-dot: 0 0 8px rgb(239 68 68 / 80%);
+  --shadow-emerald-glow-dot: 0 0 8px rgb(16 185 129 / 80%);
+  --shadow-slate-glow-dot: 0 0 8px rgb(148 163 184 / 80%);
   --shadow-hairline: 0 1px 1px rgb(0 0 0 / 5%);
   --shadow-card-soft:
     0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
@@ -220,6 +246,7 @@
 
   /* ── Radius ───────────────────────────────────────────────────────── */
   --radius-default: 0.25rem;
+  --radius-20: 20px;
 
   /* ── Spacing.
            Namespaced under "space-"/"margin-"/"gutter-" on purpose: a bare

@@ -51,7 +51,7 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 						return (
 							<button
 								aria-selected = {isActive}
-								className     = {`mr-3 py-2 px-5 rounded-md font-label-lg text-label-lg transition-all flex items-center gap-2 whitespace-nowrap ${isActive ? 'bg-primary-container/90' : 'bg-primary-container/50'} text-white`}
+								className     = {`mr-3 py-2 px-5 border border-darkgray/50 rounded-md font-label-lg text-label-lg transition-all flex items-center gap-2 whitespace-nowrap ${isActive ? 'bg-primary-container/90' : 'bg-primary-container/50'} text-white`}
 								key           = {tab.id}
 								onClick       = {() => setActive(tab.id)}
 								role          = "tab"

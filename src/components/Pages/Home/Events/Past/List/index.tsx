@@ -40,7 +40,7 @@ export default function PastLeagues({
                   aria-hidden="true"
                 >
                   <img
-                    className="block"
+                    className="block text-gold"
                     src={`${assetPath}/badge.png`}
                     alt=""
                   />
@@ -53,7 +53,7 @@ export default function PastLeagues({
                     <span className="dot winner font-inter-regular text-size-16 font-normal leading-6 tracking-normal">
                       •
                     </span>
-                    <span className="winner text-primary">
+                    <span className="winner text-gold">
                       {t('Winner')}: {'league.winner'}
                     </span>
                   </div>
@@ -71,7 +71,7 @@ export default function PastLeagues({
 
               <div className="card-actions flex shrink-0 items-center gap-2">
                 <button
-                  className="secondary-action flex cursor-pointer items-center gap-1 rounded-lg border border-goldenrod bg-surface-container px-3.5 py-2 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 whitespace-nowrap text-mana-white transition-all duration-150 ease-contact hover:-translate-y-px hover:brightness-112 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="group cursor-pointer flex font-bold items-center gap-1 rounded-lg border border-darkgray/50 bg-primary-container/90 px-4 py-2 text-sm leading-5 tracking-0-14 text-white hover:border-0 disabled:opacity-80"
                   disabled={isBlured}
                   type="button"
                   onClick={() => handlOnClick(league)}

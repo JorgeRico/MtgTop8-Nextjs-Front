@@ -3,10 +3,9 @@ import type {IconProps} from '@/components/Icons/types';
 const Gavel = ({ className = '' }: IconProps) => (
     <svg
         aria-hidden="true"
-        className={className}
+        className={`size-5 ${className}`}
         fill="none"
         preserveAspectRatio="none"
-        style={{width: '20px', height: '20px'}}
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
     >

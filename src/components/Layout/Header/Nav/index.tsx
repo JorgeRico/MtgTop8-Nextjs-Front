@@ -20,7 +20,7 @@ const Nav = () => {
 	const isActive = (href: string) => pathname === href;
 
 	const linkClassName = (href: string) =>
-		`block rounded-sm px-3 py-2 text-13 font-medium tracking-0-24 transition duration-200 hover:text-[var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${isActive(href) ? 'text-[var(--primary)] underline decoration-2 underline-offset-4' : 'text-slate-50'}`;
+		`block rounded-sm px-3 py-2 text-13 font-medium tracking-0-24 transition duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${isActive(href) ? 'text-primary underline decoration-2 underline-offset-4' : 'text-slate-50'}`;
 
 	useEffect(() => {
 		setIsOpen(false);
@@ -56,7 +56,7 @@ const Nav = () => {
 				aria-expanded={isOpen}
 				aria-controls="header-mobile-menu"
 				onClick={() => setIsOpen((open) => !open)}
-				className="flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-surface-card px-2.5 py-2 text-13 font-medium text-slate-50 transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+				className="flex items-center gap-2 rounded-md border bg-surface-card px-2.5 py-2 text-13 font-medium text-slate-50 transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
 			>
 				<span aria-hidden="true" className="relative block h-4 w-5">
 					<span
@@ -75,7 +75,7 @@ const Nav = () => {
 				<nav
 					id="header-mobile-menu"
 					aria-label="Main navigation"
-					className="absolute right-0 top-full z-50 mt-2 w-44 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-1.5 shadow-header"
+					className="absolute right-0 top-full z-50 mt-2 w-44 rounded-lg border p-1.5 shadow-header"
 				>
 					{links.map(({href, label}) => (
 						<Link

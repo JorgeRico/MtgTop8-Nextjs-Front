@@ -3,10 +3,9 @@ import type {IconProps} from '@/components/Icons/types';
 const Navigation = ({ className = '' }: IconProps) => (
     <svg
         aria-hidden="true"
-        className={className}
+        className={`size-pip ${className}`}
         fill="none"
         preserveAspectRatio="none"
-        style={{width: '18px', height: '18px'}}
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
     >

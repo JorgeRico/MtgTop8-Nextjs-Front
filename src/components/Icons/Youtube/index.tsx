@@ -1,13 +1,12 @@
 import type {IconProps} from '@/components/Icons/types';
 
-const YoutubeIcon = ({className, height = 26, width = 23}: IconProps) => (
+const YoutubeIcon = ({className = '', height = 26, width = 23}: IconProps) => (
   <svg
     aria-hidden="true"
-    className={className}
+    className={`block ${className}`}
     fill="none"
     height={height}
     preserveAspectRatio="none"
-    style={{display: 'block'}}
     viewBox="0 0 23 26"
     width={width}
     xmlns="http://www.w3.org/2000/svg"

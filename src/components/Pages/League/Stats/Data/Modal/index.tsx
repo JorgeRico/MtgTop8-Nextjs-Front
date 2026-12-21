@@ -48,7 +48,7 @@ const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {
 						<div className="flex items-center justify-center overflow-y-auto p-space-md">
 							<img
 								alt={cardModal.name}
-								className="max-h-[75vh] w-auto rounded-[20px] shadow-2xl"
+								className="max-h-75vh w-auto rounded-20 shadow-2xl"
 								src={cardModal.src}
 							/>
 						</div>
