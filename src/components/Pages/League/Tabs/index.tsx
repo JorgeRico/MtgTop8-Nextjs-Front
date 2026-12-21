@@ -8,7 +8,7 @@ import MapIcon from '@/components/Icons/Map';
 import TrophyIcon from '@/components/Icons/Trophy';
 import { leagueTabs, LeagueTabType } from '@/types/constants/league';
 import LeagueVenue from '@/components/Pages/League/Venue';
-import StatsPanel from '@/components/Pages/League/Stats';
+import StatsPanel from '@/components/Pages/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
 import LeagueStandings from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';

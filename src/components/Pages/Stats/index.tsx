@@ -1,6 +1,6 @@
 'use client';
 
-import StatsPanelData from '@/components/Pages/League/Stats/Data';
+import StatsPanelData from '@/components/Pages/Stats/Data';
 import useStatsConfigs from '@/hooks/useStatsConfigs';
 import { StatsPanelProps } from '@/interfaces/stats';
 

@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import useStatsSections from '@/hooks/useStatsSections';
 import { CardModalState, StatsSectionResult, StatSectionConfig, StatsPanelDataProps } from '@/interfaces/stats';
-import StatsPanelModal from '@/components/Pages/League/Stats/Data/Modal';
+import StatsPanelModal from '@/components/Pages/Stats/Data/Modal';
 import InfoIcon from '@/components/Icons/Info';
-import StatsPanelDataHeader from '@/components/Pages/League/Stats/Data/Header';
+import StatsPanelDataHeader from '@/components/Pages/Stats/Data/Header';
 import { placeholderItems } from '@/fakeData/fakeCardStats';
 import LayersIcon from '@/components/Icons/Layers';
 
