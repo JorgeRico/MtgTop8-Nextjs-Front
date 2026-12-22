@@ -2,29 +2,33 @@ import PictureAsPdf from '@/components/Icons/PictureAsPdf';
 import Rule from '@/components/Icons/Rule';
 import Spellcheck from '@/components/Icons/Spellcheck';
 import Verified from '@/components/Icons/Verified';
+import Hero from '@/components/Layout/Hero';
+import { HeroInfoBadge } from '@/interfaces/badge';
 import { useTranslations } from 'next-intl';
 
-const DecklistHeader = () => {
+const DecklistHero = () => {
 	const t = useTranslations('decklist');
 
-	return (
-		<header className="relative rounded-xl bg-surface-card p-space-md md:p-space-xl overflow-hidden shadow-xl mb-space-xl">
-			<div className="relative z-10 flex flex-col gap-space-sm max-w-3xl">
-				<div className="flex items-center gap-2">
-					<span className="px-2.5 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm tracking-wider uppercase">
-						{t('official_tool')}
-					</span>
-					<span className="text-mana-black text-xs font-label-md">
-						• {t('tool_context')}
-					</span>
-				</div>
-				<h1 className="font-display-hero text-headline-lg-mobile md:text-display-hero text-mana-white tracking-tight">
-					{t('hero_title')}
-				</h1>
-				<p className="font-body-lg text-body-lg text-mana-black max-w-2xl">
-					{t('hero_lead')}
-				</p>
-				<div className="flex flex-wrap items-center gap-2 pt-space-xs">
+    const badges: HeroInfoBadge[] = [
+        {
+            key   : 'format', 
+            label : t('official_tool'), 
+            tone  : 'gold'
+        },
+        {
+            key   : 'season', 
+            label : t('tool_context'), 
+            tone  : 'muted'
+        },
+    ];
+
+    return (
+        <Hero
+            badges         = {badges}
+            description    = {t('hero_lead')}
+            title          = {t('hero_title')}
+            titleSuffix    = {
+                <div className="-ml-6 flex flex-wrap items-start gap-2">
 					<span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated text-mana-white font-label-sm text-label-sm shadow-sm">
 						<Verified className="text-mana-blue"></Verified>
 						{t('feature_wes')}
@@ -42,9 +46,9 @@ const DecklistHeader = () => {
 						{t('feature_pdf')}
 					</span>
 				</div>
-			</div>
-		</header>
-	);
+            }
+        />
+    );
 };
 
-export default DecklistHeader;
+export default DecklistHero;

@@ -12,8 +12,8 @@ const PlatformIntegration = ({ onLoadSample, onReset }: DecklistPlatformIntegrat
 	const t = useTranslations('decklist');
 
 	return (
-		<div className="bg-surface-card rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
-			<div className="flex items-center justify-between">
+		<div className="bg-surface-card rounded-xl shadow-md flex flex-col gap-space-sm py-6 px-8">
+			<div className="flex items-center justify-between mb-2">
 				<span className={`${metaClass} uppercase tracking-wider`}>
 					{t('platform_integration')}
 				</span>
@@ -21,7 +21,7 @@ const PlatformIntegration = ({ onLoadSample, onReset }: DecklistPlatformIntegrat
 					{t('fast_sync')}
 				</span>
 			</div>
-			<div className="grid grid-cols-2 gap-2">
+			<div className="grid grid-cols-2 gap-10 mb-2">
 				<button
 					className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-elevated text-mana-white font-label-md text-label-md hover:bg-surface-container-high transition-all shadow-sm"
 					onClick={onLoadSample}

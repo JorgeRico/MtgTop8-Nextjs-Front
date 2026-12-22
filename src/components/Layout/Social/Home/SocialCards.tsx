@@ -42,7 +42,7 @@ const SocialCards = () => {
   };
 
   return (
-    <main className="mb-20">
+    <main>
       <section
         className="broadcast-hub relative flex w-full min-w-0 items-center justify-between gap-7 rounded-xl bg-surface-card p-6 shadow-card-soft max-1050:flex-col max-1050:items-stretch max-700:justify-center max-700:gap-6 max-700:rounded-none max-700:px-5 max-700:py-6"
         aria-labelledby="broadcast-heading"

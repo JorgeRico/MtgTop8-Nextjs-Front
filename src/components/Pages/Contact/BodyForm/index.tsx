@@ -6,7 +6,6 @@ import FormTextArea from '@/components/Forms/TextArea';
 import FormSelect from '@/components/Forms/Select';
 import ContactSuccessToast from '@/components/Pages/Contact/SuccessToast';
 import useContactForm from '@/hooks/useContactForm';
-import ArrowForward from '@/components/Icons/ArrowForward';
 import Verified from '@/components/Icons/Verified';
 
 const ContactForm = () => {
@@ -14,7 +13,7 @@ const ContactForm = () => {
     const {errors, fieldProps, handleSubmit, isSuccessVisible} = useContactForm();
 
     return (
-        <div className="mt-20 mb-20 relative flex flex-col gap-6 overflow-hidden rounded-xl bg-surface-card py-6 px-20 shadow-card-soft md:p-8">
+        <div className="relative flex flex-col gap-6 overflow-hidden rounded-xl bg-surface-card py-6 px-20 shadow-card-soft md:p-8">
             <form className="flex flex-col gap-6" noValidate onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 mb-4">
                     <FormInput

@@ -14,7 +14,9 @@ const HomeComponent = () => {
             <Stats></Stats>
             <CurrentEvents title={t('Current Leagues')}></CurrentEvents>
             <PastEvents title={t('Past Leagues')}></PastEvents>
-            <SocialCards></SocialCards>
+            <div className="mb-20">
+                <SocialCards></SocialCards>
+            </div>
         </main>
     );
 }

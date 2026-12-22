@@ -10,17 +10,15 @@ const Contact = () => {
         <main >
             
                 <ContactBreadcrumb></ContactBreadcrumb>
-                <div className="mt-5">
-                <ContactHero />
+                <div className="mt-5 mb-20">
+                    <ContactHero />
                 </div>
-
-                
-                    
-                        <ContactForm />
-                    
-                
-                <SocialCards></SocialCards>
-            
+                <div className="mb-20">
+                    <ContactForm />
+                </div>
+                <div className="mb-20">
+                    <SocialCards></SocialCards>
+                </div>
         </main>
     );
 };

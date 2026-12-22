@@ -7,16 +7,17 @@ import { DecklistCompetitorDetailsProps } from '@/interfaces/pdf';
 import Pin from '@/components/Icons/Pin';
 import Badge from '@/components/Icons/Badge';
 
-const inputClass = 'w-full bg-surface-base text-mana-white rounded-lg px-3.5 py-2.5 font-body-md text-body-md placeholder:text-mana-black/50 focus:outline-none focus:ring-2 focus:ring-primary shadow-inner';
-const labelClass = 'font-label-md text-label-md text-mana-white flex items-center justify-between';
+const inputClass = 'contact-form-control w-full rounded-md border border-border-subtle bg-surface-base p-4 text-on-surface font-inter-regular text-size-14 font-normal leading-5 transition-colors duration-160 ease-contact outline-none placeholder:text-mana-black placeholder:opacity-100 hover:border-surface-container-highest focus:border-mana-blue focus:bg-surface-elevated';
+
+const labelClass = 'mb-1 font-label-md text-label-md text-mana-white flex items-center justify-between';
 const metaClass  = 'font-label-sm text-label-sm text-mana-black';
 
 const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdChange, playerId, values }: DecklistCompetitorDetailsProps) => {
 	const t = useTranslations('decklist');
 
 	return (
-		<div className="bg-surface-card rounded-xl p-space-lg shadow-lg flex flex-col gap-space-md">
-			<div className="flex items-center justify-between pb-space-xs">
+		<div className="bg-surface-card rounded-xl shadow-lg flex flex-col gap-space-md mb-5 p-8">
+			<div className="flex items-center justify-between pb-space-xs mb-3">
 				<div className="flex items-center gap-2">
 					<Badge className="text-primary"></Badge>
 					<h2 className="font-headline-sm text-headline-sm text-mana-white">
@@ -28,9 +29,9 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 				</span>
 			</div>
 
-			<div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+			<div className="grid grid-cols-1 sm:grid-cols-2 gap-space-xl mb-2">
 				<FormInput
-					containerClassName = "flex flex-col gap-1"
+					containerClassName = "flex flex-col gap-1 mb-1"
 					id                 = "player-name"
 					inputClassName     = {inputClass}
 					label              = {
@@ -47,7 +48,7 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 					value          = {values.name}
 				/>
 				<FormInput
-					containerClassName = "flex flex-col gap-1"
+					containerClassName = "flex flex-col gap-1 mb-1"
 					id                 = "player-surname"
 					inputClassName     = {inputClass}
 					label              = {
@@ -66,7 +67,7 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 			</div>
 
 			<FormInput
-				containerClassName = "flex flex-col gap-1"
+				containerClassName = "flex flex-col gap-1 mb-2"
 				id                 = "dci-id"
 				inputClassName     = {`${inputClass} pl-10 font-stat-mono text-body-md focus:ring-mana-blue`}
 				label              = {
@@ -86,7 +87,7 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 			/>
 
 			<FormInput
-				containerClassName = "flex flex-col gap-1"
+				containerClassName = "flex flex-col gap-1 mb-2"
 				id                 = "event-name"
 				inputClassName     ={inputClass}
 				label              = {
@@ -105,13 +106,14 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 				value          = {values.event}
 			/>
 
-			<div className="flex flex-col gap-1.5">
+			<div className="flex flex-col gap-1.5 mb-3">
 				<label className={labelClass}>{t('tournament_format')}</label>
-				<div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 p-1 bg-surface-base rounded-lg">
+				<div className="grid grid-cols-3 sm:grid-cols-5 gap-2 contact-form-control w-full rounded-md border border-border-subtle bg-surface-base p-3 text-on-surface font-inter-regular text-size-14 font-normal leading-5 transition-colors duration-160 ease-contact outline-none placeholder:text-mana-black placeholder:opacity-100 hover:border-surface-container-highest focus:border-mana-blue focus:bg-surface-elevated">
+                    
 					{FORMATS.map((option) => (
 						<button
 							aria-pressed={format === option}
-							className={`form-padding rounded text-center font-label-sm text-label-sm transition-all ${format === option ? 'bg-primary-container text-white shadow-sm' : 'text-mana-black hover:text-mana-white hover:bg-surface-elevated'}`}
+							className={`p-2.5 rounded text-center font-label-sm text-label-sm transition-all ${format === option ? 'bg-primary-container text-white shadow-sm' : 'text-mana-black hover:text-mana-white hover:bg-surface-elevated'}`}
 							key={option}
 							onClick={() => onFormatChange(option)}
 							type="button"

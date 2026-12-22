@@ -1,7 +1,8 @@
 import DecklistBreadcrumb from '@/components/Pages/Decklist/Breadcrumb';
-import DecklistHeader from '@/components/Pages/Decklist/Header';
+import DecklistHero from '@/components/Pages/Decklist/Hero';
 import DecklistForm from '@/components/Forms/Decklist';
 import DecklistFooter from '@/components/Pages/Decklist/Footer';
+import SocialCards from '@/components/Layout/Social/Home/SocialCards';
 
 const Decklist = () => {
 	return (
@@ -15,9 +16,18 @@ const Decklist = () => {
 					<div className="flex flex-wrap items-center justify-between gap-4 mb-space-md">
 						<DecklistBreadcrumb />
 					</div>
-					<DecklistHeader />
-					<DecklistForm />
-					<DecklistFooter />
+                    <div className="mb-20">
+					    <DecklistHero />
+                    </div>
+                    <div className="mb-20">
+                        <DecklistForm />
+                    </div>
+					<div className="mb-20">
+                        <DecklistFooter />
+                    </div>
+                    <div className="mb-20">
+                        <SocialCards></SocialCards>
+                    </div>
 				</div>
 			</div>
 		</main>

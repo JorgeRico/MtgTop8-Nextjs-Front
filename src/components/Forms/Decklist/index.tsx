@@ -20,8 +20,8 @@ const DeckListForm = () => {
 
     return (
         <form ref={form} onSubmit={onSubmit} autoComplete="off">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
-                <section className="lg:col-span-5 flex flex-col gap-space-md">
+            <div className="grid grid-cols-1 lg:grid-cols-12 mb-space-xl gap-10">
+                <section className="lg:col-span-7 flex flex-col gap-space-md">
                     <CompetitorDetails
                         format           = {format}
                         onFieldChange    = {handleChange}
