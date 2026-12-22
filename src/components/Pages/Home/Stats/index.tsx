@@ -38,7 +38,7 @@ const Stats = () => {
     ];
 
     return (
-        <main className="mb-20">
+        <main>
             <section
                 className="flex w-full items-end justify-between gap-8 rounded-xl bg-surface-card p-5 max-1120:flex-col max-1120:items-start max-sm:gap-6"
                 aria-labelledby="page-title"

@@ -11,9 +11,15 @@ const HomeComponent = () => {
 
     return (
         <main>
-            <Stats></Stats>
-            <CurrentEvents title={t('Current Leagues')}></CurrentEvents>
-            <PastEvents title={t('Past Leagues')}></PastEvents>
+            <div className="mb-20">
+                <Stats></Stats>
+            </div>
+            <div className="mb-20">
+                <CurrentEvents title={t('Current Leagues')}></CurrentEvents>
+            </div>
+            <div className="mb-10">
+                <PastEvents title={t('Past Leagues')}></PastEvents>
+            </div>
             <div className="mb-20">
                 <SocialCards></SocialCards>
             </div>

@@ -10,7 +10,7 @@ const Rulebook = () => {
 	const t = useTranslations('rulebook');
 
 	return (
-		<section className="mt-10 mb-10 bg-surface-card rounded-xl p-space-md md:p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-lg">
+		<section className="bg-surface-card rounded-xl p-space-md md:p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-lg">
 			<div className="flex items-start gap-space-md">
 				<span className="material-symbols-outlined text-primary text-size-26">
 					<Gavel className="text-gold"></Gavel>

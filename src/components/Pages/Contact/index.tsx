@@ -7,18 +7,19 @@ import SocialCards from '@/components/Layout/Social/Home/SocialCards';
 
 const Contact = () => {
     return (
-        <main >
-            
+        <main>
+            <div className="mb-5">
                 <ContactBreadcrumb></ContactBreadcrumb>
-                <div className="mt-5 mb-20">
-                    <ContactHero />
-                </div>
-                <div className="mb-20">
-                    <ContactForm />
-                </div>
-                <div className="mb-20">
-                    <SocialCards></SocialCards>
-                </div>
+            </div>
+            <div className="mb-20">
+                <ContactHero />
+            </div>
+            <div className="mb-15">
+                <ContactForm />
+            </div>
+            <div className="mb-20">
+                <SocialCards></SocialCards>
+            </div>
         </main>
     );
 };

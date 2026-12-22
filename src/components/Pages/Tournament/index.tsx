@@ -46,11 +46,11 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) 
 			<div className="tournament-detail-stats width-1280 flex flex-col gap-space-lg">
 				<BreadCrumbItem tournament = {tournament} />
 
-				<TournamentDetailHero
-					currentId  = {currentId}
-					title      = {title}
-					tournament = {tournament}
-				/>
+                <TournamentDetailHero
+                    currentId  = {currentId}
+                    title      = {title}
+                    tournament = {tournament}
+                />
 
 				<TournamentTabs 
 					active    = {activeTab} 
@@ -71,8 +71,9 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) 
 						<StatsPanel id = {currentId} />
 					}
 				</div>
-
-				<Rulebook />
+                <div className="mt-10 mb-20">
+                    <Rulebook />
+                </div>
 			</div>
 		</main>
 	);

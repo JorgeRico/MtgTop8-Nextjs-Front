@@ -43,7 +43,7 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 
 	return (
 		<>
-			<div className="flex mt-5 items-center justify-between overflow-x-auto pb-1 gap-space-xs">
+			<div className="flex items-center justify-between overflow-x-auto pb-1 gap-space-xs">
 				<div className="flex items-center gap-space-xs">
 					{tabs.map((tab) => {
 						const isActive = active === tab.id;

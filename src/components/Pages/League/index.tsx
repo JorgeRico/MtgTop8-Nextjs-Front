@@ -61,10 +61,8 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 			<Breadcrumb 
 				league = {initialLeague} 
 			/>
-
-			<LeagueHero
-				league = {initialLeague}
-			/>
+            
+            <LeagueHero league = {initialLeague} />
 
 			<Tabs
 				active           = {activeTab}
@@ -75,8 +73,9 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 				league           = {initialLeague}
 				average          = {average}
 			/>
-
-			<Rulebook />
+            <div className="mt-10 mb-20">
+                <Rulebook />
+            </div>
 		</div>
 	);
 };

@@ -57,7 +57,7 @@ const PastEvents = ({title} : {title: string}) => {
 
     return (
         <>
-            <main className="mb-20">
+            <main>
                 <section className="flex flex-col gap-space-lg" aria-labelledby="past-leagues-title">
                     <div className="flex flex-col gap-4">
                         <div className="flex flex-col gap-4">

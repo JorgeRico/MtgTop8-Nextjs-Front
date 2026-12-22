@@ -55,7 +55,7 @@ const CurrentEvents = ({title}: {title: string}) => {
 
 	return (
 		<>
-			<main className="mb-20">
+			<main>
 				<section
 					aria-labelledby="current-leagues-title"
 					className="flex w-full flex-col gap-6"
