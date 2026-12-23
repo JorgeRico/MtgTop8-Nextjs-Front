@@ -2,10 +2,9 @@
 
 import PastLeaguesComponent from "@/components/Pages/Home/Events/Past/List";
 import { endpoints } from "@/endpoints";
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getAxiosEndpoint, addUrlPaginationParams } from '@/hooks/useApi';
 import { LeagueType, PastLeagues } from "@/types/schemas/league";
-import { AxiosResponse } from 'axios';
 import PastEventsFooter from '@/components/Pages/Home/Events/Past/Footer';
 import PastEventsHeader from '@/components/Pages/Home/Events/Past/Header';
 import { fakePastLeagues } from '@/fakeData/fakeLeagues';
@@ -18,21 +17,34 @@ const PastEvents = ({title} : {title: string}) => {
     const [ totalPastLeagues, setTotalPastLeagues ] = useState<number>(0);
     const numItems : number                         = 5;
     const [ currentPage, setCurrentPage ]           = useState<number>(1);
+    const requestRef                                = useRef<Promise<PastLeagues> | null>(null);
+    const requestKeyRef                             = useRef<string>("");
 
     useEffect(() => {
         let active = true;
         const startedAt = Date.now();
+        const requestKey = `${numItems}:${currentPage}`;
 
         async function apiCallPast(): Promise<void> {
             setIsLoading(true);
             setPastLeagues([]);
 
             try {
-                const response: AxiosResponse<PastLeagues> = await getAxiosEndpoint(addUrlPaginationParams(endpoints.API_LEAGUE_PAST, numItems, currentPage))
+                if (!requestRef.current || requestKeyRef.current !== requestKey) {
+                    requestKeyRef.current = requestKey;
+                    requestRef.current = getAxiosEndpoint<PastLeagues>(
+                        addUrlPaginationParams(endpoints.API_LEAGUE_PAST, numItems, currentPage)
+                    ).then((response) => response.data);
+                }
+
+                const data = await requestRef.current;
                 if (!active) return;
-                setPastLeagues(response.data.leagues);
-                setTotalPastLeagues(response.data.total)
+                setPastLeagues(data.leagues);
+                setTotalPastLeagues(data.total)
             } catch (err) {
+                if (requestKeyRef.current === requestKey) {
+                    requestRef.current = null;
+                }
                 if (!active) return;
                 console.log(err);
                 console.log('Error')

@@ -10,6 +10,7 @@ export type LeagueType = {
     name             : string;
     year             : string;
     classification   : string;
+    lastTournamentDate : string | "";
     tournamentsCount : number | 0;
     totalPlayers     : number | 0;
     winner           : PlayerWinner | null;
@@ -48,4 +49,10 @@ export type LeagueTournamentElements = {
     isBlured       : boolean;
     renderElements : Array<TournamentType>;
     url            : string;
+}
+
+export type LeagueSummary = {
+    activeLeagues : number;
+    totalDecks    : number;
+    totalPlayers  : number;
 }

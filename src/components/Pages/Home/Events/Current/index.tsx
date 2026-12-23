@@ -1,10 +1,9 @@
 'use client';
 
 import { endpoints } from "@/endpoints";
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getAxiosEndpoint } from '@/hooks/useApi';
 import { LeagueType } from '@/types/schemas/league';
-import { AxiosResponse } from 'axios';
 import CurrentComponent from '@/components/Pages/Home/Events/Current/List';
 import CurrentLeaguesHeader from '@/components/Pages/Home/Events/Current/Header';
 import { fakeCurrentLeagues } from '@/fakeData/fakeLeagues';
@@ -15,6 +14,7 @@ const CurrentEvents = ({title}: {title: string}) => {
 	const [ currentLeagues, setCurrentLeagues ] = useState<LeagueType[]>([]);
 	const [ isLoading, setIsLoading ]           = useState<boolean>(true);
 	const [ hasMounted, setHasMounted ]         = useState<boolean>(false);
+	const requestRef                            = useRef<Promise<LeagueType[]> | null>(null);
 
 	useEffect(() => {
 		let active = true;
@@ -24,12 +24,18 @@ const CurrentEvents = ({title}: {title: string}) => {
 			setIsLoading(true);
 
 			try {
-				const response: AxiosResponse<LeagueType[]> = await getAxiosEndpoint(
-					endpoints.API_LEAGUE_CURRENT
-				);
+				if (!requestRef.current) {
+					requestRef.current = getAxiosEndpoint<LeagueType[]>(endpoints.API_LEAGUE_CURRENT).then(
+						(response) => response.data
+					);
+				}
+
+				const data = await requestRef.current;
+
 				if (!active) return;
-				setCurrentLeagues(response.data);
+				setCurrentLeagues(data);
 			} catch (err) {
+				requestRef.current = null;
 				if (!active) return;
 				console.log(err);
 				console.log('Error');
