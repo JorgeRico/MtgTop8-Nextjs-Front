@@ -22,3 +22,8 @@ export type PlayerType = {
     idDeck   : number;
     deckName : string;
 }
+
+export type PlayerWinner = {
+    tournamentId : number;
+    playerName   : string;
+}

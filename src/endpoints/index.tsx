@@ -11,7 +11,7 @@ export const endpoints = {
     API_LEAGUE_ID_AVERAGE     : host_url + 'api/leagues/{id}/average',
     API_LEAGUE_HOME           : host_url + 'api/leagues/home',
     API_LEAGUE_CURRENT        : host_url + 'api/leagues/current',
-    API_LEAGUE_PAST           : host_url + 'api/leagues/past',
+    API_LEAGUE_PAST           : host_url + 'api/leagues/v1/past',
     API_LEAGUE_TOURNAMENTS    : host_url + 'api/leagues/{id}/tournaments',
     API_LEAGUE_STATS          : host_url + 'api/leagues/{id}/stats/{option}',
     API_LEAGUE_CARD_STATS     : host_url + 'api/leagues/{id}/cards/{cardType}/stats',
