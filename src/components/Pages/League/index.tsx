@@ -6,30 +6,12 @@ import Breadcrumb from '@/components/Pages/League/Breadcrumb';
 import LeagueHero from '@/components/Pages/League/Hero';
 import Tabs from '@/components/Pages/League/Tabs';
 import Rulebook from '@/components/Layout/Footer/Rulebook';
-import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
+import { getAxiosEndpoint, getCachedAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import { endpoints } from "@/endpoints";
 import { AveragePlayersLeague } from '@/types/schemas/league';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueComponentProps } from '@/interfaces/league';
 import { leagueTabs, LeagueTabType } from '@/types/constants/league';
-
-const averageRequests = new Map<string, Promise<number>>();
-
-const fetchAverage = ( id: string ): Promise<number> => {
-	if (!averageRequests.has(id)) {
-		const request = getAxiosEndpoint<AveragePlayersLeague>(
-			replaceUrlIdParam(endpoints.API_LEAGUE_ID_AVERAGE, id)
-		).then((response) => response.data.average);
-
-		request.catch(() => {
-			averageRequests.delete(id);
-		});
-
-		averageRequests.set(id, request);
-	}
-
-	return averageRequests.get(id)!;
-};
 
 const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const params                                    = useParams<{id: string}>();
@@ -44,10 +26,12 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 		const requestId = ++averageRequestIdRef.current;
 
 		try {
-			const average = await fetchAverage(id);
+			const response = await getCachedAxiosEndpoint<AveragePlayersLeague>(
+				replaceUrlIdParam(endpoints.API_LEAGUE_ID_AVERAGE, id)
+			);
 
 			if (requestId !== averageRequestIdRef.current) return;
-			setAverage(average);
+			setAverage(response.data.average);
 		} catch (err) {
 			console.log(err);
 		}

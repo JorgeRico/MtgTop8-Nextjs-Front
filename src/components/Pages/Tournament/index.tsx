@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
+import { getCachedAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import { endpoints } from "@/endpoints";
 import { PlayerType } from '@/types/schemas/player';
 import BreadCrumbItem from '@/components/Pages/Tournament/Breadcrumb';
@@ -21,24 +21,29 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) 
 	const title                                 = tournament.name.toLowerCase().includes(tournament.leagueName.toLowerCase()) ? tournament.name : `${tournament.leagueName} — ${tournament.name}`;
 
 	useEffect(() => {
+		let cancelled = false;
 		setPlayersLoading(true);
 		setPlayersLoaded(false);
 
-		async function apiCall(): Promise<void> {
-			try {
-				const playersResponse = await getAxiosEndpoint<PlayerType[]>(replaceUrlIdParam(endpoints.API_TOURNAMENT_PLAYERS, currentId));
-
+		getCachedAxiosEndpoint<PlayerType[]>(replaceUrlIdParam(endpoints.API_TOURNAMENT_PLAYERS, currentId))
+			.then((playersResponse) => {
+				if (cancelled) return;
 				setPlayers(playersResponse.data);
 				setPlayersLoaded(true);
-			} catch (err) {
+			})
+			.catch((err) => {
+				if (cancelled) return;
 				console.log(err);
 				console.log('error tournament');
-			} finally {
+			})
+			.finally(() => {
+				if (cancelled) return;
 				setPlayersLoading(false);
-			}
-		}
+			});
 
-		apiCall();
+		return () => {
+			cancelled = true;
+		};
 	}, [currentId]);
 
 	return (
