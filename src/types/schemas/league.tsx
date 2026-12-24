@@ -31,6 +31,13 @@ export type AveragePlayersLeague = {
     average : number;
 }
 
+export type LeagueChampionStats = {
+    playerName     : string;
+    deckName       : string;
+    tournamentDate : string;
+    numPlayers     : number;
+}
+
 export type LeagueTournamentType = {
     leagueName     : string;
     format         : string;

@@ -9,6 +9,7 @@ export const endpoints = {
     API_LEAGUE_ALL             : host_url + 'api/leagues/all',
     API_LEAGUE_ID              : host_url + 'api/leagues/{id}',
     API_LEAGUE_ID_AVERAGE      : host_url + 'api/leagues/{id}/average',
+    API_LEAGUE_CHAMPIONS       : host_url + 'api/leagues/{id}/champions',
     API_LEAGUE_HOME            : host_url + 'api/leagues/home',
     API_LEAGUE_CURRENT         : host_url + 'api/leagues/current',
     API_LEAGUE_CURRENT_SUMMARY : host_url + 'api/leagues/current/summary',

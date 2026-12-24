@@ -11,11 +11,10 @@ import LeagueVenue from '@/components/Pages/League/Venue';
 import StatsPanel from '@/components/Pages/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
 import LeaguePlayers from '@/components/Pages/League/Players';
-import useLeagueStandings from '@/hooks/useLeagueStandings';
 import { LeagueTabsProps } from '@/interfaces/league';
 import CheckCircle from '@/components/Icons/CheckCircle';
 
-const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentId, league, average }: LeagueTabsProps) => {
+const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average }: LeagueTabsProps) => {
 	const t         = useTranslations('league.detail');
 	const lastSync  = tournaments.reduce( (latest, tournament) => tournament.date > latest ? tournament.date : latest, '' );
 
@@ -38,8 +37,6 @@ const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentI
 			label : t('tab_players')
 		}
 	];
-
-	const {champions, isLoading} = useLeagueStandings(tournaments, playersActivated);
 
 	return (
 		<>
@@ -75,9 +72,7 @@ const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentI
 			<div role="tabpanel">
 				{active === leagueTabs.TOURNAMENTS && (
 					<LeagueStages
-						tournaments = {tournaments}
-						champions   = {champions}
-						isLoading   = {isLoading}
+						id = {currentId}
 					/>
 				)}
 
@@ -100,7 +95,7 @@ const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentI
 						numTournaments = {tournaments.length}
 						tournaments    = {tournaments} 
 						average        = {average}
-                        isLoading      = {isLoading}
+                        isLoading      = {tournaments.length === 0}
 					/>
                 )}
             </div>

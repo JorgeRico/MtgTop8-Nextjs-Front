@@ -1,4 +1,4 @@
-import { LeagueType } from '@/types/schemas/league';
+import { LeagueChampionStats, LeagueType } from '@/types/schemas/league';
 import { LeaguePlayerGroup } from '@/types/schemas/stats';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueTabType } from "@/types/constants/league";
@@ -29,24 +29,21 @@ export interface LeagueVenueLocationProps {
 }
 
 export interface LeagueTabsProps {
-	active           : LeagueTabType;
-	setActive        : (tab: LeagueTabType) => void;
-	playersActivated : boolean;
-	tournaments      : TournamentType[];
-	currentId        : string;
-	league           : LeagueType;
-	average          : number;
+	active      : LeagueTabType;
+	setActive   : (tab: LeagueTabType) => void;
+	tournaments : TournamentType[];
+	currentId   : string;
+	league      : LeagueType;
+	average     : number;
 }
 
 export interface LeagueStagesProps {
-	tournaments : Array<TournamentType>;
-	champions   : Record<number, LeagueChampionType>;
-	isLoading   : boolean;
+	id : string;
 }
 
-export interface LeagueStagesHeaderProps {
-    item  : TournamentType;
-    stage : number;
+export interface LeagueChampionsListProps {
+	champions : Array<LeagueChampionStats>;
+	isLoading : boolean;
 }
 
 export interface LeagueChampionProps {

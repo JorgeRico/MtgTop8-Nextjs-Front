@@ -19,7 +19,6 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const [ average, setAverage ]                   = useState<number>(0);
 	const [ tournaments, setTournaments ]           = useState<Array<TournamentType>>([]);
 	const [ activeTab, setActiveTab ]               = useState<LeagueTabType>(leagueTabs.VENUE);
-	const [ playersActivated, setPlayersActivated ] = useState<boolean>(false);
 	const initialLoadIdRef                          = useRef<string | null>(null);
 	const averageRequestIdRef                       = useRef<number>(0);
 
@@ -44,7 +43,6 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 		initialLoadIdRef.current = id;
 		setAverage(0);
 		setTournaments([]);
-		setPlayersActivated(false);
 		setActiveTab(leagueTabs.VENUE);
 
 		async function apiCall(): Promise<void> {
@@ -68,10 +66,6 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	}, [params.id, id, loadAverage]);
 
 	const handleTabChange = (tab: LeagueTabType): void => {
-		if (tab === leagueTabs.TOURNAMENTS) {
-			setPlayersActivated(true);
-		}
-
 		if (tab === leagueTabs.VENUE) {
 			loadAverage();
 		}
@@ -90,7 +84,6 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 			<Tabs
 				active           = {activeTab}
 				setActive        = {handleTabChange}
-				playersActivated = {playersActivated}
 				tournaments      = {tournaments}
 				currentId        = {currentId} 
 				league           = {initialLeague}
