@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import useStatsSections from '@/hooks/useStatsSections';
 import { CardModalState, StatsSectionResult, StatSectionConfig, StatsPanelDataProps } from '@/interfaces/stats';
@@ -14,7 +14,8 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 	const t                           = useTranslations('tournaments.detail');
 	const tStats                      = useTranslations('stats');
 	const [selectedId, setSelectedId] = useState<string | null>(configs[0]?.id ?? null);
-	const {sections}                  = useStatsSections(configs, selectedId ? [selectedId] : []);
+	const activeIds                   = useMemo(() => selectedId ? [selectedId] : [], [selectedId]);
+	const {sections}                  = useStatsSections(configs, activeIds);
 	const [cardModal, setCardModal]   = useState<CardModalState | null>(null);
 
 	const selectSection = (id: string) => {

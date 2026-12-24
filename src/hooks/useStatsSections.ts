@@ -10,8 +10,12 @@ const useStatsSections = ( configs: StatSectionConfig[], activeIds: string[] ) =
 	const requestedIds              = useRef<Set<string>>(new Set());
 	const generation                = useRef<number>(0);
 	const configKey                 = configs.map(({id, endpoint}) => `${id}:${endpoint}`).join('|');
+	const appliedConfigKey          = useRef<string>(configKey);
 
 	useEffect(() => {
+		if (appliedConfigKey.current === configKey) return;
+
+		appliedConfigKey.current = configKey;
 		generation.current += 1;
 		requestedIds.current = new Set();
 		setSections({});

@@ -17,7 +17,7 @@ const POINTS_BY_POSITION: Record<number, number> = {
 	8: 1
 };
 
-const useLeagueStandings = ( tournaments: Array<TournamentType> ): UseLeagueStandingsType => {
+const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolean = true ): UseLeagueStandingsType => {
 	const [standings, setStandings] = useState<Array<LeagueStandingType>>([]);
 	const [champions, setChampions] = useState<
 		Record<number, LeagueChampionType>
@@ -26,7 +26,7 @@ const useLeagueStandings = ( tournaments: Array<TournamentType> ): UseLeagueStan
 	const [playerCount, setPlayerCount] = useState<number>(0);
 
 	useEffect(() => {
-		if (tournaments.length === 0) {
+		if (!enabled || tournaments.length === 0) {
 			setStandings([]);
 			setChampions({});
 			setPlayerCount(0);
@@ -149,7 +149,7 @@ const useLeagueStandings = ( tournaments: Array<TournamentType> ): UseLeagueStan
 		return () => {
 			cancelled = true;
 		};
-	}, [tournaments]);
+	}, [tournaments, enabled]);
 
 	return {standings, champions, isLoading, playerCount};
 };

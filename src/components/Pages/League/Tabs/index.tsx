@@ -15,7 +15,7 @@ import useLeagueStandings from '@/hooks/useLeagueStandings';
 import { LeagueTabsProps } from '@/interfaces/league';
 import CheckCircle from '@/components/Icons/CheckCircle';
 
-const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average }: LeagueTabsProps) => {
+const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentId, league, average }: LeagueTabsProps) => {
 	const t         = useTranslations('league.detail');
 	const lastSync  = tournaments.reduce( (latest, tournament) => tournament.date > latest ? tournament.date : latest, '' );
 
@@ -39,7 +39,7 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 		}
 	];
 
-	const {standings, champions, isLoading} = useLeagueStandings(tournaments);
+	const {standings, champions, isLoading} = useLeagueStandings(tournaments, playersActivated);
 
 	return (
 		<>

@@ -1,6 +1,5 @@
 'use client';
 
-import ArrowForward from '@/components/Icons/ArrowForward';
 import ContentCopy from '@/components/Icons/ContentCopy';
 import PictureAsPdf from '@/components/Icons/PictureAsPdf';
 import Print from '@/components/Icons/Print';
@@ -22,7 +21,7 @@ const variantClasses: Record<ActionButtonVariant, string> = {
 	secondary : 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-space-md py-3 rounded-lg bg-surface-elevated text-mana-white font-label-lg text-label-lg hover:bg-surface-container-high transition-all shadow-sm'
 };
 
-const ActionButton = ({ variant, leadingIcon, leadingIconClassName = 'text-size-18', trailingIcon, trailingIconClassName = 'text-size-18', children, className = '', type = 'button', ...props }: ActionButtonProps) => (
+const ActionButton = ({ variant, leadingIcon, leadingIconClassName = 'text-size-18', children, className = '', type = 'button', ...props }: ActionButtonProps) => (
 	<button
 		className = {`${variantClasses[variant]}${className ? ` ${className}` : ''}`}
 		type      = {type}

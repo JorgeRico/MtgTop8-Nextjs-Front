@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Breadcrumb from '@/components/Pages/League/Breadcrumb';
 import LeagueHero from '@/components/Pages/League/Hero';
@@ -20,37 +20,60 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const [ tournaments, setTournaments ]           = useState<Array<TournamentType>>([]);
 	const [ activeTab, setActiveTab ]               = useState<LeagueTabType>(leagueTabs.VENUE);
 	const [ playersActivated, setPlayersActivated ] = useState<boolean>(false);
+	const initialLoadIdRef                          = useRef<string | null>(null);
+	const averageRequestIdRef                       = useRef<number>(0);
+
+	const loadAverage = useCallback(async (): Promise<void> => {
+		const requestId = ++averageRequestIdRef.current;
+
+		try {
+			const response = await getAxiosEndpoint<AveragePlayersLeague>(
+				replaceUrlIdParam(endpoints.API_LEAGUE_ID_AVERAGE, id)
+			);
+
+			if (requestId !== averageRequestIdRef.current) return;
+			setAverage(response.data.average);
+		} catch (err) {
+			console.log(err);
+		}
+	}, [id]);
 
   	useEffect(() => {
-		if (params.id !== id) return;
-		
+		if (params.id !== id || initialLoadIdRef.current === id) return;
+
+		initialLoadIdRef.current = id;
+		setAverage(0);
+		setTournaments([]);
+		setPlayersActivated(false);
+		setActiveTab(leagueTabs.VENUE);
+
 		async function apiCall(): Promise<void> {
 			try {
-				const [averageResponse, tournamentsResponse] =
+				const [, tournamentsResponse] =
 				await Promise.all([
-					getAxiosEndpoint<AveragePlayersLeague>(
-					replaceUrlIdParam(endpoints.API_LEAGUE_ID_AVERAGE, params.id)
-					),
+					loadAverage(),
 					getAxiosEndpoint<Array<TournamentType>>(
-					replaceUrlIdParam(endpoints.API_LEAGUE_TOURNAMENTS, params.id)
+					replaceUrlIdParam(endpoints.API_LEAGUE_TOURNAMENTS, id)
 					)
 				]);
 
-				setAverage(averageResponse.data.average);
+				if (initialLoadIdRef.current !== id) return;
 				setTournaments(tournamentsResponse.data);
-				setPlayersActivated(false);
-				setActiveTab(leagueTabs.VENUE);
 			} catch (err) {
 				console.log(err);
 			}
 		}
 
 		apiCall();
-	}, [params.id, id]);
+	}, [params.id, id, loadAverage]);
 
 	const handleTabChange = (tab: LeagueTabType): void => {
 		if (tab === leagueTabs.TOURNAMENTS || tab === leagueTabs.STANDINGS) {
 			setPlayersActivated(true);
+		}
+
+		if (tab === leagueTabs.VENUE) {
+			loadAverage();
 		}
 
 		setActiveTab(tab);
