@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import CloseIcon from '@/components/Icons/Close';
-import OpenInNew from '@/components/Icons/OpenInNew';
 import { StatsPanelProps } from '@/interfaces/modal';
 
 const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {
