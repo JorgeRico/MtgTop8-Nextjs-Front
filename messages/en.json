@@ -192,7 +192,11 @@
     "Total": "Total",
     "Name": "Name",
     "View": "View",
-    "select_category": "Select a category to see the results"
+    "select_category": "Select a category to see the results",
+    "card_preview": "Card preview",
+    "card_appearances": "appearances",
+    "view_on_scryfall": "View on Scryfall",
+    "image_unavailable": "Image unavailable"
   },
   "errors": {
     "league": {

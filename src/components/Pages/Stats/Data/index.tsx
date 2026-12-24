@@ -57,11 +57,15 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 									</span>
 									{item.imgUrl ? (
 										<button
+											data-card-preview-trigger = "true"
 											className="min-w-0 flex-1 truncate text-left font-label-lg text-label-lg text-mana-white underline-offset-2 transition-colors hover:text-mana-blue hover:underline"
 											onClick={() =>
 												setCardModal({
-													src: item.imgUrl ?? '',
-													name: item.name
+													src   : item.imgUrl ?? '',
+													name  : item.name,
+													num   : item.num,
+													label : config.label,
+													accent: config.accent
 												})
 											}
 											title={item.name}

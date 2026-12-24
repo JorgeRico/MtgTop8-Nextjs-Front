@@ -192,7 +192,11 @@
     "Total": "Total",
     "Name": "Nombre",
     "View": "Ver",
-    "select_category": "Selecciona una categoría para ver los resultados"
+    "select_category": "Selecciona una categoría para ver los resultados",
+    "card_preview": "Vista previa de la carta",
+    "card_appearances": "apariciones",
+    "view_on_scryfall": "Ver en Scryfall",
+    "image_unavailable": "Imagen no disponible"
   },
   "errors": {
     "league": {

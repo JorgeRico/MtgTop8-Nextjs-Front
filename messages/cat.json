@@ -185,7 +185,11 @@
     "Most played cards and main deck and sideboard card stats": "Cartes més jugades y estadistiques de les cartes del main i del sideboard",
     "Total": "Total",
     "Name": "Nom",
-    "View": "Veure"
+    "View": "Veure",
+    "card_preview": "Previsualització de la carta",
+    "card_appearances": "aparicions",
+    "view_on_scryfall": "Veure a Scryfall",
+    "image_unavailable": "Imatge no disponible"
   },
   "errors": {
     "league": {

@@ -27,8 +27,11 @@ export interface StatsPanelDataHeaderProps {
 }
 
 export interface CardModalState {
-	src  : string;
-	name : string;
+	src    : string;
+	name   : string;
+	num?   : number;
+	label? : string;
+	accent?: string;
 }
 
 export interface StatsPanelDataProps {

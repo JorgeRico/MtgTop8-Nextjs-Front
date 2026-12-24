@@ -1,3 +1,5 @@
+import { CardModalState } from '@/interfaces/stats';
+
 export interface ModalType {
     img       : string;
     name      : string;
@@ -7,9 +9,4 @@ export interface ModalType {
 export interface StatsPanelProps {
     cardModal    : CardModalState | null;
     setCardModal : (cardModal: CardModalState | null) => void;
-}
-
-export interface CardModalState {
-	src  : string;
-	name : string;
 }
