@@ -68,7 +68,7 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	}, [params.id, id, loadAverage]);
 
 	const handleTabChange = (tab: LeagueTabType): void => {
-		if (tab === leagueTabs.TOURNAMENTS || tab === leagueTabs.STANDINGS) {
+		if (tab === leagueTabs.TOURNAMENTS) {
 			setPlayersActivated(true);
 		}
 

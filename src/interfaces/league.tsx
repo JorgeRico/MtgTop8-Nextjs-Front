@@ -1,4 +1,5 @@
 import { LeagueType } from '@/types/schemas/league';
+import { LeaguePlayerGroup } from '@/types/schemas/stats';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueTabType } from "@/types/constants/league";
 import { ReactNode } from 'react';
@@ -61,13 +62,17 @@ export interface PastLeaguesComponentProps {
 	leagues: LeagueType[];
 };
 
+export interface LeaguePlayersProps {
+	id : string;
+}
+
 export interface LeagueStandingsProps {
 	standings  : Array<LeagueStandingType>;
 	isLoading  : boolean;
 }
 
 export interface LeagueListStandingsProps {
-    row   : LeagueStandingType;
+    row   : LeaguePlayerGroup;
     index : number;
 }
 

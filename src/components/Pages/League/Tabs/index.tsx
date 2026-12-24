@@ -10,7 +10,7 @@ import { leagueTabs, LeagueTabType } from '@/types/constants/league';
 import LeagueVenue from '@/components/Pages/League/Venue';
 import StatsPanel from '@/components/Pages/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';
-import LeagueStandings from '@/components/Pages/League/Players';
+import LeaguePlayers from '@/components/Pages/League/Players';
 import useLeagueStandings from '@/hooks/useLeagueStandings';
 import { LeagueTabsProps } from '@/interfaces/league';
 import CheckCircle from '@/components/Icons/CheckCircle';
@@ -39,7 +39,7 @@ const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentI
 		}
 	];
 
-	const {standings, champions, isLoading} = useLeagueStandings(tournaments, playersActivated);
+	const {champions, isLoading} = useLeagueStandings(tournaments, playersActivated);
 
 	return (
 		<>
@@ -82,9 +82,8 @@ const LeagueTabs = ({ active, setActive, playersActivated, tournaments, currentI
 				)}
 
 				{active === leagueTabs.STANDINGS && (
-					<LeagueStandings
-						standings = {standings}
-						isLoading = {isLoading}
+					<LeaguePlayers
+						id = {currentId}
 					/>
 				)}
 

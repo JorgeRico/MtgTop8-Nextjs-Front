@@ -1,15 +1,17 @@
 'use client'
 
 import { useTranslations } from 'next-intl';
-import { LeagueStandingsProps } from '@/interfaces/league';
+import useLeaguePlayers from '@/hooks/useLeaguePlayers';
+import { LeaguePlayersProps } from '@/interfaces/league';
 import ListStandings from '@/components/Pages/League/Players/List';
 
-const LeagueStandings = ({ standings, isLoading }: LeagueStandingsProps) => {
+const LeaguePlayers = ({ id }: LeaguePlayersProps) => {
     const t = useTranslations('league.detail');
+    const {players, isLoading, hasError} = useLeaguePlayers(id);
 
     return (
         <>
-            {(!isLoading && standings.length === 0) &&
+            {(!isLoading && (hasError || players.length === 0)) &&
                 <div className="bg-surface-card rounded-xl p-space-lg text-body-md text-mana-black flex items-center gap-2">
                     <span className="material-symbols-outlined text-size-18">info</span>
                     <span>{t('no_standings')}</span>
@@ -34,14 +36,14 @@ const LeagueStandings = ({ standings, isLoading }: LeagueStandingsProps) => {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-surface-base">
-                                    {standings.map((row, index) => (
-                                        <ListStandings key={index} row={row} index={index} />
+                                    {players.map((row, index) => (
+                                        <ListStandings key={`${row.name}-${index}`} row={row} index={index} />
                                     ))}
                                 </tbody>
                             </table>
                         </div>
                         <div className="p-space-md bg-surface-base/40 flex items-center justify-between">
-                            <span className="text-body-sm text-mana-black">{t('showing_participants', { shown: standings.length, total: standings.length })}</span>
+                            <span className="text-body-sm text-mana-black">{t('showing_participants', { shown: players.length, total: players.length })}</span>
                         </div>
                     </div>
                 </div>
@@ -50,4 +52,4 @@ const LeagueStandings = ({ standings, isLoading }: LeagueStandingsProps) => {
     );
 };
 
-export default LeagueStandings;
+export default LeaguePlayers;
