@@ -69,7 +69,11 @@
       "loading_decklist": "Loading decklist...",
       "no_decklist": "No decklist available",
       "close": "Close",
-      "export_txt": "Export .txt"
+      "export_txt": "Export .txt",
+      "share": "Share",
+      "copy_link": "Copy link",
+      "copied": "Link copied",
+      "share_failed": "Could not copy link"
     }
   },
   "deck": {

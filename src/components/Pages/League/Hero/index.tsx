@@ -44,6 +44,7 @@ const LeagueHero = ({ league }: LeagueDetailProps) => {
         <Hero
             badges         = {badges}
             description    = {tLeague('Description')}
+            shareTitle     = {leagueName}
             title          = {leagueName}
             titleSuffix    = {
                 <span className="font-mono text-size-11 font-label tracking-wider text-on-surface-variant/70">

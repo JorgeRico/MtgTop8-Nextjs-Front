@@ -19,8 +19,8 @@ const TournamentDetailHero = ({ currentId, title, tournament }: TournamentDetail
 			tone    : 'gold'
 		},
 		{
-			key   : 'rel', 
-			label : 'Competitive REL', 
+			key   : 'rel',
+			label : 'Competitive REL',
 			tone  : 'secondary'
 		},
 		{
@@ -37,20 +37,21 @@ const TournamentDetailHero = ({ currentId, title, tournament }: TournamentDetail
 	];
 
 	return (
-		<Hero
-			badges      = {badges}
-			description = {
-				<>
-					Fase regular inaugural disputada al{' '}
-					<strong className="font-semibold text-on-surface">
-						Sabadell Gaming Hub
-					</strong>
-					. Convocatòria d'alt nivell amb representació dels millors pilots de
-					Catalunya.
-				</>
-			}
-			title       = {title}
-		/>
+        <Hero
+            badges      = {badges}
+            description = {
+                <>
+                    Fase regular inaugural disputada al{' '}
+                    <strong className="font-semibold text-on-surface">
+                        Sabadell Gaming Hub
+                    </strong>
+                    . Convocatòria d'alt nivell amb representació dels millors pilots de
+                    Catalunya.
+                </>
+            }
+            shareTitle  = {title}
+            title       = {title}
+        />
 	);
 };
 

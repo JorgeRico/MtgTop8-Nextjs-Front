@@ -69,7 +69,11 @@
       "loading_decklist": "Cargando decklist...",
       "no_decklist": "No hay decklist disponible",
       "close": "Cerrar",
-      "export_txt": "Exportar .txt"
+      "export_txt": "Exportar .txt",
+      "share": "Compartir",
+      "copy_link": "Copiar enlace",
+      "copied": "Enlace copiado",
+      "share_failed": "No se pudo copiar el enlace"
     }
   },
   "deck": {

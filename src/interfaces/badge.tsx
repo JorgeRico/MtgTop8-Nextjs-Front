@@ -3,14 +3,16 @@ import { HeroInfoTone } from '@/types/constants/badge';
 
 export interface HeroInfoBadge {
     key      : string;
-    label    : ReactNode;
+    label?   : ReactNode;
     leading? : ReactNode;
     mono?    : boolean;
     tone?    : HeroInfoTone;
+    node?    : ReactNode;
 }
 
 export interface HeroInfoProps {
-    badges : HeroInfoBadge[];
+    badges    : HeroInfoBadge[];
+    className?: string;
 }
 
 export interface HeroProps {
@@ -19,4 +21,6 @@ export interface HeroProps {
     title          : ReactNode;
     titleSuffix?   : ReactNode;
     topRightBadges?: HeroInfoBadge[];
+    shareTitle?    : string;
+    shareUrl?      : string;
 }

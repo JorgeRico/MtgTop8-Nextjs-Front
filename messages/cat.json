@@ -69,7 +69,11 @@
       "loading_decklist": "Carregant decklist...",
       "no_decklist": "No hi ha decklist disponible",
       "close": "Tancar",
-      "export_txt": "Exportar .txt"
+      "export_txt": "Exportar .txt",
+      "share": "Compartir",
+      "copy_link": "Copiar enllaç",
+      "copied": "Enllaç copiat",
+      "share_failed": "No s'ha pogut copiar l'enllaç"
     }
   },
   "deck": {
