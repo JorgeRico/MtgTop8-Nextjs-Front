@@ -67,6 +67,8 @@
   --brightness-112: 1.12;
 
   --max-width-broadcast-copy: 36rem;
+  --spacing-card-image: 260px;
+  --aspect-card: 5 / 7;
 
   --basis-broadcast: 420px;
   --spacing-flag: 13.333px;

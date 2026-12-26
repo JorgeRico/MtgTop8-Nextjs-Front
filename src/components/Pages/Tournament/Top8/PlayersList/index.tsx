@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import Spinner from '@/components/Spinner';
 import PlayerRow from '@/components/Pages/Tournament/Top8/PlayerRow';
 import { PlayersListProps } from '@/interfaces/tournament';
 
@@ -23,8 +22,22 @@ const PlayersList = ({ actions, deck, hasLoaded, isLoading, players }: PlayersLi
 
 			<div className="flex flex-col gap-space-sm">
 				{isLoading ? (
-					<div className="flex min-h-48 items-center justify-center">
-						<Spinner label={t('loading_top8')} />
+					<div className="flex flex-col gap-space-sm blink blured" aria-busy="true">
+						{Array.from({ length: 8 }).map((_, index) => (
+							<div
+								key={index}
+								className="flex items-center justify-between gap-space-sm rounded bg-surface-base p-3"
+							>
+								<div className="flex min-w-0 items-center gap-2.5">
+									<div className="h-5 w-8 shrink-0 rounded bg-surface-container" />
+									<div className="flex flex-col gap-1.5">
+										<div className="h-4 w-32 rounded bg-surface-container" />
+										<div className="h-3 w-24 rounded bg-surface-container" />
+									</div>
+								</div>
+								<div className="h-4 w-4 shrink-0 rounded bg-surface-container" />
+							</div>
+						))}
 					</div>
 				) : (
 					<>

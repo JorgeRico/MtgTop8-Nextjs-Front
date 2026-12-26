@@ -82,16 +82,16 @@ const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {
 				<div className="flex flex-1 flex-col gap-space-md overflow-y-auto p-space-md">
 					<div className="relative flex items-start justify-center rounded-2xl bg-surface-base/60 p-4">
 						{!imageLoaded && !imageError && (
-							<div className="blink blured aspect-[5/7] w-full max-w-[260px] rounded-2xl bg-surface-container" />
+							<div className="blink blured aspect-card w-full max-w-card-image rounded-2xl bg-surface-container" />
 						)}
 						{imageError ? (
-							<div className="flex aspect-[5/7] w-full max-w-[260px] items-center justify-center rounded-2xl bg-surface-container text-body-sm text-mana-black">
+							<div className="flex aspect-card w-full max-w-card-image items-center justify-center rounded-2xl bg-surface-container text-body-sm text-mana-black">
 								{t('image_unavailable')}
 							</div>
 						) : (
 							<img
 								alt={cardModal.name}
-								className={`w-full max-w-[260px] rounded-2xl shadow-2xl transition-opacity ${imageLoaded ? 'opacity-100' : 'absolute opacity-0'}`}
+								className={`w-full max-w-card-image rounded-2xl shadow-2xl transition-opacity ${imageLoaded ? 'opacity-100' : 'absolute opacity-0'}`}
 								onError={() => setImageError(true)}
 								onLoad={() => setImageLoaded(true)}
 								src={cardModal.src}

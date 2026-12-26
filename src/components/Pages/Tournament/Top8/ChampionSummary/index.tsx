@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import CalendarMonthIcon from '@/components/Icons/CalendarMonth';
 import GroupIcon from '@/components/Icons/Group';
 import TrophyIcon from '@/components/Icons/Trophy';
-import Spinner from '@/components/Spinner';
 import { ChampionSummaryProps } from '@/interfaces/tournament';
 import EmojiEvents from '@/components/Icons/EmojiEvents';
 
@@ -19,8 +18,19 @@ const ChampionSummary = ({ champion, hasLoaded, isLoading, tournament }: Champio
 			</div>
 
 			{isLoading ? (
-				<div className="flex min-h-32 items-center justify-center">
-					<Spinner label={t('loading_top8')} />
+				<div className="flex flex-col gap-space-sm blink blured" aria-busy="true">
+					<div className="flex items-center gap-3 pt-1">
+						<span className="h-11 w-11 shrink-0 rounded-full bg-surface-container" />
+						<div className="flex flex-1 flex-col gap-2">
+							<div className="h-3 w-20 rounded bg-surface-container" />
+							<div className="h-5 w-36 rounded bg-surface-container" />
+							<div className="h-3 w-28 rounded bg-surface-container" />
+						</div>
+					</div>
+					<div className="mt-4 flex flex-col gap-2">
+						<div className="h-4 w-32 rounded bg-surface-container" />
+						<div className="h-4 w-24 rounded bg-surface-container" />
+					</div>
 				</div>
 			) : champion ? (
 				<>
