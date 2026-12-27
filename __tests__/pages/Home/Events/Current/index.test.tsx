@@ -4,7 +4,8 @@ import CurrentEvents from '@/components/Pages/Home/Events/Current'
 import {leagueFixture} from '../../../../fixtures'
 import {renderWithIntl} from '../../../../test-utils'
 
-vi.mock('@/types/schemas/stats', () => ({MIN_LOADING_MS: 0}))
+
+
 vi.mock('@/hooks/useApi', () => ({
   getAxiosEndpoint: vi.fn(async () => ({data: [leagueFixture]}))
 }))

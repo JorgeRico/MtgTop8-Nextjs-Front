@@ -3,7 +3,6 @@ import {fireEvent, screen} from '@testing-library/react'
 import HomeStats from '@/components/Pages/Home/Stats'
 import {renderWithIntl} from '../../test-utils'
 
-vi.mock('@/types/schemas/stats', () => ({MIN_LOADING_MS: 0}))
 vi.mock('@/hooks/useApi', () => ({
   getAxiosEndpoint: vi.fn(async () => ({
     data: {activeLeagues: 3, totalDecks: 120, totalPlayers: 45}

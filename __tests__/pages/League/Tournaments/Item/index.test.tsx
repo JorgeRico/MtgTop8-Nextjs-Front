@@ -5,8 +5,6 @@ import {tournamentFixture} from '../../../../fixtures'
 import {navigationMocks} from '../../../../mocks/next-navigation'
 import {renderWithIntl} from '../../../../test-utils'
 
-vi.mock('@/types/schemas/stats', () => ({MIN_LOADING_MS: 0}))
-
 describe('TournamentItem', () => {
   it('renders a link and navigates to the tournament on click', async () => {
     renderWithIntl(<TournamentItem id={1} tournament={tournamentFixture} isFake={false} />)
