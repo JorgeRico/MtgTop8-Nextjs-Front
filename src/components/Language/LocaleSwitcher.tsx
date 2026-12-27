@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import ChevronDownIcon from '@/components/Icons/ChevronDown';
 import GlobeIcon from '@/components/Icons/Globe';
 import languages from '@/types/constants/server/languages';
-import { Locale, Props } from '@/interfaces/language';
+import { Locale, Props } from '@/interfaces/utils/language';
 
 function LanguageMenu({currentLocale, onLanguageChange}: Props) {
 	const [ isOpen, setIsOpen ]          = useState(false);

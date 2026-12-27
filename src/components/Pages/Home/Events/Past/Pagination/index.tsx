@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { PaginationType } from '@/interfaces/pagination';
+import { PaginationType } from '@/interfaces/utils/pagination';
 import { useTranslations } from 'next-intl';
 import { pastStyles } from '@/components/Pages/Home/Events/Past/styles';
 
