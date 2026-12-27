@@ -3,17 +3,11 @@ import {PaginationType} from '@/interfaces/pagination';
 import {useTranslations} from 'next-intl';
 import {pastStyles} from '@/components/Pages/Home/Events/Past/styles';
 
-const Pagination = ({
-  total,
-  itemsPerPage,
-  currentPage,
-  setCurrentPage,
-  isDisabled = false
-}: PaginationType) => {
-  const [firstPage] = useState<number>(1);
-  const [lastPage] = useState<number>(Math.ceil(total / itemsPerPage));
-  const [pageArray, setPageArray] = useState<number[]>([]);
-  const t = useTranslations('language');
+const Pagination = ({ total, itemsPerPage, currentPage, setCurrentPage, isDisabled = false }: PaginationType) => {
+  const [ firstPage ]               = useState<number>(1);
+  const [ lastPage ]                = useState<number>(Math.ceil(total / itemsPerPage));
+  const [ pageArray, setPageArray ] = useState<number[]>([]);
+  const t                           = useTranslations('language');
 
   const handleClick = (number: number) => {
     setCurrentPage(number);

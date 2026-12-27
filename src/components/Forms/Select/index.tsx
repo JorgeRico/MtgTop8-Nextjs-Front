@@ -1,11 +1,6 @@
-import {SelectHTMLAttributes, forwardRef} from 'react';
-import {fieldClasses} from '@/components/Forms/styles';
-
-interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  label: string;
-  required?: boolean;
-  error?: string;
-}
+import { forwardRef } from 'react';
+import { fieldClasses } from '@/components/Forms/styles';
+import { SelectProps } from '@/interfaces/forms';
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({label, children, required, error, className, ...props}, ref) => {

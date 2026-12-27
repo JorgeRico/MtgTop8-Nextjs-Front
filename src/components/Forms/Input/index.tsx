@@ -1,19 +1,5 @@
-import {InputHTMLAttributes, ReactNode} from 'react';
-import {fieldClasses} from '@/components/Forms/styles';
-
-interface InputFieldProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'className'
-> {
-  label?: ReactNode;
-  error?: string;
-  containerClassName?: string;
-  labelClassName?: string;
-  inputClassName?: string;
-  wrapperClassName?: string;
-  leadingIcon?: ReactNode;
-  className?: string;
-}
+import { InputFieldProps } from '@/interfaces/forms';
+import { fieldClasses } from '@/components/Forms/styles';
 
 function InputField({
   label,

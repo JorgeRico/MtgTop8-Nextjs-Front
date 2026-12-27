@@ -1,8 +1,5 @@
 import SpinnerIcon from '@/components/Icons/Spinner';
-
-interface SpinnerProps {
-	label: string;
-}
+import { SpinnerProps } from '@/utils/spinner'
 
 export default function Spinner({label}: SpinnerProps) {
 	return (

@@ -3,18 +3,7 @@
 import ContentCopy from '@/components/Icons/ContentCopy';
 import PictureAsPdf from '@/components/Icons/PictureAsPdf';
 import Print from '@/components/Icons/Print';
-import {ButtonHTMLAttributes, ReactNode} from 'react';
-
-type ActionButtonVariant = 'primary' | 'secondary';
-
-interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-	variant                : ActionButtonVariant;
-	leadingIcon?           : string;
-	leadingIconClassName?  : string;
-	trailingIcon?          : string;
-	trailingIconClassName? : string;
-	children               : ReactNode;
-}
+import { ActionButtonProps, ActionButtonVariant } from '@/interfaces/forms';
 
 const variantClasses: Record<ActionButtonVariant, string> = {
 	primary   : 'group relative inline-flex items-center justify-center gap-3 px-space-xl py-3.5 rounded-lg bg-primary-container text-white font-headline-sm text-body-lg font-bold shadow-orange-glow-lg hover:bg-orange-600 hover:shadow-orange-glow-xl active:scale-99 transition-all',

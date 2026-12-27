@@ -1,5 +1,19 @@
 export type SharePlatform = 'facebook' | 'twitter' | 'whatsapp';
 
+export interface ShareProps {
+    url: string;
+    title: string;
+}
+
+export type Feedback = 'copied' | 'failed' | null;
+
+export const platforms = [
+  { id: 'facebook', label: 'Facebook', icon: 'f', badge: 'bg-[#1877F2] text-white' },
+  { id: 'twitter', label: 'Twitter / X', icon: '𝕏', badge: 'bg-on-surface text-surface' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: '💬', badge: 'bg-[#25D366] text-white' },
+] as const;
+
+
 interface ShareData {
   url: string;
   title: string;

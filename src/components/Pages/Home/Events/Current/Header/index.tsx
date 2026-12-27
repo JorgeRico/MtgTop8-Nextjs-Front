@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import YellowCup from '@/components/Icons/YellowCup';
 
 const CurrentLeaguesHeader = ({title}: {title: string}) => {
-	const t             = useTranslations('current-leagues');
+	const t = useTranslations('current-leagues');
 
     return (
         <>

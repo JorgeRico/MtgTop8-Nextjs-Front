@@ -24,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{locale: string;
 }
 
 export default async function LeaguePage({ params }: { params: Promise<{locale: string; id: string}>; }) {
-	const {id} = await params;
+	const {id}   = await params;
 	const league = await getLeague(id);
 
 	return <LeagueComponent id={id} initialLeague={league} />;

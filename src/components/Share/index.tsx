@@ -4,25 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { getFacebookShareUrl, getTwitterShareUrl, getWhatsAppShareUrl } from '@/utils/sharing';
 import ContentCopy from '@/components/Icons/ContentCopy';
-
-interface ShareProps {
-  url: string;
-  title: string;
-}
-
-type Feedback = 'copied' | 'failed' | null;
-
-const platforms = [
-  { id: 'facebook', label: 'Facebook', icon: 'f', badge: 'bg-[#1877F2] text-white' },
-  { id: 'twitter', label: 'Twitter / X', icon: '𝕏', badge: 'bg-on-surface text-surface' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: '💬', badge: 'bg-[#25D366] text-white' },
-] as const;
+import { ShareProps, Feedback, platforms } from '@/utils/sharing'
 
 export const ShareButton = ({ url, title }: ShareProps) => {
-  const t = useTranslations('tournaments.detail');
-  const [isOpen, setIsOpen] = useState(false);
-  const [feedback, setFeedback] = useState<Feedback>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const t                         = useTranslations('tournaments.detail');
+  const [ isOpen, setIsOpen ]     = useState(false);
+  const [ feedback, setFeedback ] = useState<Feedback>(null);
+  const menuRef                   = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {

@@ -37,3 +37,9 @@ export interface CardModalState {
 export interface StatsPanelDataProps {
 	configs: StatSectionConfig[];
 }
+
+export interface StatBlockProps {
+    section      : StatsSectionResult | undefined;
+    config       : StatSectionConfig;
+    setCardModal : (cardModal: CardModalState | null) => void;
+}

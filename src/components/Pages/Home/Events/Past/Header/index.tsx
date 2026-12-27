@@ -1,20 +1,13 @@
 import Pagination from '@/components/Pages/Home/Events/Past/Pagination';
-import {useTranslations} from 'next-intl';
-import {useAssetPath} from '@/hooks/useCommon';
-import {PastLeaguesHeaderProps} from '@/interfaces/league';
-import {pastStyles} from '@/components/Pages/Home/Events/Past/styles';
+import { useTranslations } from 'next-intl';
+import { useAssetPath } from '@/hooks/useCommon';
+import { PastLeaguesHeaderProps } from '@/interfaces/league';
+import { pastStyles } from '@/components/Pages/Home/Events/Past/styles';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 
-const PastLeaguesHeader = ({
-  title,
-  totalPastLeagues,
-  numItems,
-  currentPage,
-  setCurrentPage,
-  isLoading = false
-}: PastLeaguesHeaderProps) => {
-    const t = useTranslations('past-leagues');
-    const {assetPath} = useAssetPath('home');
+const PastLeaguesHeader = ({ title, totalPastLeagues, numItems, currentPage, setCurrentPage, isLoading = false }: PastLeaguesHeaderProps) => {
+    const t             = useTranslations('past-leagues');
+    const { assetPath } = useAssetPath('home');
 
     return (
         <>

@@ -8,7 +8,6 @@ import Pin from '@/components/Icons/Pin';
 import Badge from '@/components/Icons/Badge';
 
 const inputClass = 'contact-form-control w-full rounded-md border border-border-subtle bg-surface-base p-4 text-on-surface font-inter-regular text-size-14 font-normal leading-5 transition-colors duration-160 ease-contact outline-none placeholder:text-mana-black placeholder:opacity-100 hover:border-surface-container-highest focus:border-mana-blue focus:bg-surface-elevated';
-
 const labelClass = 'mb-1 font-label-md text-label-md text-mana-white flex items-center justify-between';
 const metaClass  = 'font-label-sm text-label-sm text-mana-black';
 

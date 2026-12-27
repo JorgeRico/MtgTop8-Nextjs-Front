@@ -1,18 +1,5 @@
-import {ReactNode, TextareaHTMLAttributes} from 'react';
-import {fieldClasses} from '@/components/Forms/styles';
-
-interface TextAreaFieldProps extends Omit<
-  TextareaHTMLAttributes<HTMLTextAreaElement>,
-  'className'
-> {
-  label?: ReactNode;
-  error?: string;
-  containerClassName?: string;
-  labelClassName?: string;
-  textareaClassName?: string;
-  wrapperClassName?: string;
-  className?: string;
-}
+import { fieldClasses } from '@/components/Forms/styles';
+import { TextAreaFieldProps } from '@/interfaces/forms'; 
 
 function TextAreaField({
   label,

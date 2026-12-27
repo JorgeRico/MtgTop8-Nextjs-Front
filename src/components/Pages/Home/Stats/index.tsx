@@ -3,32 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
-import {Stat} from '@/types/constants/stats';
-import { LeagueSummary } from '@/types/schemas/league';
-import { endpoints } from '@/endpoints';
-import { getAxiosEndpoint } from '@/hooks/useApi';
-
-const MIN_LOADING_MS = 1000;
-
-const PLACEHOLDER_STATS: Stat[] = [
-    { label: "Active leagues", value: "0" },
-    { label: "Tracked decks", value: "0" },
-    { label: "Circuit players", value: "0" },
-];
-
-let summaryRequest: Promise<LeagueSummary> | null = null;
-
-function getSummaryRequest(): Promise<LeagueSummary> {
-    if (!summaryRequest) {
-        summaryRequest = getAxiosEndpoint<LeagueSummary>(endpoints.API_LEAGUE_CURRENT_SUMMARY)
-            .then((response) => response.data)
-            .finally(() => {
-                summaryRequest = null;
-            });
-    }
-
-    return summaryRequest;
-}
+import { Stat } from '@/types/constants/stats';
+import { MIN_LOADING_MS, PLACEHOLDER_STATS, getSummaryRequest } from '@/hooks/useStats';
 
 const Stats = () => {
     const [ selectedStat, setSelectedStat ] = useState<number | null>(null);

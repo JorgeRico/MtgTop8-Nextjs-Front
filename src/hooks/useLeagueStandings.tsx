@@ -6,17 +6,6 @@ import { PlayerType } from '@/types/schemas/player';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueChampionType, LeagueStandingType, UseLeagueStandingsType, ExtendedStandingType } from '@/interfaces/league';
 
-const POINTS_BY_POSITION: Record<number, number> = {
-	1: 10,
-	2: 8,
-	3: 6,
-	4: 5,
-	5: 4,
-	6: 3,
-	7: 2,
-	8: 1
-};
-
 const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolean = true ): UseLeagueStandingsType => {
 	const [standings, setStandings] = useState<Array<LeagueStandingType>>([]);
 	const [champions, setChampions] = useState<
@@ -77,15 +66,12 @@ const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolea
 							name,
 							stages: 0,
 							deck: player.deckName,
-							points: 0,
 							wins: 0,
 							deckCounts: {},
 							results: []
 						};
 
-						const points = POINTS_BY_POSITION[player.position] ?? 0;
 						current.stages += 1;
-						current.points += points;
 						current.wins += player.position === 1 ? 1 : 0;
 						current.results.push({
 							tournamentId   : tournament.id,
@@ -93,7 +79,6 @@ const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolea
 							date           : tournament.date,
 							position       : player.position,
 							deck           : player.deckName,
-							points,
 							stage          : tournaments.length - index
 						});
 
@@ -116,15 +101,12 @@ const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolea
 							...standing,
 							deck: mostPlayedDeck ? mostPlayedDeck[0] : standing.deck,
 							results: [...standing.results].sort(
-								(first, second) =>
-									first.position - second.position ||
-									second.points - first.points
+								(first, second) => first.position - second.position
 							)
 						};
 					})
 					.sort(
 						(first, second) =>
-							second.points - first.points ||
 							second.wins - first.wins ||
 							second.stages - first.stages ||
 							first.name.localeCompare(second.name)

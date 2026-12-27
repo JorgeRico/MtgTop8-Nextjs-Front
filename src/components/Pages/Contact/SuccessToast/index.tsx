@@ -1,11 +1,8 @@
 'use client';
 
-import {useTranslations} from 'next-intl';
+import { useTranslations } from 'next-intl';
 import CheckCircle from '@/components/Icons/CheckCircle';
-
-interface ContactSuccessToastProps {
-  visible: boolean;
-}
+import { ContactSuccessToastProps } from '@/interfaces/forms';
 
 const ContactSuccessToast = ({visible}: ContactSuccessToastProps) => {
   const t = useTranslations('contact');

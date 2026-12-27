@@ -5,10 +5,12 @@ export type StatsCardTotal = {
 }
 
 export type LeaguePlayerResult = {
+    id             : number;
     name           : string;
     position       : number;
     tournament     : string;
-    tournamentDate : string;
+    idDeck         : number;
+    tournamentDate : string | null | undefined;
     deckName       : string;
 }
 
