@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import { Stat } from '@/types/constants/website/stats';
 import { PLACEHOLDER_STATS, getSummaryRequest } from '@/hooks/useStats';
-import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const Stats = () => {
     const [ selectedStat, setSelectedStat ] = useState<number | null>(null);
@@ -15,7 +14,6 @@ const Stats = () => {
 
     useEffect(() => {
         let active = true;
-        const startedAt = Date.now();
 
         async function apiCallCurrent(): Promise<void> {
             setIsLoading(true);
@@ -47,10 +45,7 @@ const Stats = () => {
                 console.log('Error');
             } finally {
                 if (!active) return;
-                const remaining = Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt));
-                if (remaining > 0) {
-                    await new Promise<void>((resolve) => setTimeout(resolve, remaining));
-                }
+                
                 if (active) {
                     setIsLoading(false);
                 }
