@@ -1,32 +1,21 @@
-import HeaderLogo from "@/components/Header/Logo";
-import RightBlock from "@/components/Header/RightBlock";
-import Language from "@/components/Language/Language";
-import endpoints from "@/types/server/endpoints";
-import { useTranslations } from 'next-intl';
+import Logo from '@/components/Logo';
+import Nav from '@/components/Header/Nav';
+import SocialLinks from '@/components/Social/Header';
+import Language from '@/components/Language/Language';
 
 const Header = () => {
-    const t = useTranslations('header');
-
-    return (
-        <>
-            <section className="overflowHidden container">
-                <article className="left w100 overflowHidden header">
-                    <HeaderLogo></HeaderLogo>
-                    <div className="right padheader">
-                        <div className="right">
-                            <Language></Language>
-                        </div>
-                        <br></br>
-                        <div className="right overflowHidden mt10 headerInfo">
-                            <RightBlock image="/images/mail.webp" text={t('Contact us')} endpoint={endpoints.HTTP_CONTACT}></RightBlock>
-                            <RightBlock image="/images/cards.webp" text={t('Decklist')} endpoint={endpoints.HTTP_DECKLIST}></RightBlock>
-                        </div>
-                    </div>
-                </article>
-            </section>
-            <div className="left w100 topLine"></div>
-        </>
-    );
-}
+  return (
+    <header className="w-full bg-surface-card shadow-header backdrop-blur-xl">
+      <div className="mx-auto flex h-20 w-full width-1280 items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
+        <Logo />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+          <SocialLinks />
+          <Language />
+          <Nav />
+        </div>
+      </div>
+    </header>
+  );
+};
 
 export default Header;

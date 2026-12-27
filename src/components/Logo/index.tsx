@@ -1,16 +1,34 @@
+"use client";
+
 import Link from 'next/link';
-import IconsImage from "@/components/Logo/Images/Icons";
-import LogoImage from "@/components/Logo/Images/Image";
-import endpoints from "@/types/server/endpoints";
+import { useTranslations } from 'next-intl';
+import "./modules.css";
 
 const Logo = () => {
+    const t = useTranslations('alt-tags');
+
     return (
-        <Link href={endpoints.API_HOME}>
-            <IconsImage />
-            <br></br>
-            <LogoImage />
+        <Link href="/" aria-label="MTG Legacy Stats home" className="group flex min-w-0 items-center gap-4 rounded-md pr-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400">
+            <span className="flex shrink-0 items-center gap-1 rounded bg-surface-card p-1.5">
+                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-1" />
+                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-2" />
+                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-3" />
+                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-4" />
+                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-5" />
+            </span>
+
+            <span className="min-w-0">
+                <span className="flex items-center gap-1 mb-2">
+                    <span className="font-brand truncate text-size-18 font-semibold leading-6 tracking-minus-0-45 text-slate-50">
+                        {t('mtg legacy stats')}
+                    </span>
+                </span>
+                <span className="font-interface hidden truncate text-size-11 font-bold leading-14 tracking-0-55 text-slate-400 sm:block">
+                    {t('catalan tournaments & meta circuit')}
+                </span>
+            </span>
         </Link>
     );
-}
+};
 
 export default Logo;

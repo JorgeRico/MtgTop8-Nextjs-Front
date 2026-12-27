@@ -1,199 +1,398 @@
 {
-    "home" : {
-        "title" : "MTG Legacy Stats Cataluña | Decks, Jugadores y resultados de torneos",
-        "description" : "Comunidad dedicada al formato Legacy de Magic: The Gathering en Cataluña, centrada en la organización de ligas, torneos y eventos competitivos para jugadores de todos los niveles. A través de encuentros regulares en tiendas locales y competiciones especiales, fomenta un entorno activo donde los participantes pueden poner a prueba sus habilidades, compartir estrategias y disfrutar del juego en un ambiente cercano pero competitivo.",
-        "text-title"  : "MTG Leagues - Legacy",
-        "text-description" : "Torneos de Magic The Gathering en Cataluña",
-        "Current Leagues" : "Ligas actuales - Legacy",
-        "Past Leagues" : "Ligas pasadas - Legacy"
-    },
-    "header" : {
-        "Contact us" : "Contacto",
-        "Decklist" : "Decklist",
-        "mtg legacy" : "mtg legacy",
-        "breadcrumb" : {
-            "tournament" : "torneo",
-            "league" : "liga"
-        }
-    },
-    "footer" : {
-        "copyright" : "The literal and graphical information presented on this site about Magic: The Gathering, including card images and mana symbols, is copyright Wizards of the Coast, LLC. Scryfall is not produced by or endorsed by Wizards of the Coast",
-        "Magic The Gathering Tournaments Stats" : "Magic The Gathering Estadisticas de torneos",
-        "Legacy Catalan Tournaments" : "Torneos de Magic The Gathering - Legacy en Cataluña",
-        "Explore current leagues, view standings and decks" : "Explora las ligas actuales, revisa tops y barajas",
-        "Explore past leagues, view standings and decks" : "Explora las ligas pasadas, revisa tops y barajas",
-        "check on instagram" : "Siguenos en instagram - magic the gathering - legacy.cat",
-        "check on x" : "Siguenos en x - magic the gathering - legacy.cat",
-        "check on youtube channel - mtg - catmagiclegacy" : "Sigue nuestro canal de youtube - magic the gathering - catmagiclegacy",
-        "check on twitch channel - mtg - catmagiclegacy" : "Siguenos en nuestro canal de twitch - magic the gathering - catmagiclegacy",
-        "Change language" : "Cambia el idioma",
-        "Follow us" : "Siguenos"
-    },
-    "alt-tags" : {
-        "decklist pdf - mtg legacy cat" : "decklist pdf - mtg legacy cat",
-        "legacy mtg cat mail" : "legacy mtg cat mail",
-        "mtg legacy image" : "mtg legacy image",
-        "mtg stats" : "mtg stats",
-        "mtg location" : "mtg location",
-        "mtg stats list image" : "mtg stats list image",
-        "Cup Champion" : "Cup Champion"
-    },
-    "tournaments" : {
-        "title" : {
-            "players" : "jugadores"
-        },
-        "players" : {
-            "Top Players" : "Top Jugadores"
-        },
-        "block" : {
-            "Date" : "Fecha",
-            "players" : "jugadores",
-            "View Tournament" : "Ver Torneo"
-        }
-    },
-    "deck" : {
-        "Maindeck" : "Maindeck",
-        "Sideboard": "Sideboard",
-        "Planeswalkers" : "Planeswalkers",
-        "Creatures" : "Criaturas",
-        "Instants" : "Instantaneos",
-        "Sorceries" : "Conjuros",
-        "Artifacts" : "Artefactos",
-        "Enchantments" : "Encantamientos",
-        "Lands" : "Tierras",
-        "Maindeck total cards" : "Maindeck total cartas",
-        "Sideboard total cards" : "Sideboard total cartas"
-    },
-    "league" : {
-        "Format" : "Formato",
-        "View league"  : "Ver liga",
-        "tournament" : {
-            "Location" : "Ubicación",
-            "Tournaments" : "Torneos",
-            "Format" : "Formato",
-            "Average Players" : "Media de jugadores",
-            "Classification" : "Clasificación",
-            "NoTournaments" : "No hay torneos registrados para esta liga"
-        },
-        "list" : {
-            "Tournaments" : "Torneos"
-        }
-    },
-    "player" : {
-        "View deck" : "Ver baraja",
-        "Player" : "Jugador",
-        "Deck" : "Baraja"
-    },
-    "cards" : {
-        "modal" : {
-            "Close" : "Cerrar"
-        }
-    },
-    "stats" : {
-        "Top Players" : "Top Jugadores",
-        "Card Stats" : "Estadisticas de cartas",
-        "Top Cards" : "Top Cartas",
-        "Top Creatures" : "Top Criaturas",
-        "Top Instants" : "Top Instantaneos",
-        "Top Sorceries" : "Top Conjuros",
-        "Top Artifacts" : "Top Artefactos",
-        "Top Enchantments" : "Top Encantamientos",
-        "Top Planeswalkers" : "Top Planeswalkers",
-        "Top Lands" : "Top Tierras",
-        "Deck Stats" : "Estadisticas de las barajas",
-        "Top Mainboard Cards" : "Top Mainboard Cartas",
-        "Top Sideboard Cards" : "Top Sideboard Cartas",
-        "Stats" : "Estadisticas",
-        "All tournament stats" : "Estadisticas de todos los torneos",
-        "Most played cards and main deck and sideboard card stats" : "Estadisticas de las cartas más jugadas, tanto en el mainboard y en el sideboard",
-        "Total" : "Total",
-        "Name" : "Nombre",
-        "Player Stats" : "Estadisticas jugadores",
-        "View" : "Ver"
-    },
-    "errors" : {
-        "league" : {
-            "Sorry, now we don't have tournaments registered for this league" : "Lo siento, no tenemos torneos registrados para esta liga"
-        },
-        "forms" : {
-            "Pay 3 extra manas and try again" : "Paga 3 manas extra y vuelve a probar.",
-            "Please, fill all data fields" : "Por favor, rellena todos los datos del formulario.",
-            "Incorrect form - fill form correctly" : "Formulario incorrecto - rellena el formulario correctamente",
-            "Incorrect form - card incorrect format" : "Formulario incorrecto - cartas con formato incorrecto",
-            "Incorrect sideboard - Maximum 15 cards" : "Sideboard incorrecto - Máximo 15 cartas"
-        },
-        "stats" : {
-            "Sorry, now we don't have tournaments registered for this league" : "Lo siento, no tenemos torneos registrados para esta liga"
-        }
-    },
-    "contact" : {
-        "title" : "MTG Legacy stats - CAT Legacy - Contact",
-        "description" : "Contacto - Ligas, torneos, jugadores y cartas de Magic The Gathering - CAT Legacy",
-        "text-title" : "Contactanos",
-        "text-description" : "Pregunta por información sobre ligas, clasificaciones o cualquier cosa que se te ocurra . . .",
-        "breadcrumb" : "contacto",
-        "Your name" : "Nombre",
-        "Name" : "Nombre",
-        "Your email" : "E-mail",
-        "E-mail" : "E-mail",
-        "Your message" : "Mensaje",
-        "Submit" : "Enviar",
-        "Message" : "Mensaje"
-    },
-    "success" : {
-        "Thank you for contacting us" : "Gracias por contactar con nosotros,",
-        "Your query is in the stack In response we'll play a brainstorm" : "Tu petición está en la pila. En respuesta jugaremos un brainstorm"
-    },
-    "not-found" : {
-        "title" : "MTG Legacy stats - Página no encontrada - CAT Legacy",
-        "description" : "Página no encontrada - Ligas, torneos, jugadores y cartas de Magic The Gathering - CAT Legacy",
-        "breadcrumb" : "404 página no encontrada",
-        "text-title"  : "Error 404 - Página no encontrada",
-        "text-description" : "La url no existe.  Por favor, revisa la dirección y prueba de nuevo."
-    },
-    "decklist" : {
-        "title" : "MTG Legacy stats - CAT Legacy - Decklist",
-        "description" : "Decklist - Ligas, torneos, jugadores y cartas de Magic The Gathering - CAT Legacy",
-        "text-title" : "Decklist generator",
-        "text-description" : "Imprime tu baraja de torneo en un fichero pdf",
-        "Your name" : "Nombre",
-        "Your surname" : "Apellido",
-        "Event name" : "Evento",
-        "Your Deck name" : "Nombre de la baraja",
-        "Your mainboard cards" : "Cartas mainboard",
-        "Your sideboard cards" : "Cartas sideboard",
-        "decklist pdf - mtg legacy cat" : "decklist pdf - mtg legacy cat",
-        "Generate Decklist pdf" : "Genera Decklist pdf",
-        "Name" : "Nombre",
-        "Surname" : "Apellido",
-        "Deck name" : "Baraja",
-        "Mainboard cards" : "Cartas Mainboard",
-        "Sideboard cards" : "Cartas Sideboard"
-    },
-    "seo-tags" : {
-        "tournaments" : {
-            "title" : "MTG Legacy Stats Cataluña | Decks, Jugadores y resultados de torneos | Torneos Magic The Gathering - CAT Legacy",
-            "description" : "Comunidad dedicada al formato Legacy de Magic: The Gathering en Cataluña, centrada en la organización de ligas, torneos y eventos competitivos para jugadores de todos los niveles. A través de encuentros regulares en tiendas locales y competiciones especiales, fomenta un entorno activo donde los participantes pueden poner a prueba sus habilidades, compartir estrategias y disfrutar del juego en un ambiente cercano pero competitivo.",
-            "stats" : "Estadisticas de torneos"
-        },
-        "leagues" : {
-            "title" : "MTG Legacy Stats Cataluña | Decks, Jugadores y resultados de torneos | Ligas de Magic The Gathering - CAT Legacy",
-            "description" : "Comunidad dedicada al formato Legacy de Magic: The Gathering en Cataluña, centrada en la organización de ligas, torneos y eventos competitivos para jugadores de todos los niveles. A través de encuentros regulares en tiendas locales y competiciones especiales, fomenta un entorno activo donde los participantes pueden poner a prueba sus habilidades, compartir estrategias y disfrutar del juego en un ambiente cercano pero competitivo.",
-            "stats" : "Estadisticas de la temporada"
-        },
-        "past-leagues" : {
-            "text-description" : "Explora las ligas pasadas, revisa tops y barajas",
-            "pagination" : "Ligas pasadas"
-        },
-        "current-leagues" : {
-            "text-description" : "Explora las ligas actuales, revisa tops y barajas",
-            "pagination" : "Ligas actuales"
-        }
-    },
-    "language" : {
-        "Select language" : "Selecciona idioma",
-        "Previous page" : "Página anterior",
-        "Next page" : "Página siguiente",
-        "Current page" : "Página actual"
+  "home": {
+    "title": "MTG Legacy Stats Cataluña | Decks, Jugadores y resultados de torneos",
+    "description": "Comunidad dedicada al formato Legacy de Magic: The Gathering en Cataluña, centrada en la organización de ligas, torneos y eventos competitivos para jugadores de todos los niveles. A través de encuentros regulares en tiendas locales y competiciones especiales, fomenta un entorno activo donde los participantes pueden poner a prueba sus habilidades, compartir estrategias y disfrutar del juego en un ambiente cercano pero competitivo.",
+    "text-title": "MTG Leagues - Legacy",
+    "text-description": "Torneos de Magic The Gathering en Cataluña",
+    "Current Leagues": "Ligas actuales - Legacy",
+    "Past Leagues": "Ligas pasadas - Legacy",
+    "catalan-circuit-2026": "Catalan competitive circuit 2026",
+    "league-title": "MTG Leagues — Legacy",
+    "league-description": "El rastreador oficial de partidas, análisis de metajuego, emparejamientos y base de datos histórica del circuito para torneos Legacy competitivos de Magic: The Gathering en Cataluña.",
+    "loading-stats": "Cargando estadísticas..."
+  },
+  "header": {
+    "Contact us": "Contacto",
+    "Decklist": "Decklist",
+    "Menu": "Menú",
+    "mtg legacy": "mtg legacy",
+    "breadcrumb": {
+      "home": "inicio",
+      "tournament": "torneo",
+      "league": "liga"
     }
+  },
+  "footer": {
+    "brand-title": "MTG LEGACY STATS",
+    "description": "Seguimiento official de partidas, analisis meta, emparejamientos y base de datos historica para torneos competitivos de Magic: The Gathering Legacy en Cataluna.",
+    "copyright": "© 2025 MTG Legacy Stats Catalunya. All tournament circuits, pairings, and player rankings community maintained.",
+    "trademark": "Wizards of the Coast, Magic: The Gathering, and their logos are trademarks of Wizards of the Coast LLC in the United States and other countries. This website is not affiliated with, endorsed, sponsored, or specifically approved by Wizards of the Coast LLC."
+  },
+  "alt-tags": {
+    "decklist pdf - mtg legacy cat": "decklist pdf - mtg legacy cat",
+    "legacy mtg cat mail": "legacy mtg cat mail",
+    "mtg legacy image": "mtg legacy image",
+    "mtg stats": "mtg stats",
+    "mtg location": "mtg location",
+    "mtg stats list image": "mtg stats list image",
+    "Cup Champion": "Cup Champion",
+    "mtg legacy stats": "MTG LEGACY STATS",
+    "catalan tournaments & meta circuit": "TORNEOS CATALANES & CIRCUITO META"
+  },
+  "tournaments": {
+    "title": {
+      "players": "jugadores"
+    },
+    "players": {
+      "Top Players": "Top Jugadores"
+    },
+    "block": {
+      "Date": "Fecha",
+      "players": "jugadores",
+      "View Tournament": "Ver Torneo"
+    },
+    "detail": {
+      "tabs_label": "Secciones del torneo",
+      "tab_overview": "Resumen",
+      "tab_decklist": "Decklist",
+      "tab_stats": "Estadísticas",
+      "loading_stats": "Cargando estadísticas...",
+      "no_stats": "No hay estadísticas disponibles"
+    }
+  },
+  "deck": {
+    "Maindeck": "Maindeck",
+    "Sideboard": "Sideboard",
+    "Planeswalkers": "Planeswalkers",
+    "Creatures": "Criaturas",
+    "Instants": "Instantaneos",
+    "Sorceries": "Conjuros",
+    "Artifacts": "Artefactos",
+    "Enchantments": "Encantamientos",
+    "Lands": "Tierras",
+    "Maindeck total cards": "Maindeck total cartas",
+    "Sideboard total cards": "Sideboard total cartas"
+  },
+  "league": {
+    "Format": "Formato",
+    "Active": "Activo",
+    "Legacy": "Legacy",
+    "Monthly Event": "Evento mensual",
+    "Stage": "Etapa",
+    "Description": "Serie mensual abierta desde Barcelona con clasificación directa a la Final catalana.",
+    "Current stage": "Estado actual",
+    "Tournaments": "Tournaments",
+    "Competitors": "Competitors",
+    "Completed": "Completed",
+    "Top 8 Decks": "Top 8 Decks",
+    "tournament": {
+      "Location": "Ubicación",
+      "Tournaments": "Torneos",
+      "Format": "Formato",
+      "Average Players": "Media de jugadores",
+      "Classification": "Clasificación",
+      "NoTournaments": "No hay torneos registrados para esta liga"
+    },
+    "list": {
+      "Tournaments": "Torneos"
+    },
+    "detail": {
+      "active_circuit": "Circuito activo",
+      "archived_league": "Liga archivada",
+      "season": "Temporada",
+      "share_stats": "Compartir estadísticas",
+      "registered_grinders": "Jugadores registrados",
+      "attendance_avg": "Asistencia media",
+      "players_stage": "jugadores / jornada",
+      "stages_played": "Jornadas disputadas",
+      "season_progress": "Progreso de temporada",
+      "tab_winners": "Ganadores",
+      "tab_players": "Jugadores",
+      "tab_stats": "Estadísticas",
+      "tab_location": "Sede",
+      "last_sync": "Sincronizado {date}",
+      "loading_winners": "Cargando ganadores...",
+      "no_tournaments": "No hay torneos registrados para esta liga",
+      "circuit_stages": "Jornadas del circuito",
+      "circuit_stages_desc": "Torneos de la temporada y campeones de cada jornada",
+      "stage": "Jornada",
+      "completed": "Completado",
+      "players": "jugadores",
+      "champion": "Campeón",
+      "loading_standings": "Cargando clasificación...",
+      "no_standings": "No hay clasificación disponible",
+      "leaderboard_title": "Clasificación de la temporada {year}",
+      "leaderboard_desc": "Puntos acumulados, victorias y arquetipo más jugado",
+      "rank": "Posición",
+      "player": "Jugador",
+      "stages": "Jornadas",
+      "main_archetype": "Arquetipo principal",
+      "wins": "Victorias",
+      "points": "Puntos",
+      "showing_participants": "Mostrando {shown} de {total} participantes",
+      "venue_headquarters": "Sede de la liga",
+      "venue_unknown": "Sede pendiente de confirmar",
+      "venue_maps": "Abrir en Maps",
+      "venue_contact": "Contactar con la sede",
+      "venue_schedule": "Calendario de la temporada",
+      "stages_lowercase": "jornadas",
+      "rulebook_title": "Reglamento del circuito y notas de competición",
+      "rulebook_text": "Las listas de baraja son vinculantes desde el inicio de la primera ronda. Revisa emparejamientos, etiquetas de arquetipo y resultados antes de enviar tu lista.",
+      "rulebook_note": "MTR 3.9 · Discrepancias en la lista · Derrota de partida",
+      "rulebook_contact": "Contactar con la organización"
+    }
+  },
+  "player": {
+    "View deck": "Ver baraja",
+    "Player": "Jugador",
+    "Deck": "Baraja"
+  },
+  "cards": {
+    "modal": {
+      "Close": "Cerrar"
+    }
+  },
+  "stats": {
+    "Top Players": "Top Jugadores",
+    "Card Stats": "Estadisticas de cartas",
+    "Top Cards": "Top Cartas",
+    "Top Creatures": "Top Criaturas",
+    "Top Instants": "Top Instantaneos",
+    "Top Sorceries": "Top Conjuros",
+    "Top Artifacts": "Top Artefactos",
+    "Top Enchantments": "Top Encantamientos",
+    "Top Planeswalkers": "Top Planeswalkers",
+    "Top Lands": "Top Tierras",
+    "Deck Stats": "Estadisticas de las barajas",
+    "Top Mainboard Cards": "Top Mainboard Cartas",
+    "Top Sideboard Cards": "Top Sideboard Cartas",
+    "Stats": "Estadisticas",
+    "All tournament stats": "Estadisticas de todos los torneos",
+    "Most played cards and main deck and sideboard card stats": "Estadisticas de las cartas más jugadas, tanto en el mainboard y en el sideboard",
+    "Total": "Total",
+    "Name": "Nombre",
+    "View": "Ver"
+  },
+  "errors": {
+    "league": {
+      "Sorry, now we don't have tournaments registered for this league": "Lo siento, no tenemos torneos registrados para esta liga"
+    },
+    "forms": {
+      "Pay 3 extra manas and try again": "Paga 3 manas extra y vuelve a probar.",
+      "Please, fill all data fields": "Por favor, rellena todos los campos del formulario.",
+      "Incorrect form - fill form correctly": "Formulario incorrecto - rellena el formulario correctamente",
+      "Incorrect form - card incorrect format": "Formulario incorrecto - cartas con formato incorrecto",
+      "Incorrect sideboard - Maximum 15 cards": "Sideboard incorrecto - Máximo 15 cartas",
+      "Incorrect maindeck - No cards found": "Maindeck incorrecto - No se encontraron cartas",
+      "Incorrect maindeck - Minimum 40 cards required": "Maindeck incorrecto - Mínimo 40 cartas requeridas",
+      "Incorrect card count - Same cards cannot exceed 4 copies in maindeck and sideboard combined, except basic lands": "Maindeck/Sideboard: Mismo cartón no puede superar 4 copias combinadas, excepto tierras básicas",
+      "Incorrect form - Name is required": "Formulario incorrecto - Se requiere nombre",
+      "Incorrect form - Surname is required": "Formulario incorrecto - Se requiere apellido",
+      "Incorrect form - Deck name is required": "Formulario incorrecto - Se requiere nombre de baraja"
+    },
+    "stats": {
+      "Sorry, now we don't have tournaments registered for this league": "Lo siento, no tenemos torneos registrados para esta liga"
+    }
+  },
+  "contact": {
+    "title": "MTG Legacy stats - CAT Legacy - Contact",
+    "description": "Contacto - Ligas, torneos, jugadores y cartas de Magic The Gathering - CAT Legacy",
+    "text-title": "Contactanos",
+    "text-description": "Pregunta por información sobre ligas, clasificaciones o cualquier cosa que se te ocurra . . .",
+    "breadcrumb": "contacto",
+    "Your name": "Nombre",
+    "Name": "Nombre",
+    "Your email": "E-mail",
+    "E-mail": "E-mail",
+    "Your message": "Mensaje",
+    "Submit": "Enviar",
+    "Message": "Mensaje",
+    "contact_inquiries": "Contact & Inquiries",
+    "organizer_helpdesk": "Mesa de ayuda del organizador",
+    "contact_title": "Contacta con el Circuito Legacy Catalán",
+    "contact_lead": "¿Tienes consultas sobre clasificaciones de torneos, calendarios de ligas de temporada, sede de eventos o emparejamientos del circuito? Escribe directamente al consejo organizador y a los coordinadores de las tiendas locales.",
+    "full_name": "Nombre completo",
+    "email_address": "Correo electrónico",
+    "inquiry_topic": "Motivo de la consulta",
+    "select_category": "Selecciona una categoría...",
+    "topic_standings": "Clasificación y auditoría de puntos",
+    "topic_registration": "Registro de torneos y plazas",
+    "topic_decklist": "Disputa de listas y etiquetado de arquetipos",
+    "topic_feedback": "Comentarios y sugerencias generales",
+    "target_stage": "Fase del circuito objetivo",
+    "stage_general": "Todos los circuitos / consulta general",
+    "stage_valles": "Lliga del Vallès (Sabadell / Terrassa)",
+    "stage_minoria": "Lliga Minoria (Centro Gótico de Barcelona)",
+    "stage_ingenio": "Circuito LCL Ingenio Games",
+    "message_details": "Mensaje y detalles de la partida",
+    "message_placeholder": "Indica tu ID de DCI/Wizards, la fecha del torneo, la ronda y el rival si notificas una discrepancia de resultado...",
+    "send_message": "Enviar mensaje",
+    "response_time": "Respuesta habitual en 24 horas",
+    "dispatch_success": "Consulta enviada correctamente",
+    "dispatch_detail": "Ticket #CAT-8942 asignado. Un responsable del comité ha recibido tu mensaje.",
+    "official_channels": "Canales oficiales y retransmisiones",
+    "frequently_asked": "Preguntas frecuentes",
+    "circuit_rules": "Normas del circuito",
+    "social_discord_detail": "Más de 450 jugadores prevailedos, emparejamientos y mazos",
+    "social_twitch": "Twitch (@catmagiclegacy)",
+    "social_twitch_detail": "Cobertura en directo de torneos y repeticiones destacadas",
+    "social_twitter": "X / Twitter (@Lliga_Legacy)",
+    "social_twitter_detail": "Anuncios oficiales y alertas de emparejamientos suizos",
+    "social_youtube": "Canal de YouTube",
+    "social_youtube_detail": "Partidas completas, entrevistas y finales",
+    "social_instagram": "Instagram (@legacy.cat)",
+    "social_instagram_detail": "Fotos de torneos, premios y sala de fama",
+    "error_name_required": "Tu nombre es obligatorio.",
+    "error_name_short": "Introduce al menos 2 caracteres.",
+    "error_email_required": "Tu correo electrónico es obligatorio.",
+    "error_email_invalid": "Introduce un correo electrónico válido.",
+    "error_topic_required": "Elige un motivo de consulta.",
+    "error_message_required": "El mensaje es obligatorio.",
+    "error_message_short": "Incluye al menos 10 caracteres de detalle.",
+    "player_name": "Nombre del jugador"
+  },
+  "success": {
+    "Thank you for contacting us": "Gracias por contactar con nosotros,",
+    "Your query is in the stack In response we'll play a brainstorm": "Tu petición está en la pila. En respuesta jugaremos un brainstorm"
+  },
+  "not-found": {
+    "title": "MTG Legacy stats - Página no encontrada - CAT Legacy",
+    "description": "Página no encontrada - Ligas, torneos, jugadores y cartas de Magic The Gathering - CAT Legacy",
+    "breadcrumb": "404 página no encontrada",
+    "text-title": "Error 404 - Página no encontrada",
+    "text-description": "La url no existe.  Por favor, revisa la dirección y prueba de nuevo."
+  },
+  "decklist": {
+    "title": "MTG Legacy stats - CAT Legacy - Decklist",
+    "description": "Decklist - Ligas, torneos, jugadores y cartas de Magic The Gathering - CAT Legacy",
+    "text-title": "Decklist generator",
+    "text-description": "Imprime tu baraja de torneo en un fichero pdf",
+    "Your name": "Nombre",
+    "Your surname": "Apellido",
+    "Event name": "Evento",
+    "Your Deck name": "Nombre de la baraja",
+    "Your mainboard cards": "Cartas mainboard",
+    "Your sideboard cards": "Cartas sideboard",
+    "decklist pdf - mtg legacy cat": "decklist pdf - mtg legacy cat",
+    "Generate Decklist pdf": "Genera Decklist pdf",
+    "Name": "Nombre",
+    "Surname": "Apellido",
+    "Deck name": "Baraja",
+    "Mainboard cards": "Cartas Mainboard",
+    "Sideboard cards": "Cartas Sideboard",
+    "breadcrumb_home": "Inicio",
+    "breadcrumb_current": "Generador de listas",
+    "circuit_standard": "Estándar de Circuito v2.8 Activo",
+    "official_tool": "Herramienta Oficial del Circuito",
+    "tool_context": "Liga Legacy de Cataluña y Open Cup",
+    "hero_title": "Generador Oficial de Listas de Torneos MTG",
+    "hero_lead": "Genera, valida y exporta hojas de inscripción de torneo competitivas listas para imprimir de Magic: The Gathering, adaptadas a los circuitos DCI, Regionales y Eternos de Cataluña.",
+    "feature_wes": "Compatible con Wizards Event System",
+    "feature_validation": "Validación automática de nombres de carta",
+    "feature_counts": "Conteo instantáneo 60/15 verificado",
+    "feature_pdf": "PDF A4 listo para imprimir",
+    "competitor_details": "Datos del Competidor",
+    "mtr_section": "MTR Sección 3",
+    "first_name": "Nombre",
+    "first_name_placeholder": "p. ej. Oriol",
+    "surname": "Apellidos",
+    "surname_placeholder": "p. ej. Puigdemont",
+    "required": "*Obligatorio",
+    "circuit_player_id": "ID de Circuito / Jugador",
+    "circuit_player_id_placeholder": "p. ej. CAT-90412 o ID de Wizards",
+    "optional_recommended": "Opcional / Recomendado",
+    "event_name": "Nombre del Torneo / Evento",
+    "event_name_placeholder": "Selecciona o escribe el torneo...",
+    "active_series": "Series Activas",
+    "tournament_format": "Formato de Torneo",
+    "deck_name": "Nombre de Baralla / Arquetipo",
+    "deck_name_placeholder": "p. ej. Temur Delver, Doomsday, Reanimator",
+    "archetype_hint": "Izzet Delver",
+    "platform_integration": "Integración de Plataforma",
+    "fast_sync": "Sincronización Rápida",
+    "load_sample": "Cargar UR de Ejemplo",
+    "reset_fields": "Reiniciar Campos",
+    "format_hint": "Formatos aceptados: 4 Brainstorm o 4x Force of Will. Las líneas vacías se ignoran.",
+    "mainboard_title": "Registro de Mainboard",
+    "sideboard_title": "Cartas del Sideboard",
+    "cards": "Cartas",
+    "mainboard_placeholder": "Pega o escribe tu mainboard de 60 cartas:\n4 Brainstorm\n4 Ponder\n4 Force of Will\n4 Lightning Bolt...",
+    "sideboard_placeholder": "Pega tus 15 cartas de sideboard:\n2 Pyroblast\n2 Red Elemental Blast\n2 Surgical Extraction...",
+    "mainboard_note": "Tamaño mínimo legal: 60 cartas. Sin límite superior bajo MTR 6.1.",
+    "mainboard_ok": "Legal (Mínimo de 60 Cartas)",
+    "mainboard_under_minimum": "Por Debajo del Mínimo (Debe ser >= 60)",
+    "sideboard_note": "Sideboard máximo legal: Exactamente 0 o hasta 15 cartas.",
+    "sideboard_ok": "Óptimo (Exactamente 15 Cartas)",
+    "sideboard_too_many": "Demasiadas (Máx 15 Cartas)",
+    "mainboard_label": "Mainboard:",
+    "sideboard_label": "Sideboard:",
+    "verification_engine": "Motor de Verificación",
+    "sheet_inspection": "Inspección de la Hoja de Torneo",
+    "a4_ready": "A4 Horizontal Listo",
+    "preview_pilot": "Piloto Registrado",
+    "preview_event": "Evento y Sede",
+    "preview_archetype": "Clasificación de Baralla",
+    "preview_totals": "Validación Total",
+    "format_prefix": "Formato:",
+    "colors_prefix": "Colores:",
+    "colors_value": "UR (Izzet)",
+    "decklist_legal": "Lista Verificada como Legal",
+    "decklist_illegal": "La Lista Necesita Atención",
+    "generate_pdf": "Generar PDF de Baralla",
+    "copy_plaintext": "Copiar Texto",
+    "print_direct": "Imprimir Directo",
+    "mtr_title": "Normativa Competitiva y Sanciones (Recordatorio MTR)",
+    "mtr_intro": "Las hojas de inscripción son registros de torneo vinculantes desde el inicio de la primera ronda. De acuerdo con las Magic Tournament Rules (MTR Sección 3.9) y la Infraction Procedure Guide (IPG 3.4 - Problema de Lista):",
+    "mtr_rule_1": "La grafía debe distinguir claramente cartas existentes (p. ej. Lightning Bolt frente a Lightning Strike).",
+    "mtr_rule_2": "El mainboard debe contener un mínimo de sesenta (60) cartas físicas registradas.",
+    "mtr_rule_3": "El sideboard puede contener cero (0) o hasta quince (15) cartas máximo en formatos Construidos.",
+    "mtr_rule_4": "Las discrepancias entre la lista enviada y el físico 75 provocarán una derrota de partida.",
+    "sample_name": "Marc",
+    "sample_surname": "Vila Casademunt",
+    "sample_deck": "UR Murktide Tempo"
+  },
+  "seo-tags": {
+    "tournaments": {
+      "title": "MTG Legacy Stats Cataluña | Decks, Jugadores y resultados de torneos | Torneos Magic The Gathering - CAT Legacy",
+      "description": "Comunidad dedicada al formato Legacy de Magic: The Gathering en Cataluña, centrada en la organización de ligas, torneos y eventos competitivos para jugadores de todos los niveles. A través de encuentros regulares en tiendas locales y competiciones especiales, fomenta un entorno activo donde los participantes pueden poner a prueba sus habilidades, compartir estrategias y disfrutar del juego en un ambiente cercano pero competitivo.",
+      "stats": "Estadisticas de torneos"
+    },
+    "leagues": {
+      "title": "MTG Legacy Stats Cataluña | Decks, Jugadores y resultados de torneos | Ligas de Magic The Gathering - CAT Legacy",
+      "description": "Comunidad dedicada al formato Legacy de Magic: The Gathering en Cataluña, centrada en la organización de ligas, torneos y eventos competitivos para jugadores de todos los niveles. A través de encuentros regulares en tiendas locales y competiciones especiales, fomenta un entorno activo donde los participantes pueden poner a prueba sus habilidades, compartir estrategias y disfrutar del juego en un ambiente cercano pero competitivo."
+    }
+  },
+  "language": {
+    "Select language": "Selecciona idioma",
+    "Previous page": "Página anterior",
+    "Next page": "Página siguiente",
+    "Current page": "Página actual"
+  },
+  "broadcast": {
+    "community_broadcast_hub": "COMMUNITY BROADCAST HUB",
+    "follow_catalan_legacy_online": "Seguir Catalan Legacy Online",
+    "watch_feature_match_replays": "Ver reposiciones de partidos destacados con comentario catalán, deck techs de finalistas regionales y transmisiones en vivo de Twitch en los fines de torneo.",
+    "catalan_legacy_social_channels": "Canales sociales de Catalan Legacy"
+  },
+  "past-leagues": {
+    "no-leagues-data": "No hay resultados",
+    "loading-past-leagues": "Cargando ligas pasadas...",
+    "text-description": "Explora las ligas pasadas, revisa tops y barajas",
+    "pagination": "Ligas pasadas",
+    "historical-archives": "Archivos históricos disponibles desde 2016 hasta 2024 (más de 48 etapas de liga completadas).",
+    "season": "Ligas pasadas",
+    "Winner": "Ganador",
+    "Tournaments": "Torneos",
+    "Competitors": "Competidores",
+    "Completed": "Completado",
+    "Top 8 Decks": "Top 8 Barajas",
+    "View league": "Ver liga"
+  },
+  "current-leagues": {
+    "loading-current-leagues": "Cargando ligas actuales...",
+    "text-description": "Explora las ligas actuales, revisa tops y barajas",
+    "pagination": "Ligas actuales",
+    "Explore current leagues, view standings, round pairings, and decklists": "Explora las ligas actuales, standings, pairings y decklists",
+    "In Progress": "En curso"
+  }
 }

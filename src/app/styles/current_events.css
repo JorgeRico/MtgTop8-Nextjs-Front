@@ -1,0 +1,45 @@
+.current-leagues-icon {
+  box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
+}
+
+.current-leagues-icon-image {
+  width: 15px;
+  height: 15px;
+}
+
+.current-leagues-title {
+  color: var(--mana-white);
+}
+
+.current-leagues-description {
+  color: var(--mana-black);
+}
+
+.current-leagues-status-dot {
+  background: var(--mana-green);
+  animation: current-status-blink 1.5s ease-in-out infinite;
+}
+
+@keyframes current-status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-leagues-status-dot {
+    animation: none;
+  }
+}
+
+.current-leagues-status-label {
+  color: var(--mana-green);
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.55px;
+}
