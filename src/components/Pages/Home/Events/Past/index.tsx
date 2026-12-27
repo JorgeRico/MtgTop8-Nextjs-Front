@@ -8,7 +8,6 @@ import { LeagueType, PastLeagues } from "@/types/schemas/league";
 import PastEventsFooter from '@/components/Pages/Home/Events/Past/Footer';
 import PastEventsHeader from '@/components/Pages/Home/Events/Past/Header';
 import { fakePastLeagues } from '@/fakeData/fakeLeagues';
-import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const PastEvents = ({title} : {title: string}) => {
     const [ pastLeagues, setPastLeagues ]           = useState<LeagueType[]>([]);
@@ -20,8 +19,7 @@ const PastEvents = ({title} : {title: string}) => {
     const requestKeyRef                             = useRef<string>("");
 
     useEffect(() => {
-        let active = true;
-        const startedAt = Date.now();
+        let active       = true;
         const requestKey = `${numItems}:${currentPage}`;
 
         async function apiCallPast(): Promise<void> {
@@ -49,10 +47,7 @@ const PastEvents = ({title} : {title: string}) => {
                 console.log('Error')
             } finally {
                 if (!active) return;
-                const remaining = Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt));
-                if (remaining > 0) {
-                    await new Promise<void>((resolve) => setTimeout(resolve, remaining));
-                }
+
                 if (active) {
                     setIsLoading(false);
                 }

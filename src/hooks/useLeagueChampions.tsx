@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { endpoints } from '@/endpoints';
 import { getCachedAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import { LeagueChampionStats } from '@/types/schemas/league';
-import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const useLeagueChampions = ( id: string ) => {
 	const [ champions, setChampions ] = useState<Array<LeagueChampionStats>>([]);
@@ -14,17 +13,12 @@ const useLeagueChampions = ( id: string ) => {
 	useEffect(() => {
 		let cancelled  = false;
 		let timeoutId: number | undefined;
-		const startedAt = Date.now();
 
 		setIsLoading(true);
 		setHasError(false);
 
 		const settle = (apply: () => void) => {
-			const remaining = Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt));
-			timeoutId = window.setTimeout(() => {
-				if (cancelled) return;
-				apply();
-			}, remaining);
+			apply();
 		};
 
 		getCachedAxiosEndpoint<Array<LeagueChampionStats>>(

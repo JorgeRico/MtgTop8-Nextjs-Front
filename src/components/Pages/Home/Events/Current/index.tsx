@@ -7,7 +7,8 @@ import { LeagueType } from '@/types/schemas/league';
 import CurrentComponent from '@/components/Pages/Home/Events/Current/List';
 import CurrentLeaguesHeader from '@/components/Pages/Home/Events/Current/Header';
 import { fakeCurrentLeagues } from '@/fakeData/fakeLeagues';
-import { MIN_LOADING_MS } from '@/types/schemas/stats';
+
+
 
 const CurrentEvents = ({title}: {title: string}) => {
 	const [ currentLeagues, setCurrentLeagues ] = useState<LeagueType[]>([]);
@@ -17,7 +18,6 @@ const CurrentEvents = ({title}: {title: string}) => {
 
 	useEffect(() => {
 		let active = true;
-		const startedAt = Date.now();
 
 		async function apiCallCurrent(): Promise<void> {
 			setIsLoading(true);
@@ -40,10 +40,7 @@ const CurrentEvents = ({title}: {title: string}) => {
 				console.log('Error');
 			} finally {
 				if (!active) return;
-				const remaining = Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt));
-				if (remaining > 0) {
-					await new Promise<void>((resolve) => setTimeout(resolve, remaining));
-				}
+
 				if (active) {
 					setIsLoading(false);
 					setHasMounted(true);
