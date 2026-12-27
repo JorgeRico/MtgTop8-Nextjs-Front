@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import ActionButton from '@/components/Forms/ActionButton';
-import { DecklistExportPanelProps } from '@/interfaces/pdf';
+import { DecklistExportPanelProps } from '@/interfaces/utils/pdf';
 import VerifiedUser from '@/components/Icons/VerifiedUser';
 import Error from '@/components/Icons/Error';
 import Lock from '@/components/Icons/Lock';

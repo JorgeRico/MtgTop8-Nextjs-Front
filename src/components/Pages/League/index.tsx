@@ -11,7 +11,7 @@ import { endpoints } from "@/endpoints";
 import { AveragePlayersLeague } from '@/types/schemas/league';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueComponentProps } from '@/interfaces/league';
-import { leagueTabs, LeagueTabType } from '@/types/constants/league';
+import { leagueTabs, LeagueTabType } from '@/types/constants/website/league';
 
 const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const params                                    = useParams<{id: string}>();

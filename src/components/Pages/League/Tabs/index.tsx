@@ -6,7 +6,7 @@ import BarChartIcon from '@/components/Icons/BarChart';
 import LeaderboardIcon from '@/components/Icons/Leaderboard';
 import MapIcon from '@/components/Icons/Map';
 import TrophyIcon from '@/components/Icons/Trophy';
-import { leagueTabs, LeagueTabType } from '@/types/constants/league';
+import { leagueTabs, LeagueTabType } from '@/types/constants/website/league';
 import LeagueVenue from '@/components/Pages/League/Venue';
 import StatsPanel from '@/components/Pages/Stats';
 import LeagueStages from '@/components/Pages/League/Stages';

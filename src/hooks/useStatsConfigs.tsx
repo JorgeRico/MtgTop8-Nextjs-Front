@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { endpoints } from "@/endpoints";
 import { StatSectionConfig } from '@/interfaces/stats';
-import { STATS_SECTION_ACCENTS, statsSchema, StatsSectionId } from '@/types/constants/stats';
+import { STATS_SECTION_ACCENTS, statsSchema, StatsSectionId } from '@/types/constants/website/stats';
 
 const buildEndpoint = ( id: string, section: StatsSectionId, isLeague: boolean ): string => {
 	if (statsSchema.isCardTypeSection(section)) {

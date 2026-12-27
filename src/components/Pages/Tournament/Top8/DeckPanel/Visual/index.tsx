@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CardType } from '@/types/schemas/card';
 import { CardModalState } from '@/interfaces/stats';
-import { STATS_SECTION_ACCENTS, StatsSectionId } from '@/types/constants/stats';
+import { STATS_SECTION_ACCENTS, StatsSectionId } from '@/types/constants/website/stats';
 import statsTypes from '@/types/constants/server/stats-types';
 import StatsPanelModal from '@/components/Pages/Stats/Data/Modal';
 

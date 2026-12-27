@@ -7,8 +7,7 @@ import { LeagueType } from '@/types/schemas/league';
 import CurrentComponent from '@/components/Pages/Home/Events/Current/List';
 import CurrentLeaguesHeader from '@/components/Pages/Home/Events/Current/Header';
 import { fakeCurrentLeagues } from '@/fakeData/fakeLeagues';
-
-const MIN_LOADING_MS = 1000;
+import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const CurrentEvents = ({title}: {title: string}) => {
 	const [ currentLeagues, setCurrentLeagues ] = useState<LeagueType[]>([]);

@@ -2,7 +2,7 @@ import InstagramIcon from '@/components/Icons/Instagram';
 import XIcon from '@/components/Icons/X';
 import YoutubeIcon from '@/components/Icons/Youtube';
 import TwitchIcon from '@/components/Icons/Twitch';
-import { SocialLinkType } from '@/interfaces/social';
+import { SocialLinkType } from '@/interfaces/utils/social';
 
 export type Platform = "twitch" | "twitter" | "youtube" | "instagram";
 

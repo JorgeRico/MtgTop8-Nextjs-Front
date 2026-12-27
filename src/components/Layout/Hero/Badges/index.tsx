@@ -1,7 +1,7 @@
 'use client';
 
-import { HeroInfoProps } from '@/interfaces/badge';
-import { toneClassNames } from '@/types/constants/badge';
+import { HeroInfoProps } from '@/interfaces/utils/badge';
+import { toneClassNames } from '@/types/constants/website/badge';
 
 const HeroBadges = ({ badges, className = 'flex flex-wrap items-center gap-2' }: HeroInfoProps) => (
     <div className={className}>

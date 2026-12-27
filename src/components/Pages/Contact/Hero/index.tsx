@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import Hero from '@/components/Layout/Hero';
-import { HeroInfoBadge } from '@/interfaces/badge';
+import { HeroInfoBadge } from '@/interfaces/utils/badge';
 
 const ContactHero = () => {
   const t = useTranslations('contact');

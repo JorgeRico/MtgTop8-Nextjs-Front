@@ -1,5 +1,5 @@
 import { StatsCardTotal } from '@/types/schemas/stats';
-import { StatsSectionId } from '@/types/constants/stats';
+import { StatsSectionId } from '@/types/constants/website/stats';
 
 export interface StatSectionConfig {
 	id       : StatsSectionId;

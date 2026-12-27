@@ -5,7 +5,7 @@ import { LeagueType } from '@/types/schemas/league';
 import { useRouter } from 'next/navigation';
 import { useAssetPath } from '@/hooks/useCommon';
 import { PastLeaguesComponentProps } from '@/interfaces/league';
-import { WithBlured } from '@/types/constants/league';
+import { WithBlured } from '@/types/constants/website/league';
 
 export default function PastLeagues({ leagues, isBlured = false }: WithBlured<PastLeaguesComponentProps>) {
     const t = useTranslations('past-leagues');

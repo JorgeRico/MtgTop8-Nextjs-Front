@@ -3,16 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import CloseIcon from '@/components/Icons/Close';
-import { StatsPanelProps } from '@/interfaces/modal';
+import { StatsPanelProps } from '@/interfaces/utils/modal';
 
 const StatsPanelModal = ({cardModal, setCardModal}: StatsPanelProps) => {
-	const t = useTranslations('stats');
-	const asideRef       = useRef<HTMLElement>(null);
-	const closeButtonRef = useRef<HTMLButtonElement>(null);
-	const wasOpenRef     = useRef<boolean>(false);
-	const [imageLoaded, setImageLoaded] = useState<boolean>(false);
-	const [imageError, setImageError]   = useState<boolean>(false);
-	const isOpen = Boolean(cardModal);
+	const t                               = useTranslations('stats');
+	const asideRef                        = useRef<HTMLElement>(null);
+	const closeButtonRef                  = useRef<HTMLButtonElement>(null);
+	const wasOpenRef                      = useRef<boolean>(false);
+	const [ imageLoaded, setImageLoaded ] = useState<boolean>(false);
+	const [ imageError, setImageError ]   = useState<boolean>(false);
+	const isOpen                          = Boolean(cardModal);
 
 	useEffect(() => {
 		if (!isOpen) {

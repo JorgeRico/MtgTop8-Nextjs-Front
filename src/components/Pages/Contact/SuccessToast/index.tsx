@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import CheckCircle from '@/components/Icons/CheckCircle';
-import { ContactSuccessToastProps } from '@/interfaces/forms';
+import { ContactSuccessToastProps } from '@/interfaces/utils/forms';
 
 const ContactSuccessToast = ({visible}: ContactSuccessToastProps) => {
   const t = useTranslations('contact');

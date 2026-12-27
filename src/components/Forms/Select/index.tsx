@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { fieldClasses } from '@/components/Forms/styles';
-import { SelectProps } from '@/interfaces/forms';
+import { SelectProps } from '@/interfaces/utils/forms';
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({label, children, required, error, className, ...props}, ref) => {

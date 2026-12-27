@@ -6,13 +6,12 @@ import Link from 'next/link';
 import { TournamentListProps } from '@/interfaces/tournament';
 import { endpoints } from '@/endpoints';
 import ItemTournament from '@/components/Pages/League/Tournaments/Item/Block';
-
-const NAVIGATION_DELAY_MS = 700;
+import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const TournamentItem = ({ id, tournament, isFake }: TournamentListProps) => {
-	const router = useRouter();
-	const navigationTimeoutRef = useRef<number | null>(null);
-	const [isNavigating, setIsNavigating] = useState(false);
+	const router                            = useRouter();
+	const navigationTimeoutRef              = useRef<number | null>(null);
+	const [ isNavigating, setIsNavigating ] = useState(false);
 
 	useEffect(
 		() => () => {
@@ -34,7 +33,7 @@ const TournamentItem = ({ id, tournament, isFake }: TournamentListProps) => {
 		navigationTimeoutRef.current = window.setTimeout(() => {
 			router.push(`${endpoints.HTTP_TOURNAMENT}${tournament.id}`);
 			navigationTimeoutRef.current = null;
-		}, NAVIGATION_DELAY_MS);
+		}, MIN_LOADING_MS);
 	};
 
 	return (

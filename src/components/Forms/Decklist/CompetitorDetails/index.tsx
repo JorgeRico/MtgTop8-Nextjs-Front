@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import FormInput from '@/components/Forms/Input';
 import { FORMATS } from '@/fakeData/fakeDecklistData';
-import { DecklistCompetitorDetailsProps } from '@/interfaces/pdf';
+import { DecklistCompetitorDetailsProps } from '@/interfaces/utils/pdf';
 import Pin from '@/components/Icons/Pin';
 import Badge from '@/components/Icons/Badge';
 

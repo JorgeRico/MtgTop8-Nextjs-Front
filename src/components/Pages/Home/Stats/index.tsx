@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
-import { Stat } from '@/types/constants/stats';
-import { MIN_LOADING_MS, PLACEHOLDER_STATS, getSummaryRequest } from '@/hooks/useStats';
+import { Stat } from '@/types/constants/website/stats';
+import { PLACEHOLDER_STATS, getSummaryRequest } from '@/hooks/useStats';
+import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const Stats = () => {
     const [ selectedStat, setSelectedStat ] = useState<number | null>(null);

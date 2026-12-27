@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { HeroInfoTone } from '@/types/constants/badge';
+import { HeroInfoTone } from '@/types/constants/website/badge';
 
 export interface HeroInfoBadge {
     key      : string;

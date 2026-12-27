@@ -7,12 +7,10 @@ import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueChampionType, LeagueStandingType, UseLeagueStandingsType, ExtendedStandingType } from '@/interfaces/league';
 
 const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolean = true ): UseLeagueStandingsType => {
-	const [standings, setStandings] = useState<Array<LeagueStandingType>>([]);
-	const [champions, setChampions] = useState<
-		Record<number, LeagueChampionType>
-	>({});
-	const [isLoading, setIsLoading] = useState<boolean>(true);
-	const [playerCount, setPlayerCount] = useState<number>(0);
+	const [ standings, setStandings ]     = useState<Array<LeagueStandingType>>([]);
+	const [ champions, setChampions ]     = useState<Record<number, LeagueChampionType>>({});
+	const [ isLoading, setIsLoading ]     = useState<boolean>(true);
+	const [ playerCount, setPlayerCount ] = useState<number>(0);
 
 	useEffect(() => {
 		if (!enabled || tournaments.length === 0) {

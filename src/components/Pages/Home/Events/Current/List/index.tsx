@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import { LeagueDetailProps } from '@/interfaces/league';
-import { WithBlured } from '@/types/constants/league';
+import { WithBlured } from '@/types/constants/website/league';
 import { useAssetPath } from '@/hooks/useCommon';
 
 const CurrentComponent = ({league, isBlured = false}: WithBlured<LeagueDetailProps>) => {

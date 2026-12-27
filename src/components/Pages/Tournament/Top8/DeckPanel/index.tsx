@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Decklist from '@/components/Pages/Tournament/Decklist';
-import VisualDecklist from '@/components/Pages/Tournament/Top8/DeckPanel/VisualDecklist';
+import VisualDecklist from '@/components/Pages/Tournament/Top8/DeckPanel/Visual';
 import { DeckPanelProps } from '@/interfaces/tournament';
 import CloseIcon from '@/components/Icons/Close';
 import Download from '@/components/Icons/Download';

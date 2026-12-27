@@ -8,8 +8,7 @@ import { LeagueType, PastLeagues } from "@/types/schemas/league";
 import PastEventsFooter from '@/components/Pages/Home/Events/Past/Footer';
 import PastEventsHeader from '@/components/Pages/Home/Events/Past/Header';
 import { fakePastLeagues } from '@/fakeData/fakeLeagues';
-
-const MIN_LOADING_MS = 1000;
+import { MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const PastEvents = ({title} : {title: string}) => {
     const [ pastLeagues, setPastLeagues ]           = useState<LeagueType[]>([]);

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { getFacebookShareUrl, getTwitterShareUrl, getWhatsAppShareUrl } from '@/utils/sharing';
+import { Feedback, platforms, getFacebookShareUrl, getTwitterShareUrl, getWhatsAppShareUrl } from '@/types/constants/website//sharing';
 import ContentCopy from '@/components/Icons/ContentCopy';
-import { ShareProps, Feedback, platforms } from '@/utils/sharing'
+import { ShareProps } from '@/interfaces/utils/sharing'
 
 export const ShareButton = ({ url, title }: ShareProps) => {
   const t                         = useTranslations('tournaments.detail');

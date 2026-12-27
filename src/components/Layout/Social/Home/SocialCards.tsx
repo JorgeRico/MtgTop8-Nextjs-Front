@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { socialLinks } from '@/types/constants/social';
+import { socialLinks } from '@/types/constants/website/social';
 import '@/app/styles/social.css';
 import SocialCard from '@/components/Layout/Social/Home/Item';
 

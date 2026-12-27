@@ -11,7 +11,7 @@ import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';
 import { TournamentDetailWithIdProps } from '@/interfaces/tournament';
-import { tournamentTabs, TournamentTabType } from '@/types/constants/tournament';
+import { tournamentTabs, TournamentTabType } from '@/types/constants/website/tournament';
 
 const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) => {
 	const [ players, setPlayers ]               = useState<PlayerType[]>([]);

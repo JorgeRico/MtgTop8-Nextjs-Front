@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import FormTextArea from '@/components/Forms/TextArea';
-import { DeckEditorProps } from '@/interfaces/pdf';
+import { DeckEditorProps } from '@/interfaces/utils/pdf';
 import CheckCircle from '@/components/Icons/CheckCircle';
 import Error from '@/components/Icons/Error';
 import ViewColumn from '@/components/Icons/ViewColumn';

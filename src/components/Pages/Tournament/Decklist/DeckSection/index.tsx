@@ -1,7 +1,7 @@
 'use client';
 
 import { DeckSectionProps } from '@/interfaces/deck';
-import { STATS_SECTION_ACCENTS } from '@/types/constants/stats';
+import { STATS_SECTION_ACCENTS } from '@/types/constants/website/stats';
 
 const DeckSection = ({section, onCardClick}: DeckSectionProps) => {
 	const total   = section.cards.reduce((sum, card) => sum + card.num, 0);

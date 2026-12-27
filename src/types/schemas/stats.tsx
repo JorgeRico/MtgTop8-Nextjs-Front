@@ -22,3 +22,5 @@ export type LeaguePlayerGroup = {
 export type LeaguePlayersStats = {
     players : LeaguePlayerGroup[];
 }
+
+export const MIN_LOADING_MS = 1000;

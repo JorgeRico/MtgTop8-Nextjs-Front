@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { degrees, PDFDocument, PDFFont, PDFPage, StandardFonts } from 'pdf-lib';
 import downloadjs from 'downloadjs';
 import { useTranslations } from 'next-intl';
-import { PdfCardType, PdfItemType, PdfType, PdfValuesType } from '@/interfaces/pdf';
+import { PdfCardType, PdfItemType, PdfType, PdfValuesType } from '@/interfaces/utils/pdf';
 
 const LINE        = 18;
 const CARD_GAP    = 43;

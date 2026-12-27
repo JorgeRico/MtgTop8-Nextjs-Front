@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import BarChartIcon from '@/components/Icons/BarChart';
 import LeaderboardIcon from '@/components/Icons/Leaderboard';
 import { TournamentTabsProps } from '@/interfaces/tournament';
-import { tournamentTabs, TournamentTabType } from '@/types/constants/tournament';
+import { tournamentTabs, TournamentTabType } from '@/types/constants/website/tournament';
 
 const TournamentTabs = ({active, setActive}: TournamentTabsProps) => {
 	const t = useTranslations('tournaments.detail');

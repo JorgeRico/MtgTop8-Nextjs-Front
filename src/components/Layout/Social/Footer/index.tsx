@@ -1,6 +1,6 @@
 'use client';
 
-import { socialLinks } from '@/types/constants/social';
+import { socialLinks } from '@/types/constants/website/social';
 import '@/app/styles/social.css';
 import Link from 'next/dist/client/link';
 

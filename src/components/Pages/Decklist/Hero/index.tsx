@@ -3,7 +3,7 @@ import Rule from '@/components/Icons/Rule';
 import Spellcheck from '@/components/Icons/Spellcheck';
 import Verified from '@/components/Icons/Verified';
 import Hero from '@/components/Layout/Hero';
-import { HeroInfoBadge } from '@/interfaces/badge';
+import { HeroInfoBadge } from '@/interfaces/utils/badge';
 import { useTranslations } from 'next-intl';
 
 const DecklistHero = () => {

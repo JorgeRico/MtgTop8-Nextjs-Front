@@ -1,4 +1,4 @@
-import { InputFieldProps } from '@/interfaces/forms';
+import { InputFieldProps } from '@/interfaces/utils/forms';
 import { fieldClasses } from '@/components/Forms/styles';
 
 function InputField({

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import HeroBadges from '@/components/Layout/Hero/Badges';
 import { ShareButton } from '@/components/Share';
 import { baseUrl } from '@/endpoints';
-import { HeroInfoBadge, HeroProps } from '@/interfaces/badge';
+import { HeroInfoBadge, HeroProps } from '@/interfaces/utils/badge';
 
 const Hero = ({ badges, description, title, titleSuffix, topRightBadges, shareTitle, shareUrl }: HeroProps) => {
 	const pathname = usePathname();

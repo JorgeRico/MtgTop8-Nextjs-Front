@@ -1,9 +1,7 @@
-import { Stat } from "@/types/constants/stats";
+import { Stat } from "@/types/constants/website/stats";
 import { LeagueSummary } from "@/types/schemas/league";
 import { getAxiosEndpoint } from "@/hooks/useApi";
 import { endpoints } from "@/endpoints";
-
-export const MIN_LOADING_MS = 1000;
 
 export const PLACEHOLDER_STATS: Stat[] = [
     { label: "Active leagues", value: "0" },

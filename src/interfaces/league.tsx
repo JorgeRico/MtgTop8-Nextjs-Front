@@ -1,7 +1,7 @@
 import { LeagueChampionStats, LeagueType } from '@/types/schemas/league';
 import { LeaguePlayerGroup } from '@/types/schemas/stats';
 import { TournamentType } from '@/types/schemas/tournament';
-import { LeagueTabType } from "@/types/constants/league";
+import { LeagueTabType } from "@/types/constants/website/league";
 import { ReactNode } from 'react';
 
 export interface LeagueComponentProps {

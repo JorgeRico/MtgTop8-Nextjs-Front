@@ -1,5 +1,5 @@
 import { fieldClasses } from '@/components/Forms/styles';
-import { TextAreaFieldProps } from '@/interfaces/forms'; 
+import { TextAreaFieldProps } from '@/interfaces/utils/forms'; 
 
 function TextAreaField({
   label,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DecklistPlatformIntegrationProps } from '@/interfaces/pdf';
+import { DecklistPlatformIntegrationProps } from '@/interfaces/utils/pdf';
 import Info from '@/components/Icons/Info';
 import Download from '@/components/Icons/Download';
 import DeleteSweep from '@/components/Icons/DeleteSweep';

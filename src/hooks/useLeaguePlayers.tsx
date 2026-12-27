@@ -3,14 +3,12 @@
 import { useEffect, useState } from 'react';
 import { endpoints } from '@/endpoints';
 import { getCachedAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
-import { LeaguePlayerGroup, LeaguePlayersStats } from '@/types/schemas/stats';
-
-const MIN_LOADING_MS = 1000;
+import { LeaguePlayerGroup, LeaguePlayersStats, MIN_LOADING_MS } from '@/types/schemas/stats';
 
 const useLeaguePlayers = ( id: string ) => {
-	const [players, setPlayers]     = useState<Array<LeaguePlayerGroup>>([]);
-	const [isLoading, setIsLoading] = useState<boolean>(true);
-	const [hasError, setHasError]   = useState<boolean>(false);
+	const [ players, setPlayers ]     = useState<Array<LeaguePlayerGroup>>([]);
+	const [ isLoading, setIsLoading ] = useState<boolean>(true);
+	const [ hasError, setHasError ]   = useState<boolean>(false);
 
 	useEffect(() => {
 		let cancelled  = false;
