@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import TextAreaField from '@/components/Forms/TextArea';
+import TextAreaField from '@/components/Forms/Textarea';
 import { DeckEditorProps } from '@/interfaces/utils/pdf';
 import CheckCircle from '@/components/Icons/CheckCircle';
 import Error from '@/components/Icons/Error';

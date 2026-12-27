@@ -2,7 +2,7 @@
 
 import {useTranslations} from 'next-intl';
 import FormInput from '@/components/Forms/Input';
-import FormTextArea from '@/components/Forms/TextArea';
+import FormTextArea from '@/components/Forms/Textarea';
 import FormSelect from '@/components/Forms/Select';
 import ContactSuccessToast from '@/components/Pages/Contact/SuccessToast';
 import useContactForm from '@/hooks/useContactForm';
