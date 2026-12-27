@@ -1,56 +1,31 @@
-import endpoints from "@/types/server/endpoints";
+import { cache } from 'react';
+import { endpoints } from "@/endpoints";
 import { replaceUrlIdParam } from '@/hooks/useApi';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import LeagueComponent from './component';
-import { seo_tags } from '@/components/Seo';
-import { baseUrl } from "@/types/server/baseUrl";
-import { LeagueType, AveragePlayersLeague } from "@/types/schemas/database/league";
-import { TournamentType } from "@/types/schemas/database/tournament";
+import LeagueComponent from '@/components/Pages/League';
+import { getEntityMetadata } from '@/components/Seo';
+import { LeagueType } from '@/types/schemas/league';
 
-interface MetadataProps {
-    params: Promise<{ locale: string, id: string }>
+const getLeague = cache(async (id: string): Promise<LeagueType> => {
+	const res = await fetch(replaceUrlIdParam(endpoints.API_LEAGUE_ID, id));
+	return res.json();
+});
+
+export async function generateMetadata(props: { params: Promise<{locale: string; id: string}>; }): Promise<Metadata> {
+	return getEntityMetadata(props, async ({id, t}) => {
+		const data = await getLeague(id);
+
+		return {
+			url         : `/leagues/${id}`,
+			title       : `${t('leagues.title')} | ${data.name}`,
+			description : t('leagues.description')
+		};
+	});
 }
 
-export async function generateMetadata({params,}: MetadataProps): Promise<Metadata> {
-    const { locale, id } = await params;
-    const t              = await getTranslations({ locale, namespace: 'seo-tags' });
+export default async function LeaguePage({ params }: { params: Promise<{locale: string; id: string}>; }) {
+	const {id}   = await params;
+	const league = await getLeague(id);
 
-    const res            = await fetch(replaceUrlIdParam(endpoints.API_LEAGUE_ID, id));
-    const data           = await res.json();
-
-    const url            = `${baseUrl}/leagues/${id}`;
-    const title          = `${t('leagues.title')} | ${data.name}`;
-    const description    = t('leagues.description');
-
-    return seo_tags(title, description, url);
-}
-
-interface PageProps {
-    params: Promise<{ locale: string, id: string }>
-}
-
-export default async function LeaguePage({ params }: PageProps) {
-    const { id } = await params;
-
-    const [leagueRes, avgRes, tournamentsRes] = await Promise.all([
-        fetch(replaceUrlIdParam(endpoints.API_LEAGUE_ID, id)),
-        fetch(replaceUrlIdParam(endpoints.API_LEAGUE_ID_AVERAGE, id)),
-        fetch(replaceUrlIdParam(endpoints.API_LEAGUE_TOURNAMENTS, id))
-    ]);
-
-    const league: LeagueType           = await leagueRes.json();
-    const average: AveragePlayersLeague = await avgRes.json();
-    const tournaments: TournamentType[] = await tournamentsRes.json();
-
-    return (
-        <main>
-            <LeagueComponent
-                id                 = {id}
-                initialLeague      = {league}
-                initialAverage     = {average.average}
-                initialTournaments = {tournaments}
-            />
-        </main>
-    );
+	return <LeagueComponent id={id} initialLeague={league} />;
 }

@@ -3,10 +3,9 @@ import type {IconProps} from '@/components/Icons/types';
 const GlobeIcon = ({className = 'size-flag'}: IconProps) => (
   <svg
     aria-hidden="true"
-    className={className}
+    className={`block ${className}`}
     fill="none"
     preserveAspectRatio="none"
-    style={{display: 'block'}}
     viewBox="0 0 13.3333 13.3333"
     xmlns="http://www.w3.org/2000/svg"
   >

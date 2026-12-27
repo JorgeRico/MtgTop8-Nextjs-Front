@@ -57,7 +57,26 @@
       "tab_decklist": "Decklist",
       "tab_stats": "Estadístiques",
       "loading_stats": "Carregant estadístiques...",
-      "no_stats": "No hi ha estadístiques disponibles"
+      "no_stats": "No hi ha estadístiques disponibles",
+      "top8": "Classificació Top 8",
+      "top8_label": "Top 8",
+      "champion": "Campió",
+      "player": "Jugador",
+      "deck": "Baralla",
+      "players": "jugadors",
+      "no_players": "No hi ha jugadors disponibles",
+      "loading_top8": "Carregant Top 8...",
+      "loading_decklist": "Carregant decklist...",
+      "no_decklist": "No hi ha decklist disponible",
+      "close": "Tancar",
+      "export_txt": "Exportar .txt",
+      "view_mode": "Mode de vista",
+      "view_text": "Text",
+      "view_visual": "Visual",
+      "share": "Compartir",
+      "copy_link": "Copiar enllaç",
+      "copied": "Enllaç copiat",
+      "share_failed": "No s'ha pogut copiar l'enllaç"
     }
   },
   "deck": {
@@ -130,17 +149,25 @@
       "wins": "Victòries",
       "points": "Punts",
       "showing_participants": "Mostrant {shown} de {total} participants",
+      "position": "Posició",
+      "tournament": "Torneig",
+      "date": "Dataa",
+      "deck": "Baralla",
+      "hide_results": "Ocultar resultats",
+      "show_results": "Ver resultats",
       "venue_headquarters": "Seu de la lliga",
       "venue_unknown": "Seu pendent de confirmar",
       "venue_maps": "Obre a Maps",
       "venue_contact": "Contacta amb la seu",
       "venue_schedule": "Calendari de la temporada",
-      "stages_lowercase": "jornades",
-      "rulebook_title": "Reglament del circuit i notes de competició",
-      "rulebook_text": "Les llistes de baralla són vinculants des de l'inici de la primera ronda. Revisa els emparellaments, les etiquetes d'arquetip i els resultats abans d'enviar la llista.",
-      "rulebook_note": "MTR 3.9 · Discrepàncies a la llista · Derrota de partida",
-      "rulebook_contact": "Contacta amb l'organització"
+      "stages_lowercase": "jornades"
     }
+  },
+  "rulebook": {
+    "title": "Reglament del circuit i notes de competició",
+    "text": "Les llistes de baralla són vinculants des de l'inici de la primera ronda. Revisa els emparellaments, les etiquetes d'arquetip i els resultats abans d'enviar la llista.",
+    "note": "MTR 3.9 · Discrepàncies a la llista · Derrota de partida",
+    "contact": "Contacta amb l'organització"
   },
   "player": {
     "View deck": "Veure baralla",
@@ -171,7 +198,11 @@
     "Most played cards and main deck and sideboard card stats": "Cartes més jugades y estadistiques de les cartes del main i del sideboard",
     "Total": "Total",
     "Name": "Nom",
-    "View": "Veure"
+    "View": "Veure",
+    "card_preview": "Previsualització de la carta",
+    "card_appearances": "aparicions",
+    "view_on_scryfall": "Veure a Scryfall",
+    "image_unavailable": "Imatge no disponible"
   },
   "errors": {
     "league": {
@@ -282,7 +313,6 @@
     "Sideboard cards": "Cartes del Sideboard",
     "breadcrumb_home": "Inici",
     "breadcrumb_current": "Generador de llistes",
-    "circuit_standard": "Estàndard de Circuit v2.8 Actiu",
     "official_tool": "Eina Oficial del Circuit",
     "tool_context": "Lliga Legacy de Catalunya i Open Cup",
     "hero_title": "Generador Oficial de Llistes de Tornejos MTG",

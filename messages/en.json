@@ -57,7 +57,26 @@
       "tab_decklist": "Decklist",
       "tab_stats": "Stats",
       "loading_stats": "Loading stats...",
-      "no_stats": "No stats available"
+      "no_stats": "No stats available",
+      "top8": "Top 8 Standings",
+      "top8_label": "Top 8",
+      "champion": "Champion",
+      "player": "Player",
+      "deck": "Deck",
+      "players": "players",
+      "no_players": "No players available",
+      "loading_top8": "Loading Top 8...",
+      "loading_decklist": "Loading decklist...",
+      "no_decklist": "No decklist available",
+      "close": "Close",
+      "export_txt": "Export .txt",
+      "view_mode": "View mode",
+      "view_text": "Text",
+      "view_visual": "Visual",
+      "share": "Share",
+      "copy_link": "Copy link",
+      "copied": "Link copied",
+      "share_failed": "Could not copy link"
     }
   },
   "deck": {
@@ -130,17 +149,25 @@
       "wins": "Wins",
       "points": "Points",
       "showing_participants": "Showing {shown} of {total} participants",
+      "position": "Position",
+      "tournament": "Tournament",
+      "date": "Date",
+      "deck": "Deck",
+      "hide_results": "Hide results",
+      "show_results": "Show results",
       "venue_headquarters": "League headquarters",
       "venue_unknown": "Venue to be confirmed",
       "venue_maps": "Open in Maps",
       "venue_contact": "Contact venue",
       "venue_schedule": "Season schedule",
-      "stages_lowercase": "stages",
-      "rulebook_title": "Circuit rulebook & competition notes",
-      "rulebook_text": "Deck registration sheets are binding once round one begins. Check pairings, archetype tags and stage results before submitting your list.",
-      "rulebook_note": "MTR 3.9 · Decklist discrepancies · Game Loss",
-      "rulebook_contact": "Contact organizers"
+      "stages_lowercase": "stages"
     }
+  },
+  "rulebook": {
+    "title": "Circuit rulebook & competition notes",
+    "text": "Deck registration sheets are binding once round one begins. Check pairings, archetype tags and stage results before submitting your list.",
+    "note": "MTR 3.9 · Decklist discrepancies · Game Loss",
+    "contact": "Contact organizers"
   },
   "player": {
     "View deck": "View deck",
@@ -171,7 +198,12 @@
     "Most played cards and main deck and sideboard card stats": "Most played cards and main deck and sideboard card stats",
     "Total": "Total",
     "Name": "Name",
-    "View": "View"
+    "View": "View",
+    "select_category": "Select a category to see the results",
+    "card_preview": "Card preview",
+    "card_appearances": "appearances",
+    "view_on_scryfall": "View on Scryfall",
+    "image_unavailable": "Image unavailable"
   },
   "errors": {
     "league": {
@@ -282,7 +314,6 @@
     "Sideboard cards": "Sideboard cards",
     "breadcrumb_home": "Home",
     "breadcrumb_current": "Decklist Generator",
-    "circuit_standard": "Circuit Standard v2.8 Live",
     "official_tool": "Official Circuit Tool",
     "tool_context": "Catalonia Legacy League & Open Cup",
     "hero_title": "Official MTG Tournament Decklist Generator",

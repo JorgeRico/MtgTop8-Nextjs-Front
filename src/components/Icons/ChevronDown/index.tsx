@@ -5,10 +5,9 @@ const ChevronDownIcon = ({
 }: IconProps) => (
   <svg
     aria-hidden="true"
-    className={className}
+    className={`block ${className}`}
     fill="none"
     preserveAspectRatio="none"
-    style={{display: 'block'}}
     viewBox="0 0 7 4.31667"
     xmlns="http://www.w3.org/2000/svg"
   >

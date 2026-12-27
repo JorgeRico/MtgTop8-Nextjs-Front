@@ -1,13 +1,12 @@
 import type {IconProps} from '@/components/Icons/types';
 
-const XIcon = ({className, height = 26, width = 21.5}: IconProps) => (
+const XIcon = ({className = '', height = 26, width = 21.5}: IconProps) => (
   <svg
     aria-hidden="true"
-    className={className}
+    className={`block ${className}`}
     fill="none"
     height={height}
     preserveAspectRatio="none"
-    style={{display: 'block'}}
     viewBox="0 0 21.5 26"
     width={width}
     xmlns="http://www.w3.org/2000/svg"

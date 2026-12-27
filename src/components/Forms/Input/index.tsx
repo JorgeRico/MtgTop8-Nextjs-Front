@@ -1,24 +1,67 @@
-import { useState }from "react";
-import { InputFormType } from "@/types/schemas/website/forms";
+import { InputFieldProps } from '@/interfaces/utils/forms';
+import { fieldClasses } from '@/components/Forms/styles';
 
-const InputForm = ({ name, type, placeholder, label, value, handleChange }: InputFormType) => {
+function InputField({
+  label,
+  required,
+  error,
+  containerClassName = fieldClasses.container,
+  labelClassName = fieldClasses.label,
+  inputClassName = fieldClasses.control,
+  wrapperClassName,
+  leadingIcon,
+  className,
+  id,
+  name,
+  ...props
+}: InputFieldProps) {
+  const describedBy =
+    error && name ? `${name}-error` : props['aria-describedby'];
+  const input = (
+    <input
+      {...props}
+      aria-describedby={describedBy}
+      className={`${inputClassName}${className ? ` ${className}` : ''}`}
+      id={id}
+      name={name}
+      required={required}
+    />
+  );
 
-    return (
-        <div className="left mb20 inputform">
-            <label className="left mb15">
-                <span className="left w100 mb20">{label}</span>
-                <input
-                    className   = "left pad"
-                    type        = {type}
-                    name        = {name}
-                    placeholder = {placeholder}
-                    value       = {value}
-                    onChange    = {handleChange}
-                    required
-                />
-            </label>
+  return (
+    <div className={containerClassName}>
+      {label !== undefined && (
+        <label className={`mb-2.5 ${labelClassName}`} htmlFor={id}>
+          {label} {required && <span className={fieldClasses.required}>*</span>}
+        </label>
+      )}
+
+      {leadingIcon || wrapperClassName ? (
+        <div className={wrapperClassName ?? 'relative flex items-center'}>
+          {leadingIcon}
+          {input}
         </div>
-    );
+      ) : (
+        input
+      )}
+
+      {error && (
+        <span
+          className={fieldClasses.error}
+          id={name ? `${name}-error` : undefined}
+        >
+          <span
+            className={`material-symbols-outlined ${fieldClasses.errorIcon}`}
+          >
+            error
+          </span>
+          {error}
+        </span>
+      )}
+    </div>
+  );
 }
 
-export default InputForm;
+InputField.displayName = 'InputField';
+
+export default InputField;

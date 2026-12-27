@@ -1,156 +1,137 @@
-import {useEffect, useState} from 'react';
-import {AxiosResponse} from 'axios';
-import endpoints from '@/types/server/endpoints';
-import {getAxiosEndpoint, replaceUrlIdParam} from '@/hooks/useApi';
-import {PlayerType} from '@/types/schemas/database/player';
-import {TournamentType} from '@/types/schemas/database/tournament';
-import {
-  LeagueChampionType,
-  LeagueStandingType
-} from '@/types/schemas/website/league';
+import { useEffect, useState } from 'react';
+import { AxiosResponse } from 'axios';
+import { endpoints } from "@/endpoints";
+import { getAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
+import { PlayerType } from '@/types/schemas/player';
+import { TournamentType } from '@/types/schemas/tournament';
+import { LeagueChampionType, LeagueStandingType, UseLeagueStandingsType, ExtendedStandingType } from '@/interfaces/league';
 
-interface ExtendedStandingType extends LeagueStandingType {
-  deckCounts: Record<string, number>;
-}
+const useLeagueStandings = ( tournaments: Array<TournamentType>, enabled: boolean = true ): UseLeagueStandingsType => {
+	const [ standings, setStandings ]     = useState<Array<LeagueStandingType>>([]);
+	const [ champions, setChampions ]     = useState<Record<number, LeagueChampionType>>({});
+	const [ isLoading, setIsLoading ]     = useState<boolean>(true);
+	const [ playerCount, setPlayerCount ] = useState<number>(0);
 
-interface UseLeagueStandingsType {
-  standings: Array<LeagueStandingType>;
-  champions: Record<number, LeagueChampionType>;
-  isLoading: boolean;
-  playerCount: number;
-}
+	useEffect(() => {
+		if (!enabled || tournaments.length === 0) {
+			setStandings([]);
+			setChampions({});
+			setPlayerCount(0);
+			setIsLoading(false);
+			return;
+		}
 
-const POINTS_BY_POSITION: Record<number, number> = {
-  1: 10,
-  2: 8,
-  3: 6,
-  4: 5,
-  5: 4,
-  6: 3,
-  7: 2,
-  8: 1
-};
+		let cancelled = false;
+		setIsLoading(true);
 
-const useLeagueStandings = (
-  tournaments: Array<TournamentType>
-): UseLeagueStandingsType => {
-  const [standings, setStandings] = useState<Array<LeagueStandingType>>([]);
-  const [champions, setChampions] = useState<
-    Record<number, LeagueChampionType>
-  >({});
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [playerCount, setPlayerCount] = useState<number>(0);
+		async function apiCall(): Promise<void> {
+			try {
+				const responses: Array<AxiosResponse<PlayerType[]>> = await Promise.all(
+					tournaments.map((tournament) =>
+						getAxiosEndpoint<PlayerType[]>(
+							replaceUrlIdParam(
+								endpoints.API_TOURNAMENT_PLAYERS,
+								String(tournament.id)
+							)
+						)
+					)
+				);
 
-  useEffect(() => {
-    if (tournaments.length === 0) {
-      setStandings([]);
-      setChampions({});
-      setPlayerCount(0);
-      setIsLoading(false);
-      return;
-    }
+				if (cancelled) return;
 
-    let cancelled = false;
-    setIsLoading(true);
+				const standingsMap = new Map<string, ExtendedStandingType>();
+				const nextChampions: Record<number, LeagueChampionType> = {};
 
-    async function apiCall(): Promise<void> {
-      try {
-        const responses: Array<AxiosResponse<PlayerType[]>> = await Promise.all(
-          tournaments.map((tournament) =>
-            getAxiosEndpoint<PlayerType[]>(
-              replaceUrlIdParam(
-                endpoints.API_TOURNAMENT_PLAYERS,
-                String(tournament.id)
-              )
-            )
-          )
-        );
+				responses.forEach((response, index) => {
+					const players = Array.isArray(response.data) ? response.data : [];
+					const tournament = tournaments[index];
+					const ranked = [...players].sort(
+						(first, second) => first.position - second.position
+					);
+					const champion = ranked.find((player) => player.position === 1);
 
-        if (cancelled) return;
+					if (champion) {
+						nextChampions[tournament.id] = {
+							name: champion.name,
+							deck: champion.deckName
+						};
+					}
 
-        const standingsMap = new Map<string, ExtendedStandingType>();
-        const nextChampions: Record<number, LeagueChampionType> = {};
+					players.forEach((player) => {
+						const name = player.name?.trim() || `Player ${player.id}`;
+						const key = name.toLowerCase();
+						const current = standingsMap.get(key) || {
+							name,
+							stages: 0,
+							deck: player.deckName,
+							wins: 0,
+							deckCounts: {},
+							results: []
+						};
 
-        responses.forEach((response, index) => {
-          const players = Array.isArray(response.data) ? response.data : [];
-          const tournament = tournaments[index];
-          const ranked = [...players].sort(
-            (first, second) => first.position - second.position
-          );
-          const champion = ranked.find((player) => player.position === 1);
+						current.stages += 1;
+						current.wins += player.position === 1 ? 1 : 0;
+						current.results.push({
+							tournamentId   : tournament.id,
+							tournamentName : tournament.name,
+							date           : tournament.date,
+							position       : player.position,
+							deck           : player.deckName,
+							stage          : tournaments.length - index
+						});
 
-          if (champion) {
-            nextChampions[tournament.id] = {
-              name: champion.name,
-              deck: champion.deckName
-            };
-          }
+						const deck = player.deckName.trim();
+						if (deck !== '') {
+							current.deckCounts[deck] = (current.deckCounts[deck] || 0) + 1;
+						}
 
-          players.forEach((player) => {
-            const key = String(player.id);
-            const current = standingsMap.get(key) || {
-              name: player.name,
-              stages: 0,
-              deck: player.deckName,
-              points: 0,
-              wins: 0,
-              deckCounts: {}
-            };
+						standingsMap.set(key, current);
+					});
+				});
 
-            current.stages += 1;
-            current.points += POINTS_BY_POSITION[player.position] ?? 0;
-            current.wins += player.position === 1 ? 1 : 0;
+				const rankedStandings = Array.from(standingsMap.values())
+					.map(({deckCounts, ...standing}) => {
+						const mostPlayedDeck = Object.entries(deckCounts).sort(
+							(first, second) => second[1] - first[1]
+						)[0];
 
-            const deck = player.deckName.trim();
-            if (deck !== '') {
-              current.deckCounts[deck] = (current.deckCounts[deck] || 0) + 1;
-            }
+						return {
+							...standing,
+							deck: mostPlayedDeck ? mostPlayedDeck[0] : standing.deck,
+							results: [...standing.results].sort(
+								(first, second) => first.position - second.position
+							)
+						};
+					})
+					.sort(
+						(first, second) =>
+							second.wins - first.wins ||
+							second.stages - first.stages ||
+							first.name.localeCompare(second.name)
+					);
 
-            standingsMap.set(key, current);
-          });
-        });
+				setStandings(rankedStandings);
+				setChampions(nextChampions);
+				setPlayerCount(standingsMap.size);
+				setIsLoading(false);
+			} catch (err) {
+				if (cancelled) return;
+				console.log(err);
+				setStandings([]);
+				setChampions({});
+				setPlayerCount(0);
+				setIsLoading(false);
+			}
+		}
 
-        const rankedStandings = Array.from(standingsMap.values())
-          .map(({deckCounts, ...standing}) => {
-            const mostPlayedDeck = Object.entries(deckCounts).sort(
-              (first, second) => second[1] - first[1]
-            )[0];
+		apiCall();
 
-            return {
-              ...standing,
-              deck: mostPlayedDeck ? mostPlayedDeck[0] : standing.deck
-            };
-          })
-          .sort(
-            (first, second) =>
-              second.points - first.points ||
-              second.wins - first.wins ||
-              second.stages - first.stages ||
-              first.name.localeCompare(second.name)
-          );
+		return () => {
+			cancelled = true;
+		};
+	}, [tournaments, enabled]);
 
-        setStandings(rankedStandings);
-        setChampions(nextChampions);
-        setPlayerCount(standingsMap.size);
-        setIsLoading(false);
-      } catch (err) {
-        if (cancelled) return;
-        console.log(err);
-        setStandings([]);
-        setChampions({});
-        setPlayerCount(0);
-        setIsLoading(false);
-      }
-    }
-
-    apiCall();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [tournaments]);
-
-  return {standings, champions, isLoading, playerCount};
+	return {standings, champions, isLoading, playerCount};
 };
 
 export default useLeagueStandings;

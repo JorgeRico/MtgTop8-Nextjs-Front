@@ -1,128 +1,69 @@
-# AGENTS.md — MtgTop8-Nextjs-Front
+<!-- BEGIN:nextjs-agent-rules -->
 
-## Repository purpose
-Next.js 16 + React 19 frontend for the MTG Stats website (Magic: The Gathering tournament/league stats). Internationalized (en/es/cat) via next-intl, deployed on Vercel. Consumes the MtgTop8Api FastAPI backend.
+## This is NOT the Next.js you know
 
-## Tech stack
-- Framework: Next.js 16 (App Router), React 19
-- Language: TypeScript (strict mode, `noImplicitAny: false`, `strictNullChecks: true`)
-- i18n: next-intl (locales: en, es, cat; messages in `messages/*.json`)
-- HTTP client: axios
-- Email: emailjs (@emailjs/browser)
-- PDF generation: pdf-lib + downloadjs
-- Styling: Tailwind CSS 4
-- Styling: CSS modules + `globals.css` utility classes
-- Package manager: pnpm
-- Lint/format: ESLint (eslint-config-next/typescript) + Prettier
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-## Project layout (front/)
-```
-front/
-├── src/
-│   ├── app/                   # App Router pages, layouts, route handlers, metadata
-│   │   ├── _home/             # Home sections (events, stats)
-│   │   ├── _not-found/        # Localized not-found implementation
-│   │   ├── _stats/            # Shared stats page sections
-│   │   ├── api/               # Route handlers (e.g. OG image)
-│   │   ├── styles/            # Shared CSS for home sections
-│   │   ├── globals.css        # Global CSS + Tailwind v4 @theme tokens
-│   │   └── layout.tsx         # Root layout
-│   ├── components/            # Shared UI components
-│   │   ├── Decklist/Detail/   # Standalone decklist detail component
-│   │   ├── Tournament/Detail/ # Standalone tournament detail component
-│   │   ├── List/              # League/deck/player/stats/tournament lists
-│   │   ├── Spinner/           # Shared minimum-duration loading spinner
-│   │   └── Header, Footer, Forms, League, Social, etc.
-│   ├── hooks/                 # Custom React hooks (useApi, useCommon, useLeagueStandings)
-│   ├── i18n/                  # next-intl locale config
-│   ├── types/                 # Schemas (database/website), server constants, social data
-│   └── fakeData/              # Blur/placeholder data for loading states
-├── messages/                  # i18n messages (en.json, es.json, cat.json)
-├── public/
-│   ├── fonts/                 # Self-hosted Inter/Plus Jakarta Sans + OFL licenses
-│   ├── images/                # Static image assets
-│   ├── pdf/                   # PDF templates/assets
-│   └── og-image.jpg
-├── AGENTS.md
-├── eslint.config.mjs
-├── next.config.ts
-├── package.json / pnpm-lock.yaml
-├── postcss.config.js
-├── tailwind.config.js         # Present for legacy tooling; v4 tokens live in globals.css
-├── tsconfig.json
-└── vite.config.ts
-```
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-## Coding rules & conventions
+<!-- END:nextjs-agent-rules -->
 
-### 1. TypeScript
-- `strict: true`, `strictNullChecks: true` in `tsconfig.json`.
-- Path alias `@/*` maps to `./src/*`.
-- Import types from `src/types/schemas/database/*` and `src/types/schemas/website/*`.
-- Declare interfaces for component props (`React.FC<PropsType>`).
-- Run `npx tsc --noEmit` before pushing; type errors must be zero.
+<!-- BEGIN:nextjs-agent-upgrade -->
 
-### 2. Data fetching
-- Detail pages (`leagues/[id]`, `tournaments/[id]`) fetch **server-side** in `page.tsx` and pass data as props to the client component. This avoids the double-fetch pattern (server metadata fetch + client `useEffect` refetch).
-- Client components accept `initial*` props and use them as initial `useState`; refetch only on client-side navigation (`useParams` changes).
-- List pages use `getAxiosEndpoint` (axios) from `src/hooks/useApi.tsx`; `generateMetadata` uses native `fetch` for SEO.
-- Pagination: `addUrlPaginationParams(endpoint, numItems, currentPage)`; ID interpolation: `replaceUrlIdParam(endpoint, value)`.
+## Next.js upgrade reminders
 
-### 3. React keys (critical)
-- **Never** use `Math.random()` or `uuidv4()` as React `key`.
-- Use stable, deterministic values: `item.id`, `index`, or a static string (e.g. `"prev-button"`, `"blured-league-list"`).
-- `uuid` import exists only for potential future use; do not import it for keys.
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
-### 4. Components
-- Client components that need browser APIs: add `'use client'` at the top.
-- Server components for pages that fetch data (SEO-friendly).
-- Loading/blur state: components receive `isBlured` boolean and apply `blink blured` CSS classes; fake data from `src/fakeData/` shown while loading.
-- Use `next/link` for internal navigation, `next/image` for images (with `priority` for above-fold).
+<!-- END:nextjs-agent-upgrade -->
 
-### 5. Styling
-- Base styles in `src/app/globals.css` (CSS custom properties for colors).
-- Modern flexbox utilities available: `.flex`, `.flex-col`, `.items-center`, `.justify-between`, `.gap-5/10/15/20`, `.w-full`, `.h-full`.
-- Legacy float utilities (`.left`, `.right`) still exist; prefer flexbox for new layouts.
-- Component-scoped styles use CSS modules (`*.module.css`).
-- Container: max-width, responsive padding, centered.
+## Verify before handing off
 
-### 6. Internationalization
-- Locales: `en`, `es`, `cat` (defined in `src/types/server/languages.tsx`).
-- Messages: `messages/{locale}.json`; namespaces: `home`, `decklist`, `contact`, `not-found`, `seo-tags`, `stats`, `league`, `tournaments`, `errors`, `language`, `alt-tags`, `header`.
-- Use `useTranslations('namespace')` in client components; `getTranslations({ locale, namespace })` in server components.
-- `src/i18n/request.ts` resolves locale from cookie `locale` or `params.locale`, default `en`.
+Run these after any source change:
 
-### 7. Forms
-- Contact form: emailjs with env vars `NEXT_PUBLIC_MAIL_SERVICE_ID`, `NEXT_PUBLIC_MAIL_TEMPLATE`, `NEXT_PUBLIC_MAIL_PUBLIC_ID`. Public key is exposed to the browser — treat as non-secret.
-- Decklist form: generates a PDF via pdf-lib from a template at `NEXT_PUBLIC_DECKLIST_PDF_URL` (default `/pdf/decklist.pdf`). Validate card input with regex `/^(\d+)\s+(.+)$/`; sideboard max 15 cards.
+- `pnpm test` — Vitest suite (`vitest run`); ~1s, needs no API or `.env`.
+- `npx tsc --noEmit --pretty false` — there is no `typecheck` script; this is the real typecheck.
+- `pnpm build` — Next.js 16 + Turbopack; also runs TypeScript checking.
 
-### 8. SEO / metadata
-- Every page exports `generateMetadata` using `getTranslations` and `seo_tags()` helper.
-- `baseUrl` from `src/types/server/baseUrl.tsx` (`NEXT_PUBLIC_BASE_WEBSITE_URL` env, default `https://mtg-stats.vercel.app`).
-- `sitemap.ts` and `robots.ts` fetch from the API at build time — ensure API is reachable during builds.
-- OG image generated at `api/og/route.tsx` via `next/og` (`ImageResponse`).
+`pnpm lint` is unusable: `eslint src` crashes immediately on ESLint 10.17.0 + `@typescript-eslint` 8.56.1 with TypeScript 7 (`TypeError: Cannot read properties of undefined (reading 'Cjs')`), and `prettier src --check` fails on ~162 pre-existing files. Do not reformat the repo or upgrade dependencies to "fix" this.
 
-### 9. Environment
-Required env vars (`.env_example` template):
-- `NEXT_PUBLIC_API_URL` (backend base URL)
-- `NEXT_PUBLIC_BASE_WEBSITE_URL`
-- `NEXT_PUBLIC_MAIL_SERVICE_ID`, `NEXT_PUBLIC_MAIL_TEMPLATE`, `NEXT_PUBLIC_MAIL_PUBLIC_ID`
-- `NEXT_PUBLIC_DECKLIST_PDF_URL` (optional)
-`.env` is gitignored — never commit secrets.
+## Local setup and services
 
-### 10. Scripts
-- `pnpm dev` — dev server (`next dev`)
-- `pnpm build` — production build (`next build`)
-- `pnpm start` — production server (`next start`)
-- `pnpm lint` — ESLint + Prettier check (`eslint src && prettier src --check`)
-- `pnpm test` — stub (`echo 'No tests yet'`); add tests when modifying behavior.
+- `pnpm dev` serves http://localhost:3000 and needs `.env` copied from `.env_example`.
+- Local data requires the API at `NEXT_PUBLIC_API_URL` (default `http://localhost:8000/`); every endpoint is assembled in `src/endpoints/index.tsx`, so without it pages render but requests fail.
+- Turbopack dev can serve stale compiled chunks after edits: if browser JS doesn't contain new source code, restart `pnpm dev` before debugging the source. A second dev server for this same directory exits instead of staying on port 3001.
+- `next.config.ts` wraps the config in `createNextIntlPlugin()` with `turbopack.root = process.cwd()` and `devIndicators: false`. `postcss.config.js` is active (`@tailwindcss/postcss`).
 
-### 11. Deployment
-- Vercel; `next.config.ts` wraps config with `createNextIntlPlugin()`.
-- `devIndicators: false` to disable Next.js dev overlays.
+## Architecture and file layout
 
-## Pull request rules
-- Create a new branch per improvement/fix.
-- Open a PR against `main`; do not merge — wait for review.
-- Keep PRs small and single-purpose.
-- Ensure `tsc --noEmit` and `pnpm lint` pass before requesting review.
+- Path alias `@/*` maps to `src/*` (`tsconfig.json`); `strict` and `strictNullChecks` are on, `noImplicitAny` is off.
+- `src/app/` holds App Router pages, layout, metadata helpers, `manifest.ts`, `robots.ts`, `sitemap.ts`, and `api/og/route.tsx`. All files here are server components — no `'use client'` in `src/app/`.
+- `src/app/layout.tsx` wraps the tree in `NextIntlClientProvider` and renders `Header`, `<main>`, and `Footer`. Pages call `generateMetadata` through `getPageMetadata` or `getEntityMetadata` from `src/components/Seo`.
+- `src/app/leagues/[id]/page.tsx` and `src/app/tournaments/[id]/page.tsx` wrap their initial fetches in React `cache` so `generateMetadata` and the page share one request, then pass the data to client components under `src/components/Pages/`.
+- `src/components/Pages/<Page>/` holds `'use client'` page views and their subcomponents (Home, League, Tournament, Stats, Contact, Decklist). Shared UI lives in `src/components/Layout/`, form fields in `src/components/Forms/`, SVG icons in `src/components/Icons/` (typed by `src/components/Icons/types.ts`), and SEO helpers in `src/components/Seo/`.
+- `src/hooks/` holds client hooks. `src/hooks/useApi.tsx` exports `getAxiosEndpoint`, `getCachedAxiosEndpoint` (in-memory promise cache keyed by URL, evicted on failure), `replaceUrlIdParam`, and `addUrlPaginationParams`.
+- `src/endpoints/index.tsx` is the single source of API and HTTP route URLs: use `endpoints.*` with `replaceUrlIdParam(endpoint, id)` for `{id}` placeholders and `addUrlPaginationParams` for `limit`/`page`.
+- `src/types/schemas/` defines API/data types; `src/interfaces/` (and `src/interfaces/utils/`) defines component prop types; `src/fakeData/` provides placeholder items for loading skeletons.
+- Stale/unreferenced files: `tailwind.config.js`, `vite.config.ts`, `src/app/styles/fonts.css`, and `src/app/styles/components.css`. Vitest uses `vitest.config.mts`, not `vite.config.ts`.
+
+## Routing and internationalization
+
+- No `[locale]` route segment: locale comes from the `locale` cookie (`src/i18n/request.ts`, default `en`, set by a server action in `src/components/Language/Language.tsx` and refreshed via `router.refresh()`). URLs are `/leagues/25`, `/tournaments/101`, `/contact`, `/decklist` — never `/en/leagues/25`.
+- Legacy `params` types in `src/app` still declare `locale`; do not add a `[locale]` segment to match them.
+- Locale codes are `en`, `es`, `cat` (`src/types/constants/server/languages.tsx`). Add every new UI string to all three catalogs: `messages/en.json`, `messages/es.json`, `messages/cat.json`.
+- Use `useTranslations(namespace)` in client components and `getTranslations` in server components and `generateMetadata`.
+
+## Styling and design tokens
+
+- Tailwind 4 is CSS-first: theme tokens, colors, typography, custom variants, and `@utility` helpers live in `src/app/globals.css` (`@theme`, `:root`, `@theme inline`), with `animations.css` imported there and `social.css` imported by Social components. `tailwind.config.js` is stale/unreferenced (no `@config`) — don't add colors there.
+- Spacing tokens in `@theme inline` are deliberately namespaced (`--spacing-space-*`, `--spacing-margin-*`, `--spacing-gutter-*`) so bare `--spacing-<name>` entries don't collide with Tailwind's sizing namespace and hijack `max-w-*` utilities. Follow that naming when adding spacing tokens.
+- Initial-load skeletons use the global `blink blured` classes from `src/app/styles/animations.css` with `aria-busy="true"`; reuse them instead of adding another spinner style.
+- Prettier options in `package.json` are `singleQuote: true`, `bracketSpacing: false`, `trailingComma: "none"`; follow them in new code without reformatting existing files. `eslint.config.mjs` enables `unused-imports/no-unused-imports` (error) and `unused-imports/no-unused-vars` (warn, `_`-prefixed names ignored).
+
+## Testing
+
+- Stack: Vitest 5 + Testing Library (`@testing-library/react`, `@testing-library/jest-dom`) in jsdom. Scripts: `pnpm test` (`vitest run`), `pnpm test:watch` (`vitest`), or `pnpm test <path>` for one file.
+- Config: `vitest.config.mts` (React plugin, `resolve.tsconfigPaths`, `setupFiles: ['./vitest.setup.ts']`, `css: false`).
+- Tests live in `__tests__/`, with page tests in `__tests__/pages/*.test.tsx`, fixtures in `__tests__/fixtures.ts`, and shared mocks in `__tests__/mocks/`.
+- Render components with `renderWithIntl` from `__tests__/test-utils.tsx` (`NextIntlClientProvider` with `messages/en.json`, locale `en`, timeZone `UTC`) and assert real translated strings.
+- `next/navigation` is mocked globally in `__tests__/mocks/next-navigation.ts`, imported by `vitest.setup.ts`. Use `navigationMocks` (push, replace, params, pathname) instead of adding a local `vi.mock('next/navigation')`; setup resets it after each test.
+- Mock API calls via `vi.mock('@/hooks/useApi', async (importOriginal) => ...)` using `vi.hoisted` for shared mock functions; never hit the live backend. `vitest.setup.ts` also sets a `NEXT_PUBLIC_API_URL` fallback, registers jest-dom matchers, cleans up after each test, restores mocks, and stubs `Element.prototype.scrollIntoView` (missing in jsdom).

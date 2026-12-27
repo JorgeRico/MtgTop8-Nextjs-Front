@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import "./modules.css";
 
 const Logo = () => {
     const t = useTranslations('alt-tags');
@@ -10,11 +9,11 @@ const Logo = () => {
     return (
         <Link href="/" aria-label="MTG Legacy Stats home" className="group flex min-w-0 items-center gap-4 rounded-md pr-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400">
             <span className="flex shrink-0 items-center gap-1 rounded bg-surface-card p-1.5">
-                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-1" />
-                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-2" />
-                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-3" />
-                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-4" />
-                <span className="size-2.5 rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 bg-gradient-5" />
+                <span className="size-2.5 rounded-full bg-slate-50 shadow-cyan-glow-dot transition-transform duration-200 group-hover:-translate-y-0.5" />
+                <span className="size-2.5 rounded-full bg-cyan-500 shadow-cyan-glow-dot transition-transform duration-200 group-hover:-translate-y-0.5" />
+                <span className="size-2.5 rounded-full bg-slate-400 shadow-slate-glow-dot transition-transform duration-200 group-hover:-translate-y-0.5" />
+                <span className="size-2.5 rounded-full bg-red-500 shadow-red-glow-dot transition-transform duration-200 group-hover:-translate-y-0.5" />
+                <span className="size-2.5 rounded-full bg-emerald-500 shadow-emerald-glow-dot transition-transform duration-200 group-hover:-translate-y-0.5" />
             </span>
 
             <span className="min-w-0">

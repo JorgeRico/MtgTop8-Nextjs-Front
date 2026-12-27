@@ -1,11 +1,10 @@
 import { NextIntlClientProvider } from 'next-intl';
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/Layout/Header";
+import Footer from "@/components/Layout/Footer";
 import "./globals.css";
-import "./styles/styles.css";
 import { getLocale } from 'next-intl/server';
 import type { Viewport, Metadata } from 'next';
-import { baseUrl } from "@/types/server/baseUrl";
+import { baseUrl } from "@/endpoints";
 
 export const viewport: Viewport = {
 	width        : 'device-width',
@@ -35,7 +34,7 @@ export default async function RootLayout({children}: LayoutProps<'/'>) {
                     <Header></Header>
                     <main className="overflowHidden container">
                         <section className="mAuto">
-                            <article className="mt-15 px-5 overflowHidden">
+                            <article className="mt-15 px-0 sm:px-5 overflowHidden">
                                 {children}
                             </article>
                         </section>

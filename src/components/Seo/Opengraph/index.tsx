@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { baseUrl } from "@/types/server/baseUrl";
+import { baseUrl } from "@/endpoints";
 
 export function defaultOpenGraph( title: string, description: string, url: string ): NonNullable<Metadata['openGraph']> {
     return {

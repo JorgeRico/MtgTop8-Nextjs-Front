@@ -1,6 +1,6 @@
 import type {IconProps} from '@/components/Icons/types';
 
-const CalendarMonthIcon = ({className = 'size-[18px] shrink-0'}: IconProps) => (
+const CalendarMonthIcon = ({className = 'icon-18 shrink-0'}: IconProps) => (
   <svg
     aria-hidden="true"
     className={className}

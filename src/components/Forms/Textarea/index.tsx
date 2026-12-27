@@ -1,19 +1,65 @@
-import { TextareaFormType } from "@/types/schemas/website/forms";
+import { fieldClasses } from '@/components/Forms/styles';
+import { TextAreaFieldProps } from '@/interfaces/utils/forms'; 
 
-const TextareaForm = ({ name, placeholder, label, value, handleChange }: TextareaFormType) => {
-    return (
-        <label className="left w90 mb15">
-            <span className="left w100 mb20">{label}</span>
-            <textarea
-                className   = "left mb20"
-                name        = {name}
-                placeholder = {placeholder}
-                value       = {value}
-                onChange    = {handleChange}
-                required
-            />
+function TextAreaField({
+  label,
+  required,
+  error,
+  containerClassName = fieldClasses.container,
+  labelClassName = fieldClasses.label,
+  textareaClassName = fieldClasses.control,
+  wrapperClassName,
+  className,
+  id,
+  name,
+  rows = 5,
+  ...props
+}: TextAreaFieldProps) {
+  const describedBy =
+    error && name ? `${name}-error` : props['aria-describedby'];
+  const textarea = (
+    <textarea
+      {...props}
+      aria-describedby={describedBy}
+      className={`${textareaClassName}${className ? ` ${className}` : ''}`}
+      id={id}
+      name={name}
+      required={required}
+      rows={rows}
+    />
+  );
+
+  return (
+    <div className={containerClassName}>
+      {label !== undefined && (
+        <label className={`mb-2.5 ${labelClassName}`} htmlFor={id}>
+          {label} {required && <span className={fieldClasses.required}>*</span>}
         </label>
-    );
+      )}
+
+      {wrapperClassName ? (
+        <div className={wrapperClassName}>{textarea}</div>
+      ) : (
+        textarea
+      )}
+
+      {error && (
+        <span
+          className={fieldClasses.error}
+          id={name ? `${name}-error` : undefined}
+        >
+          <span
+            className={`material-symbols-outlined ${fieldClasses.errorIcon}`}
+          >
+            error
+          </span>
+          {error}
+        </span>
+      )}
+    </div>
+  );
 }
 
-export default TextareaForm;
+TextAreaField.displayName = 'TextAreaField';
+
+export default TextAreaField;

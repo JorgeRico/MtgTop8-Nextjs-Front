@@ -1,6 +1,32 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import './styles/animations.css';
+
+@custom-variant max-1120 (@media (max-width: 1120px));
+@custom-variant max-1050 (@media (max-width: 1050px));
+@custom-variant max-700 (@media (max-width: 700px));
+@custom-variant max-420 (@media (max-width: 420px));
 
 @theme {
+  --font-inter-regular: 'Inter:Regular', Inter, sans-serif;
+  --font-inter-bold: 'Inter:Bold', sans-serif;
+  --font-inter-semibold: 'Inter:Semi Bold', sans-serif;
+  --font-jakarta-bold: 'Plus Jakarta Sans:Bold', sans-serif;
+  --font-jakarta-semibold: 'Plus Jakarta Sans:SemiBold', sans-serif;
+  --font-material-symbols: 'Material Symbols Outlined';
+
+  --tracking-tight-02: -0.2px;
+  --tracking-tight-07: -0.7px;
+  --tracking-tight-08: -0.8px;
+
+  --outline-offset-3: 3px;
+
+  --grid-template-columns-5-max: repeat(5, max-content);
+  --grid-template-columns-320-1fr: minmax(0, 320px) minmax(0, 1fr);
+
+  --max-h-75vh: 75vh;
+
+  --transition-property-stats-card: transform, border-color, background-color;
+
   --text-size-10: 10px;
   --text-size-11: 11px;
   --text-size-13: 13px;
@@ -12,6 +38,7 @@
   --text-size-24: 24px;
   --text-size-26: 26px;
   --text-size-28: 28px;
+  --text-size-32: 32px;
   --text-size-320: 320px;
 
   --color-slate-400: #94a3b8;
@@ -20,15 +47,32 @@
   --color-slate-200: #e0e2ea;
   --color-slate-400-80: rgb(148 163 184 / 80%);
   --color-peach: #ffb690;
+  --color-peach-35: rgb(255 182 144 / 35%);
+  --color-cyan-500: #06b6d4;
+  --color-red-500: #ef4444;
   --color-emerald-500: #10b981;
   --color-slate-950: #0f172a;
   --color-emerald-950: #052e16;
   --color-surface-hover: #263240;
+  --color-surface-card-hover: #161e27;
   --color-brick: #b94406;
   --color-primary-hover: #ea680b;
   --color-emerald-500-20: rgb(16 185 129 / 20%);
+  --color-goldenrod: goldenrod;
+  --color-darkgray: darkgray;
+  --color-home-action: #ea580c;
+  --color-home-action-hover: #c2410c;
+  --color-social-card-hover: #252a30;
 
+  --brightness-112: 1.12;
+
+  --max-width-broadcast-copy: 36rem;
+  --spacing-card-image: 260px;
+  --aspect-card: 5 / 7;
+
+  --basis-broadcast: 420px;
   --spacing-flag: 13.333px;
+  --spacing-22: 22px;
   --spacing-chevron: 4.317px;
   --spacing-chevron-width: 7px;
   --spacing-pip: 18px;
@@ -39,13 +83,19 @@
   --spacing-social-27-5: 27.5px;
   --spacing-social-21-5: 21.5px;
   --spacing-social-23: 23px;
+  --spacing-league-card: 101px;
   --spacing-233: 233px;
   --spacing-870: 870px;
   --spacing-90vh: 90vh;
   --spacing-65vh: 65vh;
+  --spacing-social-card-top: 19px;
   --inset-dropdown: calc(100% + 8px);
 
   --leading-14: 14px;
+  --leading-15: 15px;
+  --duration-160: 160ms;
+  --ease-contact: ease;
+  --tracking-0-02: 0.02em;
   --tracking-0-14: 0.14px;
   --tracking-0-24: 0.24px;
   --tracking-0-55: 0.55px;
@@ -59,71 +109,235 @@
   --shadow-orange-glow-xl: 0 0 32px rgb(249 115 22 / 60%);
   --shadow-emerald-glow: 0 0 12px rgb(16 185 129 / 30%);
   --shadow-red-glow: 0 0 8px rgb(239 68 68 / 60%);
+  --shadow-cyan-glow-dot: 0 0 8px rgb(6 182 212 / 80%);
+  --shadow-red-glow-dot: 0 0 8px rgb(239 68 68 / 80%);
+  --shadow-emerald-glow-dot: 0 0 8px rgb(16 185 129 / 80%);
+  --shadow-slate-glow-dot: 0 0 8px rgb(148 163 184 / 80%);
   --shadow-hairline: 0 1px 1px rgb(0 0 0 / 5%);
-  --shadow-card-soft: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
-}
+  --shadow-card-soft:
+    0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --shadow-black-5: rgb(0 0 0 / 5%);
+  --shadow-black-10: rgb(0 0 0 / 10%);
+  --shadow-black-22: rgb(0 0 0 / 22%);
+  --shadow-social-hover: 0 8px 18px rgb(0 0 0 / 22%);
+  --shadow-live-pulse: 0 0 0 0 rgb(239 68 68 / 35%);
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    color: var(--text-primary);
-    margin: 0;
-    padding: 0;
-    font-size: 16px;
-    height: 100vh;
+  --animate-current-status-blink: current-status-blink 1.5s ease-in-out infinite;
+  --animate-circuit-live-blink: circuit-live-blink 1.5s ease-in-out infinite;
+  --animate-live-dot:
+    live-pulse 2.4s ease-out infinite,
+    broadcast-live-blink 1.5s ease-in-out infinite;
 }
 
 :root {
-    --background-even: #112230;
-    --background-red: rgba(169, 54, 10, 1);
-    --background-modal-block: rgba(0,0,0,0.4);
-    --background-modal-content: rgb(3 20 32 / 90%);
-    --text-primary: white;
-    --color-gray: gray;
-    --border-modal: rgb(3 20 32);
-    --surface: #101419;
-    --surface-container-lowest: #0a0e13;
-    --arcane-gold: #EAB308;
-    --surface-container-high: #262a30;
-    --tertiary: #d0bcff;
-    --mana-green: #10B981;
-    --mana-red: #EF4444;
-    --cyan-glow: rgba(6, 182, 212, 0.15);
-    --surface-card: #121820;
-    --outline-variant: #584237;
-    --ember-glow: rgba(249, 115, 22, 0.15);
-    --on-primary-container: #582200;
-    --error-container: #93000a;
-    --on-surface: #e0e2ea;
-    --surface-dim: #101419;
-    --surface-elevated: #1A222D;
-    --mana-white: #F8FAFC;
-    --background: #101419;
-    --on-surface-variant: #e0c0b1;
-    --error: #ffb4ab;
-    --primary: #ffb690;
-    --tertiary-container: #a985ff;
-    --surface-container-low: #181c21;
-    --on-primary: #552100;
-    --border-subtle: #2A3649;
-    --surface-container-highest: #31353b;
-    --primary-container: #f97316;
-    --secondary-container: #03b5d3;
-    --surface-bright: #36393f;
-    --outline: #a78b7d;
-    --surface-base: #0B0F14;
-    --secondary: #4cd7f6;
-    --mana-black: #94A3B8;
-    --surface-container: #1c2025;
-    --mana-blue: #06B6D4;
-    --surface-variant: #31353b;
-    --primary-fixed: #ffdbca;
-    --on-background: #e0e2ea;
-    --color-cyan: cyan;
+  --font-system:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+  --background-even: #112230;
+  --background-red: rgba(169, 54, 10, 1);
+  --background-modal-block: rgba(0, 0, 0, 0.4);
+  --background-modal-content: rgb(3 20 32 / 90%);
+  --text-primary: #ffffff;
+  --color-gray: #808080;
+  --border-modal: rgb(3 20 32);
+  --surface-app: #090d12;
+  --selection-text: #ffffff;
+  --pulse-red-start: rgb(239 68 68 / 35%);
+  --pulse-red-end: rgb(239 68 68 / 0%);
+  --color-transparent: transparent;
+  --surface: #101419;
+  --surface-container-lowest: #0a0e13;
+  --arcane-gold: #eab308;
+  --gold: #ffd200;
+  --surface-container-high: #262a30;
+  --tertiary: #d0bcff;
+  --mana-green: #10b981;
+  --mana-green-glow: #0dca20;
+  --mana-red: #ef4444;
+  --cyan-glow: rgba(6, 182, 212, 0.15);
+  --surface-card: #121820;
+  --outline-variant: #584237;
+  --ember-glow: rgba(249, 115, 22, 0.15);
+  --on-primary-container: #582200;
+  --error-container: #93000a;
+  --on-surface: #e0e2ea;
+  --surface-dim: #101419;
+  --surface-elevated: #1a222d;
+  --mana-white: #f8fafc;
+  --background: #101419;
+  --on-surface-variant: #e0c0b1;
+  --error: #ffb4ab;
+  --primary: #ffb690;
+  --tertiary-container: #a985ff;
+  --surface-container-low: #181c21;
+  --on-primary: #552100;
+  --border-subtle: #2a3649;
+  --surface-container-highest: #31353b;
+  --primary-container: #e90982;
+  --secondary-container: #03b5d3;
+  --surface-bright: #36393f;
+  --outline: #a78b7d;
+  --surface-base: #0b0f14;
+  --secondary: #4cd7f6;
+  --mana-black: #94a3b8;
+  --surface-container: #1c2025;
+  --mana-blue: #06b6d4;
+  --surface-variant: #31353b;
+  --primary-fixed: #ffdbca;
+  --on-background: #e0e2ea;
+  --color-cyan: cyan;
 }
 
-.width-1280 { 
+@theme inline {
+  /* ── Colors (Obsidian Arcana / Stitch) ────────────────────────────── */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-base: var(--surface-base);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-variant: var(--surface-variant);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-border-subtle: var(--border-subtle);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+
+  --color-mana-white: var(--mana-white);
+  --color-mana-black: var(--mana-black);
+  --color-mana-blue: var(--mana-blue);
+  --color-mana-red: var(--mana-red);
+  --color-mana-green: var(--mana-green);
+  --color-mana-green-glow: var(--mana-green-glow);
+
+  --color-arcane-gold: var(--arcane-gold);
+  --color-gold: var(--gold);
+  --color-cyan-glow: var(--cyan-glow);
+  --color-ember-glow: var(--ember-glow);
+
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-background: var(--on-background);
+
+  /* ── Font families ────────────────────────────────────────────────── */
+  --font-headline: 'Plus Jakarta Sans', sans-serif;
+  --font-headline-sm: 'Plus Jakarta Sans', sans-serif;
+  --font-headline-md: 'Plus Jakarta Sans', sans-serif;
+  --font-headline-lg: 'Plus Jakarta Sans', sans-serif;
+  --font-headline-lg-mobile: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-display-hero: 'Plus Jakarta Sans', sans-serif;
+  --font-display-hero-mobile: 'Plus Jakarta Sans', sans-serif;
+
+
+  /* ── Radius ───────────────────────────────────────────────────────── */
+  --radius-default: 0.25rem;
+  --radius-20: 20px;
+
+  /* ── Spacing.
+           Namespaced under "space-"/"margin-"/"gutter-" on purpose: a bare
+           --spacing-<name> entry collides with the sizing/container namespace
+           and hijacks the max-w-<name> utilities (max-w-xl fell back to 2.5rem). */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-space-2xl: 4rem;
+  --spacing-margin: 1rem;
+  --spacing-margin-tablet: 2rem;
+  --spacing-margin-desktop: 3rem;
+  --spacing-gutter: 1.25rem;
+  --spacing-gutter-desktop: 1.5rem;
+
+  /* ── Typography ───────────────────────────────────────────────────── */
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 600;
+
+  --text-display-hero: 48px;
+  --text-display-hero--line-height: 56px;
+  --text-display-hero--letter-spacing: -0.02em;
+  --text-display-hero--font-weight: 800;
+
+  --text-display-hero-mobile: 32px;
+  --text-display-hero-mobile--line-height: 40px;
+  --text-display-hero-mobile--letter-spacing: -0.01em;
+  --text-display-hero-mobile--font-weight: 800;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.05em;
+  --text-label-sm--font-weight: 700;
+
+  --text-stat-mono: 20px;
+  --text-stat-mono--line-height: 24px;
+  --text-stat-mono--letter-spacing: -0.01em;
+  --text-stat-mono--font-weight: 700;
+}
+
+body {
+  font-family: var(--font-system);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  height: 100vh;
+}
+
+.width-1280 {
   max-width: 1280px;
 }
 
@@ -131,45 +345,37 @@ body {
   background: var(--surface-card);
 }
 
-.tone-peach {
-  	color: var(--primary);
-}
-
-.tone-cyan {
-  	color: var(--color-cyan);
-}
-
 .container {
-    width: 1260px;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0 20px;
+  width: 1260px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 @media (max-width: 1260px) {
-    .container {
-        width: 100%;
-        padding: 0 16px;
-    }
+  .container {
+    width: 100%;
+    padding: 0 16px;
+  }
 }
 
 @layer base {
   :root {
-    color: #f8fafc;
-    background: #090d12;
-    font-family: "Inter:Regular", Inter, sans-serif;
+    color: var(--mana-white);
+    background: var(--surface-app);
+    font-family: var(--font-inter-regular);
     font-synthesis: none;
   }
 
   body {
     min-width: 320px;
     min-height: 100dvh;
-    background: #090d12;
+    background: var(--surface-app);
   }
 
   button,
   a {
-    -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: var(--color-transparent);
   }
 
   button {
@@ -177,421 +383,9 @@ body {
   }
 }
 
-@font-face {
-  font-family: "Inter:Bold";
-  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "Inter:Regular";
-  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans:Bold";
-  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans:SemiBold";
-  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-}
-
-@font-face {
-  font-family: "Inter:Semi Bold";
-  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-}
-
-@layer components {
-  
-}
-
-@keyframes live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(239 68 68 / 35%);
-  }
-  60%,
-  100% {
-    box-shadow: 0 0 0 6px rgb(239 68 68 / 0%);
-  }
-}
-
-.archive-page {
-	/* min-height: 100dvh; */
-	/* background: #0a0e13; */
-	padding: 2px 2px 0;
-}
-
-.past-leagues {
-	display: flex;
-	width: 100%;
-	flex-direction: column;
-	gap: 24px;
-}
-
-.section-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.section-heading {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.heading-icon {
-	display: flex;
-	width: 32px;
-	height: 32px;
-	flex: 0 0 auto;
-	align-items: center;
-	justify-content: center;
-	border-radius: 8px;
-	box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
-}
-
-.heading-icon img {
-  	display: block;
-}
-
-.section-heading h2 {
-	font-family: "Plus Jakarta Sans:SemiBold", sans-serif;
-	font-size: 18px;
-	font-weight: 600;
-	line-height: 24px;
-}
-
-.section-heading p {
-	color: #94a3b8;
-	font-family: "Inter:Regular", sans-serif;
-	font-size: 12px;
-	font-weight: 400;
-	line-height: 16px;
-}
-
-.season-picker {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-}
-
-.season-picker span,
-.season-picker button {
-	color: #94a3b8;
-	font-family: "Inter:Bold", sans-serif;
-	font-size: 11px;
-	font-weight: 700;
-	line-height: 14px;
-	letter-spacing: 0.55px;
-	white-space: nowrap;
-}
-
-.season-picker span {
-  	padding-right: 8px;
-}
-
-.season-picker button {
-	border-radius: 4px;
-	padding: 4px 10px;
-	transition:
-		background-color 160ms ease,
-		color 160ms ease;
-}
-
-.season-picker button:hover {
-  	color: #f8fafc;
-}
-
-.season-picker button.active {
-	color: #f8fafc;
-	background: #1a222d;
-}
-
-.league-stack {
-	display: flex;
-	width: 100%;
-	flex-direction: column;
-	gap: 8px;
-}
-
-.league-card {
-	display: flex;
-	width: 100%;
-	min-height: 101px;
-	align-items: center;
-	justify-content: space-between;
-	border-radius: 12px;
-	padding: 10px 20px;
-	box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
-}
-
-.league-summary {
-	display: flex;
-	min-width: 0;
-	align-items: center;
-	gap: 16px;
-}
-
-.medal-icon {
-	display: flex;
-	width: 48px;
-	height: 48px;
-	flex: 0 0 auto;
-	align-items: center;
-	justify-content: center;
-	border-radius: 8px;
-	background: var(--surface-container);
-}
-
-.medal-icon img,
-.card-actions img {
-	display: block;
-	flex: 0 0 auto;
-}
-
-.league-copy {
-  	min-width: 0;
-}
-
-.winner-row {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	color: #94a3b8;
-	font-family: "Inter:Bold", sans-serif;
-	font-size: 11px;
-	font-weight: 700;
-	line-height: 14px;
-	letter-spacing: 0.55px;
-	white-space: nowrap;
-}
-
-.winner-row .dot {
-	font-family: "Inter:Regular", sans-serif;
-	font-size: 16px;
-	font-weight: 400;
-	line-height: 24px;
-	letter-spacing: 0;
-}
-
-.winner-row .winner {
-  	color: var(--primary);
-}
-
-.league-copy h2 {
-	padding-top: 2px;
-	color: #f8fafc;
-	font-family: "Plus Jakarta Sans:SemiBold", sans-serif;
-	font-size: 18px;
-	font-weight: 600;
-	line-height: 24px;
-}
-
-.league-meta {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-	padding-top: 4px;
-	color: #94a3b8;
-	font-family: "Inter:Regular", sans-serif;
-	font-size: 12px;
-	font-weight: 400;
-	line-height: 16px;
-	white-space: nowrap;
-}
-
-.league-meta .completed {
-  	color: #10b981;
-}
-
-.card-actions {
-	display: flex;
-	flex: 0 0 auto;
-	align-items: center;
-	gap: 8px;
-}
-
-.card-actions button {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	border-radius: 8px;
-	padding: 8px 14px;
-	color: #f8fafc;
-	font-family: "Inter:Semi Bold", sans-serif;
-	font-size: 12px;
-	font-weight: 600;
-	line-height: 16px;
-	letter-spacing: 0.24px;
-	white-space: nowrap;
-	transition:
-		filter 150ms ease,
-		transform 150ms ease;
-}
-
-.card-actions button:hover {
-	filter: brightness(1.12);
-	transform: translateY(-1px);
-}
-
-.card-actions button:active {
-  	transform: translateY(0);
-}
-
-.secondary-action {
-  	background: var(--surface-container);
-}
-
-.card-actions .primary-action {
-	background: #f97316;
-	padding-inline: 16px;
-	box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
-}
-
-button:focus-visible {
-	outline: 2px solid var(--primary);
-	outline-offset: 2px;
-}
-
-@media (max-width: 760px) {
-	.archive-page {
-		padding: 16px;
-	}
-
-	.section-header {
-		align-items: flex-start;
-		gap: 18px;
-	}
-
-	.season-picker {
-		flex-wrap: wrap;
-		justify-content: flex-end;
-	}
-
-	.season-picker span {
-		width: 100%;
-		padding-right: 0;
-		text-align: right;
-	}
-
-	.league-card {
-		align-items: flex-start;
-		gap: 20px;
-	}
-
-	.winner-row,
-	.league-meta {
-		flex-wrap: wrap;
-		white-space: normal;
-	}
-
-	.card-actions {
-		flex-direction: column;
-		align-items: stretch;
-	}
-}
-
-@media (max-width: 560px) {
-	.section-header,
-	.league-card {
-		flex-direction: column;
-	}
-
-	.section-header {
-		align-items: stretch;
-	}
-
-	.section-heading {
-		align-items: flex-start;
-	}
-
-	.section-heading p {
-		margin-top: 2px;
-	}
-
-	.season-picker {
-		justify-content: flex-start;
-	}
-
-	.season-picker span {
-		width: auto;
-		padding-right: 4px;
-		text-align: left;
-	}
-
-	.league-card {
-		padding: 18px;
-	}
-
-	.league-summary {
-		align-items: flex-start;
-	}
-
-	.medal-icon {
-		width: 42px;
-		height: 42px;
-	}
-
-	.winner-row .dot {
-		display: none;
-	}
-
-	.winner-row .winner {
-		width: 100%;
-	}
-
-	.card-actions {
-		width: 100%;
-		flex-direction: row;
-	}
-
-	.card-actions button {
-		flex: 1;
-		justify-content: center;
-	}
-}
-
-@media (max-width: 390px) {
-	.league-summary {
-		gap: 10px;
-	}
-
-	.league-meta {
-		gap: 6px 12px;
-	}
-
-	.card-actions {
-		flex-direction: column;
-	}
-}
-
-/* fallback */
-@font-face {
-  font-family: 'Material Symbols Outlined';
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v385/kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1USv9ls.woff2) format('woff2');
-}
-
-/* Icon base class lives in @layer base so that Tailwind utilities such as
-   text-[18px] can override the default font-size. Unlayered rules always beat
-   layered ones, which previously pinned every icon to 24px. */
 @layer base {
   .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined';
+    font-family: var(--font-material-symbols);
     font-weight: normal;
     font-style: normal;
     font-size: 24px;
@@ -607,204 +401,60 @@ button:focus-visible {
   }
 }
 
-@theme inline {
-    /* ── Colors (Obsidian Arcana / Stitch) ────────────────────────────── */
-    --color-background: var(--background);
-    --color-surface: var(--surface);
-    --color-surface-base: var(--surface-base);
-    --color-surface-dim: var(--surface-dim);
-    --color-surface-bright: var(--surface-bright);
-    --color-surface-variant: var(--surface-variant);
-    --color-surface-elevated: var(--surface-elevated);
-    --color-surface-container: var(--surface-container);
-    --color-surface-container-low: var(--surface-container-low);
-    --color-surface-container-high: var(--surface-container-high);
-    --color-surface-container-highest: var(--surface-container-highest);
-    --color-surface-container-lowest: var(--surface-container-lowest);
-    --color-border-subtle: var(--border-subtle);
-    --color-outline: var(--outline);
-    --color-outline-variant: var(--outline-variant);
-
-    --color-primary: var(--primary);
-    --color-primary-container: var(--primary-container);
-    --color-primary-fixed: var(--primary-fixed);
-    --color-on-primary: var(--on-primary);
-    --color-on-primary-container: var(--on-primary-container);
-
-    --color-secondary: var(--secondary);
-    --color-secondary-container: var(--secondary-container);
-
-    --color-tertiary: var(--tertiary);
-    --color-tertiary-container: var(--tertiary-container);
-
-    --color-mana-white: var(--mana-white);
-    --color-mana-black: var(--mana-black);
-    --color-mana-blue: var(--mana-blue);
-    --color-mana-red: var(--mana-red);
-    --color-mana-green: var(--mana-green);
-
-    --color-arcane-gold: var(--arcane-gold);
-    --color-cyan-glow: var(--cyan-glow);
-    --color-ember-glow: var(--ember-glow);
-
-    --color-error: var(--error);
-    --color-error-container: var(--error-container);
-
-    --color-on-surface: var(--on-surface);
-    --color-on-surface-variant: var(--on-surface-variant);
-    --color-on-background: var(--on-background);
-
-    /* ── Font families ────────────────────────────────────────────────── */
-    --font-headline: "Plus Jakarta Sans", sans-serif;
-    --font-headline-sm: "Plus Jakarta Sans", sans-serif;
-    --font-headline-md: "Plus Jakarta Sans", sans-serif;
-    --font-headline-lg: "Plus Jakarta Sans", sans-serif;
-    --font-headline-lg-mobile: "Plus Jakarta Sans", sans-serif;
-    --font-display: "Plus Jakarta Sans", sans-serif;
-    --font-display-hero: "Plus Jakarta Sans", sans-serif;
-    --font-display-hero-mobile: "Plus Jakarta Sans", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-body-sm: "Inter", sans-serif;
-    --font-body-md: "Inter", sans-serif;
-    --font-body-lg: "Inter", sans-serif;
-    --font-label: "Inter", sans-serif;
-    --font-label-sm: "Inter", sans-serif;
-    --font-label-md: "Inter", sans-serif;
-    --font-label-lg: "Inter", sans-serif;
-    --font-stat-mono: "Inter", sans-serif;
-
-    /* ── Radius ───────────────────────────────────────────────────────── */
-    --radius-default: 0.25rem;
-
-    /* ── Spacing.
-           Namespaced under "space-"/"margin-"/"gutter-" on purpose: a bare
-           --spacing-<name> entry collides with the sizing/container namespace
-           and hijacks the max-w-<name> utilities (max-w-xl fell back to 2.5rem). */
-    --spacing-space-xs: 0.25rem;
-    --spacing-space-sm: 0.5rem;
-    --spacing-space-md: 1rem;
-    --spacing-space-lg: 1.5rem;
-    --spacing-space-xl: 2.5rem;
-    --spacing-space-2xl: 4rem;
-    --spacing-margin: 1rem;
-    --spacing-margin-tablet: 2rem;
-    --spacing-margin-desktop: 3rem;
-    --spacing-gutter: 1.25rem;
-    --spacing-gutter-desktop: 1.5rem;
-
-    /* ── Typography ───────────────────────────────────────────────────── */
-    --text-headline-md: 22px;
-    --text-headline-md--line-height: 28px;
-    --text-headline-md--font-weight: 600;
-
-    --text-display-hero: 48px;
-    --text-display-hero--line-height: 56px;
-    --text-display-hero--letter-spacing: -0.02em;
-    --text-display-hero--font-weight: 800;
-
-    --text-display-hero-mobile: 32px;
-    --text-display-hero-mobile--line-height: 40px;
-    --text-display-hero-mobile--letter-spacing: -0.01em;
-    --text-display-hero-mobile--font-weight: 800;
-
-    --text-headline-lg: 32px;
-    --text-headline-lg--line-height: 40px;
-    --text-headline-lg--letter-spacing: -0.02em;
-    --text-headline-lg--font-weight: 700;
-
-    --text-headline-lg-mobile: 24px;
-    --text-headline-lg-mobile--line-height: 32px;
-    --text-headline-lg-mobile--letter-spacing: -0.01em;
-    --text-headline-lg-mobile--font-weight: 700;
-
-    --text-headline-sm: 18px;
-    --text-headline-sm--line-height: 24px;
-    --text-headline-sm--font-weight: 600;
-
-    --text-body-lg: 16px;
-    --text-body-lg--line-height: 24px;
-    --text-body-lg--font-weight: 400;
-
-    --text-body-md: 14px;
-    --text-body-md--line-height: 20px;
-    --text-body-md--font-weight: 400;
-
-    --text-body-sm: 12px;
-    --text-body-sm--line-height: 16px;
-    --text-body-sm--font-weight: 400;
-
-    --text-label-lg: 14px;
-    --text-label-lg--line-height: 20px;
-    --text-label-lg--letter-spacing: 0.01em;
-    --text-label-lg--font-weight: 600;
-
-    --text-label-sm: 11px;
-    --text-label-sm--line-height: 14px;
-    --text-label-sm--letter-spacing: 0.05em;
-    --text-label-sm--font-weight: 700;
-
-    --text-stat-mono: 20px;
-    --text-stat-mono--line-height: 24px;
-    --text-stat-mono--letter-spacing: -0.01em;
-    --text-stat-mono--font-weight: 700;
-}
-
 button.form-padding {
   padding: 5px 0px;
 }
 
-@layer components {
-  .league-detail {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    max-width: 1280px;
-    min-height: calc(100dvh - 5rem);
-    margin-inline: auto;
-    color: var(--on-surface);
-    background: var(--surface-base);
-    font-family: "Inter:Regular", Inter, sans-serif;
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  .league-detail::before,
-  .league-detail::after {
-    position: absolute;
-    z-index: -1;
-    border-radius: 9999px;
-    content: "";
-    pointer-events: none;
-    filter: blur(80px);
-  }
-
-  .league-detail::before {
-    top: -8rem;
-    left: 12%;
-    width: 24rem;
-    height: 24rem;
-    background: var(--ember-glow);
-  }
-
-  .league-detail::after {
-    top: 18rem;
-    right: -6rem;
-    width: 22rem;
-    height: 22rem;
-    background: var(--cyan-glow);
-  }
-
-  .league-detail ::selection {
-    background: var(--primary-container);
-    color: #fff;
-  }
-
-  .league-detail [role="tabpanel"] {
-    min-height: 16rem;
-  }
-
+.icon-18 {
+  width: 18px;
+  height: 18px;
 }
 
-.size-8-width {
-  width: calc(var(--spacing) * 8);
+@layer base {
+  button {
+    padding: 5px 0px;
+  }
+}
+
+
+@utility contact-form-control {
+  &[aria-invalid='true'] {
+    border-color: var(--mana-red);
+  }
+}
+
+@utility contact-response-strong {
+  & strong {
+    font-family: var(--font-inter-bold);
+    font-weight: 700;
+  }
+}
+
+@utility contact-select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+
+@utility contact-select-chevron-hover {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23e0e2ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@utility contact-select-chevron-focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@utility contact-select-options {
+  & option {
+    background: var(--surface-card);
+    color: var(--on-surface);
+  }
+
+  & option:disabled {
+    background: var(--surface-base);
+    color: var(--mana-black);
+    -webkit-text-fill-color: var(--mana-black);
+    opacity: 1;
+  }
 }

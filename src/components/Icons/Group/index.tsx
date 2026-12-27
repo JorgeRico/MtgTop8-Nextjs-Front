@@ -1,6 +1,6 @@
 import type {IconProps} from '@/components/Icons/types';
 
-const GroupIcon = ({className = 'size-[18px] shrink-0'}: IconProps) => (
+const GroupIcon = ({className = 'icon-18 shrink-0'}: IconProps) => (
   <svg
     aria-hidden="true"
     className={className}

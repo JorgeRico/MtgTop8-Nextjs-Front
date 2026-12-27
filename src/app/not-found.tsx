@@ -1,21 +1,9 @@
-import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import { seo_tags } from '@/components/Seo';
-import { baseUrl } from '@/types/server/baseUrl';
 import NotFoundComponent from '@/app/_not-found';
+import type { Metadata } from 'next';
+import { getPageMetadata } from '@/components/Seo';
 
-interface MetadataProps {
-  params: Promise<{locale: string}>;
-}
-
-export async function generateMetadata({params}: MetadataProps): Promise<Metadata> {
-    const {locale}    = await params;
-    const t           = await getTranslations({locale, namespace: 'not-found'});
-    const url         = `${baseUrl}/not-found`;
-    const title       = t('title');
-    const description = t('description');
-
-    return seo_tags(title, description, url);
+export async function generateMetadata(props: { params: Promise<{locale: string}>; }): Promise<Metadata> {
+    return getPageMetadata(props, {namespace: 'not-found'});
 }
 
 const NotFound = () => {
