@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import TextAreaField from '@/components/Forms/TextArea';
+import FormTextArea from '@/components/Forms/TextArea';
 import { DeckEditorProps } from '@/interfaces/utils/pdf';
 import CheckCircle from '@/components/Icons/CheckCircle';
 import Error from '@/components/Icons/Error';
@@ -28,7 +28,7 @@ const DeckEditor = ({ isMainboardValid, isSideboardValid, mainboard, mainboardCo
 						<span>{mainboardCount}</span> / 60 {t('cards')}
 					</div>
 				</div>
-				<TextAreaField
+				<FormTextArea
 					containerClassName = "relative"
 					id                 = "mainboard-input"
 					name               = "mainboard"
@@ -63,7 +63,7 @@ const DeckEditor = ({ isMainboardValid, isSideboardValid, mainboard, mainboardCo
 						<span>{sideboardCount}</span> / 15 {t('cards')}
 					</div>
 				</div>
-				<TextAreaField
+				<FormTextArea
 					containerClassName = "relative"
 					id                 = "sideboard-input"
 					name               = "sideboard"
