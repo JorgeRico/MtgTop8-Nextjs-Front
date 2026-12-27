@@ -19,10 +19,7 @@ function Footer() {
                         </p>
                     </div>
 
-                    <nav
-                      aria-label="MTG Legacy Stats social channels"
-                      className="flex flex-wrap items-center gap-4"
-                    >
+                    <nav aria-label="MTG Legacy Stats social channels" className="flex flex-wrap items-center gap-4">
                         <SocialLinks />
                     </nav>
                 </div>

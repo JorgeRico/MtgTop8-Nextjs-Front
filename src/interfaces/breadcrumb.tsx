@@ -32,3 +32,9 @@ export interface BreadcrumbNavType {
     className? : string;
     items      : BreadcrumbItemType[];
 };
+
+export interface BreadcrumbItemProps {
+    item  : BreadcrumbItemType;
+    index : number;
+    total : number;
+}; 

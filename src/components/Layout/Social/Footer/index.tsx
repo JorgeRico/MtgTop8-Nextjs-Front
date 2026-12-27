@@ -13,9 +13,7 @@ function SocialLink({ href, Icon, className, label }: (typeof socialLinks)[numbe
 			rel        = "noopener noreferrer"
 			target     = "_blank"
 		>
-			<span
-				className={`relative flex shrink-0 items-center justify-center ${className}`}
-			>
+			<span className={`relative flex shrink-0 items-center justify-center ${className}`}>
 				<Icon className="block h-full w-full object-contain mt-3" />
 			</span>
 
