@@ -4,7 +4,6 @@ import PastEvents from '@/components/Pages/Home/Events/Past'
 import {leagueFixture} from '../../../../fixtures'
 import {renderWithIntl} from '../../../../test-utils'
 
-vi.mock('@/types/schemas/stats', () => ({MIN_LOADING_MS: 0}))
 vi.mock('@/hooks/useApi', () => ({
   addUrlPaginationParams: (url: string) => url,
   getAxiosEndpoint: vi.fn(async () => ({data: {leagues: [leagueFixture], total: 12}}))

@@ -5,8 +5,6 @@ import {leagueFixture} from '../fixtures'
 import {navigationMocks} from '../mocks/next-navigation'
 import {renderWithIntl} from '../test-utils'
 
-vi.mock('@/types/schemas/stats', () => ({MIN_LOADING_MS: 0}))
-
 vi.mock('@/hooks/useApi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/hooks/useApi')>()
   return {
