@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {screen} from '@testing-library/react'
-import Rulebook from '@/components/Layout/Footer/Rulebook'
+import Rulebook from '@/components/Rulebook'
 import {renderWithIntl} from '../test-utils'
 
 describe('Rulebook', () => {

@@ -5,13 +5,14 @@ import { getCachedAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import { endpoints } from "@/endpoints";
 import { PlayerType } from '@/types/schemas/player';
 import BreadCrumbItem from '@/components/Pages/Tournament/Breadcrumb';
-import Rulebook from '@/components/Layout/Footer/Rulebook';
+import Rulebook from '@/components/Rulebook';
 import StatsPanel from '@/components/Pages/Stats';
 import TournamentDetailHero from '@/components/Pages/Tournament/Hero';
 import TournamentTabs from '@/components/Pages/Tournament/Tabs';
 import TournamentTop8 from '@/components/Pages/Tournament/Top8';
 import { TournamentDetailWithIdProps } from '@/interfaces/tournament';
 import { tournamentTabs, TournamentTabType } from '@/types/constants/website/tournament';
+import Decklist from '@/components/Decklist';
 
 const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) => {
 	const [ players, setPlayers ]               = useState<PlayerType[]>([]);
@@ -76,8 +77,11 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) 
 						<StatsPanel id = {currentId} />
 					}
 				</div>
-                <div className="mt-10 mb-20">
+                <div className="mt-10 mb-5">
                     <Rulebook />
+                </div>
+                <div className="mb-20">
+                    <Decklist />
                 </div>
 			</div>
 		</main>
