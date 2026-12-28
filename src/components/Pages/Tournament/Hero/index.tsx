@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import Hero from '@/components/Layout/Hero';
 import { HeroInfoBadge } from '@/interfaces/utils/badge';
 import { getFormat } from '@/hooks/useCommon';
@@ -12,6 +13,8 @@ interface TournamentDetailHeroProps {
 }
 
 const TournamentDetailHero = ({ currentId, title, tournament }: TournamentDetailHeroProps) => {
+	const t = useTranslations('tournaments');
+
 	const badges: HeroInfoBadge[] = [
 		{
 			key     : 'sanctioned',
@@ -39,16 +42,9 @@ const TournamentDetailHero = ({ currentId, title, tournament }: TournamentDetail
 	return (
         <Hero
             badges      = {badges}
-            description = {
-                <>
-                    Fase regular inaugural disputada al{' '}
-                    <strong className="font-semibold text-on-surface">
-                        Sabadell Gaming Hub
-                    </strong>
-                    . Convocatòria d'alt nivell amb representació dels millors pilots de
-                    Catalunya.
-                </>
-            }
+            description = {t.rich('hero.description', {
+                strong: (chunks) => <strong className="font-semibold text-on-surface">{chunks}</strong>
+            })}
             shareTitle  = {title}
             title       = {title}
         />

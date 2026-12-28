@@ -78,6 +78,9 @@
       "copy_link": "Copy link",
       "copied": "Link copied",
       "share_failed": "Could not copy link"
+    },
+    "hero": {
+      "description": "Inaugural regular season stage held at <strong>Sabadell Gaming Hub</strong>. A high-level event featuring the best players in Catalonia."
     }
   },
   "deck": {
