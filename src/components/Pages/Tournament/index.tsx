@@ -49,14 +49,16 @@ const TournamentDetail = ({currentId, tournament}: TournamentDetailWithIdProps) 
 
 	return (
 		<main>
-			<div className="tournament-detail-stats width-1280 flex flex-col gap-space-lg">
+			<div className="tournament-detail-stats width-1280 flex flex-col gap-space-md sm:gap-space-lg">
 				<BreadCrumbItem tournament = {tournament} />
 
-                <TournamentDetailHero
-                    currentId  = {currentId}
-                    title      = {title}
-                    tournament = {tournament}
-                />
+				<div className="[&>section]:mb-2 sm:[&>section]:mb-10">
+					<TournamentDetailHero
+						currentId  = {currentId}
+						title      = {title}
+						tournament = {tournament}
+					/>
+				</div>
 
 				<TournamentTabs 
 					active    = {activeTab} 

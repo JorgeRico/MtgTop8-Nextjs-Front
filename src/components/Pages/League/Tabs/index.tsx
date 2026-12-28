@@ -40,22 +40,22 @@ const LeagueTabs = ({ active, setActive, tournaments, currentId, league, average
 
 	return (
 		<>
-			<div className="flex items-center justify-between overflow-x-auto pb-1 gap-space-xs">
-				<div className="flex items-center gap-space-xs">
+			<div className="flex flex-col items-stretch justify-between pb-1 gap-space-xs sm:flex-row sm:items-center">
+				<div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-space-md">
 					{tabs.map((tab) => {
 						const isActive = active === tab.id;
 
 						return (
 							<button
 								aria-selected = {isActive}
-								className     = {`mr-3 py-2 px-5 border border-darkgray/50 rounded-md font-label-lg text-label-lg transition-all flex items-center gap-2 whitespace-nowrap ${isActive ? 'bg-primary-container/90' : 'bg-primary-container/50'} text-white`}
+								className     = {`min-w-0 py-1.5 px-2 sm:py-2 sm:px-4 border border-darkgray/50 rounded-md font-label-lg text-xs sm:text-label-lg transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${isActive ? 'bg-primary-container/90' : 'bg-primary-container/50'} text-white`}
 								key           = {tab.id}
 								onClick       = {() => setActive(tab.id)}
 								role          = "tab"
 								type          = "button"
 							>
 								{tab.icon}
-								<span>{tab.label}</span>
+								<span className="truncate">{tab.label}</span>
 							</button>
 						);
 					})}
