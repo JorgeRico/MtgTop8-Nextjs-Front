@@ -16,6 +16,7 @@ describe('Past events Pagination', () => {
     )
 
     const buttons = screen.getAllByRole('button', {name: 'Current page'})
+    expect(buttons[0].parentElement).toHaveClass('flex-wrap', 'justify-center', 'sm:justify-start')
     expect(buttons).toHaveLength(3)
     expect(buttons[0]).toBeDisabled()
     fireEvent.click(buttons[2])
