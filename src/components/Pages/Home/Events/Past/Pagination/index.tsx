@@ -34,7 +34,7 @@ const Pagination = ({ total, itemsPerPage, currentPage, setCurrentPage, isDisabl
   return (
     <>
       {!isDisabled && (
-        <section>
+        <section className="flex flex-wrap items-center justify-center gap-1 sm:justify-start">
           <button
             aria-label={t('Previous page')}
             disabled={firstPage == currentPage}

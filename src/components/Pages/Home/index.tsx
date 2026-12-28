@@ -11,10 +11,10 @@ const HomeComponent = () => {
 
     return (
         <main>
-            <div className="mb-20">
+            <div className="mb-6 sm:mb-20">
                 <Stats></Stats>
             </div>
-            <div className="mb-20">
+            <div className="mb-6 sm:mb-20">
                 <CurrentEvents title={t('Current Leagues')}></CurrentEvents>
             </div>
             <div className="mb-10">

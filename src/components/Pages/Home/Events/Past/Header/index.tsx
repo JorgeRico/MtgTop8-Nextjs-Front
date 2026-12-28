@@ -11,7 +11,7 @@ const PastLeaguesHeader = ({ title, totalPastLeagues, numItems, currentPage, set
 
     return (
         <>
-        <header className="section-header flex items-center justify-between">
+        <header className="section-header flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="section-heading flex items-center gap-2">
             <span
                 className={`heading-icon ${pastStyles.headingIcon}`}
@@ -30,7 +30,7 @@ const PastLeaguesHeader = ({ title, totalPastLeagues, numItems, currentPage, set
             </div>
             </div>
             <nav
-            className="season-picker flex items-center gap-1"
+            className="season-picker flex w-full flex-wrap items-center justify-center gap-1 sm:w-auto sm:flex-nowrap sm:justify-start"
             aria-label="Filter leagues by season"
             >
             <span className={pastStyles.seasonLabel}>{t('season')}:</span>

@@ -16,6 +16,11 @@ describe('PastLeagues list', () => {
     expect(screen.getByText('6 Tournaments')).toBeInTheDocument()
     expect(screen.getByText('32 Competitors')).toBeInTheDocument()
     expect(screen.getByText('Completed')).toBeInTheDocument()
+    expect(screen.getByText('6 Tournaments').closest('.league-meta')).toHaveClass('flex-wrap', 'text-size-11', 'sm:flex-nowrap', 'sm:text-size-12')
+
+    expect(screen.getByRole('article')).toHaveClass('flex-col', 'sm:flex-row')
+    expect(screen.getByRole('button', {name: 'Tournaments'}).parentElement).toHaveClass('mb-2', 'mt-2', 'justify-start', 'pl-13', 'sm:mb-0', 'sm:mt-0', 'sm:justify-end', 'sm:pl-0')
+    expect(screen.getByRole('button', {name: 'Tournaments'})).not.toHaveClass('w-full')
 
     fireEvent.click(screen.getByRole('button', {name: 'Tournaments'}))
     expect(navigationMocks.push).toHaveBeenCalledWith('/leagues/25')
