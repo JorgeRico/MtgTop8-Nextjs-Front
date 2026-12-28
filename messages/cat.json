@@ -78,6 +78,9 @@
       "copy_link": "Copiar enllaç",
       "copied": "Enllaç copiat",
       "share_failed": "No s'ha pogut copiar l'enllaç"
+    },
+    "hero": {
+      "description": "Fase regular inaugural disputada al <strong>Sabadell Gaming Hub</strong>. Convocatòria d'alt nivell amb representació dels millors pilots de Catalunya."
     }
   },
   "deck": {

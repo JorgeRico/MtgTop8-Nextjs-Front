@@ -78,6 +78,9 @@
       "copy_link": "Copiar enlace",
       "copied": "Enlace copiado",
       "share_failed": "No se pudo copiar el enlace"
+    },
+    "hero": {
+      "description": "Fase regular inaugural disputada en <strong>Sabadell Gaming Hub</strong>. Convocatoria de alto nivel con representación de los mejores jugadores de Cataluña."
     }
   },
   "deck": {
