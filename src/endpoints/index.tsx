@@ -33,5 +33,6 @@ export const endpoints = {
     HTTP_LEAGUE                : '/leagues/',
     HTTP_TOURNAMENT            : '/tournaments/',
     HTTP_CONTACT               : '/contact',
-    HTTP_DECKLIST              : '/decklist'
+    HTTP_DECKLIST              : '/decklist',
+    HTTP_LEGAL                 : '/legal'
 }

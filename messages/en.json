@@ -7,7 +7,7 @@
     "Current Leagues": "Current Leagues - Legacy",
     "Past Leagues": "Past Leagues - Legacy",
     "catalan-circuit-2026": "Catalan competitive circuit 2026",
-    "league-title": "MTG Leagues — Legacy",
+    "league-title": "MTG Leagues - Legacy",
     "league-description": "The official match tracker, meta analytics, pairings, and historical circuit database for competitive Magic: The Gathering Legacy tournaments in Catalonia.",
     "loading-stats": "Loading stats..."
   },
@@ -26,7 +26,8 @@
     "brand-title": "MTG LEGACY STATS",
     "description": "The official match tracker, meta analytics, pairings, and historical circuit database for competitive Magic: The Gathering Legacy tournaments in Catalonia.",
     "copyright": "© 2025 MTG Legacy Stats Catalunya. All tournament circuits, pairings, and player rankings community maintained.",
-    "trademark": "Wizards of the Coast, Magic: The Gathering, and their logos are trademarks of Wizards of the Coast LLC in the United States and other countries. This website is not affiliated with, endorsed, sponsored, or specifically approved by Wizards of the Coast LLC."
+    "trademark": "Wizards of the Coast, Magic: The Gathering, and their logos are trademarks of Wizards of the Coast LLC in the United States and other countries. This website is not affiliated with, endorsed, sponsored, or specifically approved by Wizards of the Coast LLC.",
+    "legal": "Legal notice"
   },
   "alt-tags": {
     "decklist pdf - mtg legacy cat": "decklist pdf - mtg legacy cat",
@@ -431,5 +432,29 @@
     "pagination": "Current Leagues",
     "Explore current leagues, view standings, round pairings, and decklists": "Explore current leagues, view standings, round pairings, and decklists",
     "In Progress": "In Progress"
+  },
+  "legal": {
+    "title": "Legal Notice",
+    "description": "Legal information, terms of use and intellectual property notices for MTG Legacy Stats Catalunya.",
+    "breadcrumb": "Legal Notice",
+    "breadcrumb_home": "Home",
+    "badge": "LSSI-CE · Legal notice",
+    "last_updated": "Last updated: 28 December 2026",
+    "owner_title": "1. Site owner",
+    "owner_body": "In compliance with Article 10 of Law 34/2002 of 11 July on Information Society Services and Electronic Commerce (LSSI-CE), the owner of <strong>mtg-stats.vercel.app</strong> is the community organisation behind MTG Legacy Stats Catalunya, based in Catalonia, Spain. You can reach the organisers through our <contact>contact page</contact>.",
+    "purpose_title": "2. Purpose and terms of use",
+    "purpose_body1": "MTG Legacy Stats Catalunya is a free community resource for tracking match results, standings, pairings, decklists and historical data for <em>Magic: The Gathering</em> Legacy tournaments in Catalonia. Accessing and using the website implies acceptance of these terms.",
+    "purpose_body2": "Users agree to use the website lawfully, in good faith and in accordance with public order, and to refrain from any use that may damage the service or prevent it from functioning properly.",
+    "ip_title": "3. Intellectual property",
+    "ip_body1": "The source code, design and original texts of this website are the property of their owner. Total or partial reproduction without express authorisation is prohibited.",
+    "ip_body2": "<em>Magic: The Gathering</em> is a registered trademark of <strong>Wizards of the Coast LLC</strong>, a subsidiary of Hasbro, Inc. Card images, names and rules text are the property of Wizards of the Coast. This website is unofficial, is not affiliated with or endorsed by Wizards of the Coast, and is provided for informational purposes under Wizards’ <wizards>Fan Content Policy</wizards>.",
+    "ip_body3": "Card and tournament data may be obtained from <scryfall>Scryfall</scryfall> (scryfall.com) through its public API, and decklists can be prepared using <manaCodex>Mana Codex</manaCodex> (mana-codex.com), each subject to their respective terms of service.",
+    "disclaimer_title": "4. Disclaimer of liability",
+    "disclaimer_body": "The owner does not guarantee continuous availability of the service and is not liable for damages arising from interruptions, errors or technical failures. Content (standings, decklists, statistics and card ratings) is provided for informational purposes only; users are responsible for its use in tournaments or other competitive contexts.",
+    "third_party_title": "5. Links to third parties",
+    "third_party_body": "This website may contain links to external resources (<scryfall>Scryfall</scryfall>, <wizards>Wizards of the Coast</wizards>, <manaCodex>Mana Codex</manaCodex>, social channels and partner stores). The owner does not control these sites and assumes no responsibility for their content or privacy policies.",
+    "law_title": "6. Governing law and jurisdiction",
+    "law_body": "These terms are governed by Spanish law. For the resolution of any dispute, the parties submit to the courts of the user’s place of residence, unless mandatory law provides otherwise.",
+    "see_also": "See also: <contact>Contact</contact> · <manaCodex>Mana Codex</manaCodex>"
   }
 }

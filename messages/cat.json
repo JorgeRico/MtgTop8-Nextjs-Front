@@ -7,7 +7,7 @@
     "Current Leagues": "Lligues actuals - Legacy",
     "Past Leagues": "Lligues pasades - Legacy",
     "catalan-circuit-2026": "Catalan competitive circuit 2026",
-    "league-title": "MTG Leagues — Legacy",
+    "league-title": "MTG Leagues - Legacy",
     "league-description": "El rastreador oficial de partides, anàlisi de metajoc, emparellaments i base de dades històrica del circuit per a tornejos Legacy competitius de Magic: The Gathering a Catalunya.",
     "loading-stats": "Carregant estadístiques..."
   },
@@ -26,7 +26,8 @@
     "brand-title": "MTG LEGACY STATS",
     "description": "Seguiment official de partides, analisi meta, emparellaments i base de dades historica per a torneigs competitius de Magic: The Gathering Legacy a Catalunya.",
     "copyright": "© 2025 MTG Legacy Stats Catalunya. All tournament circuits, pairings, and player rankings community maintained.",
-    "trademark": "Wizards of the Coast, Magic: The Gathering, and their logos are trademarks of Wizards of the Coast LLC in the United States and other countries. This website is not affiliated with, endorsed, sponsored, or specifically approved by Wizards of the Coast LLC."
+    "trademark": "Wizards of the Coast, Magic: The Gathering, and their logos are trademarks of Wizards of the Coast LLC in the United States and other countries. This website is not affiliated with, endorsed, sponsored, or specifically approved by Wizards of the Coast LLC.",
+    "legal": "Avís legal"
   },
   "alt-tags": {
     "decklist pdf - mtg legacy cat": "decklist pdf - mtg legacy cat",
@@ -430,5 +431,29 @@
     "pagination": "Lligues actuals",
     "Explore current leagues, view standings, round pairings, and decklists": "Explora les lligues en curs, standings, pairings i decklists",
     "In Progress": "En curs"
+  },
+  "legal": {
+    "title": "Avís legal",
+    "description": "Informació legal, condicions d’ús i avisos sobre propietat intel·lectual de MTG Legacy Stats Catalunya.",
+    "breadcrumb": "Avís legal",
+    "breadcrumb_home": "Inici",
+    "badge": "LSSI-CE · Avís legal",
+    "last_updated": "Última actualització: 28 de desembre de 2026",
+    "owner_title": "1. Titular del lloc web",
+    "owner_body": "En compliment de l’article 10 de la Llei 34/2002, d’11 de juliol, de Serveis de la Societat de la Informació i de Comerç Electrònic (LSSI-CE), s’informa que el titular de <strong>mtg-stats.vercel.app</strong> és l’organització comunitària darrere de MTG Legacy Stats Catalunya, amb domicili a Catalunya, Espanya. Pots contactar amb l’organització a través de la nostra <contact>pàgina de contacte</contact>.",
+    "purpose_title": "2. Objecte i condicions d’ús",
+    "purpose_body1": "MTG Legacy Stats Catalunya és un recurs comunitari gratuït per al seguiment de resultats, classificacions, aparellaments, llistes de baralles i dades històriques de torneigs de Legacy de <em>Magic: The Gathering</em> a Catalunya. L’accés i l’ús del lloc web impliquen l’acceptació d’aquestes condicions.",
+    "purpose_body2": "L’usuari es compromet a fer un ús correcte del lloc web, conforme a la llei, els bons costums i l’ordre públic, i a abstenir-se d’usos que puguin causar danys o impedir el normal funcionament del servei.",
+    "ip_title": "3. Propietat intel·lectual",
+    "ip_body1": "El codi font, el disseny i els textos propis d’aquest lloc web són propietat del seu titular. Queda prohibida la reproducció total o parcial sense autorització expressa.",
+    "ip_body2": "<em>Magic: The Gathering</em> és una marca registrada de <strong>Wizards of the Coast LLC</strong>, filial de Hasbro, Inc. Les imatges de cartes, noms i textos de regles són propietat de Wizards of the Coast. Aquest lloc web és no oficial, no està afiliat a Wizards of the Coast ni compta amb el seu suport, i es realitza amb finalitats informatives a l’empara de la seva <wizards>Política d’Ús de Contingut d’Aficionats («Fan Content Policy»)</wizards>.",
+    "ip_body3": "Les dades de cartes i torneigs poden obtenir-se de <scryfall>Scryfall</scryfall> (scryfall.com) a través de la seva API pública, i les llistes de baralles es poden preparar amb <manaCodex>Mana Codex</manaCodex> (mana-codex.com), cadascun sotmès als seus propis termes de servei.",
+    "disclaimer_title": "4. Exempció de responsabilitat",
+    "disclaimer_body": "El titular no garanteix la disponibilitat contínua del servei i no es responsabilitza dels danys derivats d’interrupcions, errors o fallades tècniques. El contingut (classificacions, llistes de baralles, estadístiques i valoracions de cartes) es proporciona amb caràcter informatiu; l’usuari assumeix la responsabilitat del seu ús en torneigs o altres contextos competitius.",
+    "third_party_title": "5. Enllaços a tercers",
+    "third_party_body": "Aquest lloc web pot contenir enllaços a recursos externs (<scryfall>Scryfall</scryfall>, <wizards>Wizards of the Coast</wizards>, <manaCodex>Mana Codex</manaCodex>, canals socials i botigues col·laboradores). El titular no controla aquests llocs i no assumeix responsabilitat pels seus continguts o polítiques de privadesa.",
+    "law_title": "6. Llei aplicable i jurisdicció",
+    "law_body": "Aquestes condicions es regeixen per la legislació espanyola. Per a la resolució de qualsevol controvèrsia, les parts se sotmeten als Jutjats i Tribunals del domicili de l’usuari, llevat que la llei estableixi un altre fur imperatiu.",
+    "see_also": "Vegeu també: <contact>Contacte</contact> · <manaCodex>Mana Codex</manaCodex>"
   }
 }
