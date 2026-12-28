@@ -7,6 +7,8 @@ import VisualDecklist from '@/components/Pages/Tournament/Top8/DeckPanel/Visual'
 import { DeckPanelProps } from '@/interfaces/tournament';
 import CloseIcon from '@/components/Icons/Close';
 import Download from '@/components/Icons/Download';
+import AutoStories from '@/components/Icons/AutoStories';
+import ViewColumn from '@/components/Icons/ViewColumn';
 
 type DeckViewMode = 'text' | 'visual';
 
@@ -20,7 +22,7 @@ const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckP
 			id        = {`top8-deck-${player.id}`}
 		>
 			<div className="mb-2 flex items-center justify-between gap-2">
-				<span className="min-w-0 truncate font-label-md text-label-md font-bold uppercase text-gold mt-3 mb-4 ml-3">
+				<span className="min-w-0 truncate text-xs sm:text-base font-bold uppercase text-gold mt-3 mb-4 ml-3">
 					{player.deckName}
 				</span>
 				<div className="flex flex-wrap items-center justify-end gap-2">
@@ -32,8 +34,9 @@ const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckP
 						>
 							{(['text', 'visual'] as const).map((mode) => (
 								<button
+									aria-label   = {t(mode === 'text' ? 'view_text' : 'view_visual')}
 									aria-pressed = {viewMode === mode}
-									className    = {`rounded px-2.5 py-1 font-label-sm text-label-sm transition-colors ${
+									className    = {`flex h-7 items-center justify-center rounded px-2 sm:px-2.5 font-label-sm text-label-sm transition-colors ${
 										viewMode === mode
 											? 'bg-surface-elevated font-bold text-gold'
 											: 'text-mana-black hover:text-on-surface'
@@ -42,7 +45,14 @@ const DeckPanel = ({ cards, error, isLoading, onClose, onExport, player }: DeckP
 									onClick     = {() => setViewMode(mode)}
 									type        = "button"
 								>
-									{t(mode === 'text' ? 'view_text' : 'view_visual')}
+									{mode === 'text' ? (
+										<AutoStories className="size-4 sm:hidden" />
+									) : (
+										<ViewColumn className="size-4 sm:hidden" />
+									)}
+									<span className="hidden sm:inline">
+										{t(mode === 'text' ? 'view_text' : 'view_visual')}
+									</span>
 								</button>
 							))}
 						</div>
