@@ -70,7 +70,7 @@ describe('TournamentDetail page', () => {
     fireEvent.click(statsTab)
     expect(statsTab).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('button', {name: 'Top Cards'})).toBeInTheDocument()
-    expect(await screen.findByText('Brainstorm')).toBeInTheDocument()
+    expect((await screen.findAllByText('Brainstorm')).length).toBeGreaterThan(0)
 
     fireEvent.click(top8Tab)
     expect(top8Tab).toHaveAttribute('aria-selected', 'true')

@@ -22,9 +22,22 @@ describe('StatsPanel page', () => {
     expect(screen.getByRole('button', {name: 'Top Mainboard Cards'})).toBeInTheDocument()
     expect(screen.getByRole('button', {name: 'Top Sideboard Cards'})).toBeInTheDocument()
 
-    expect(await screen.findByText('Brainstorm')).toBeInTheDocument()
+    expect((await screen.findAllByText('Brainstorm')).length).toBeGreaterThan(1)
     expect(screen.getByText('42')).toBeInTheDocument()
     expect(topCards).toHaveTextContent('1')
+    expect(screen.getByRole('heading', {name: 'Results breakdown'})).toBeInTheDocument()
+    expect(screen.getByRole('img', {name: 'Results pie chart for Top Cards'})).toBeInTheDocument()
+    expect(screen.getByText('42 (100.0%)')).toBeInTheDocument()
+
+    const slice = document.querySelector('[data-card-slice="Brainstorm"]')
+    expect(slice).toBeInTheDocument()
+
+    fireEvent.mouseEnter(slice!)
+    expect(screen.getByText('42').closest('[data-highlighted]')).toHaveAttribute('data-highlighted', 'true')
+    expect(document.querySelectorAll('[data-highlighted="true"]')).toHaveLength(3)
+
+    fireEvent.mouseLeave(slice!)
+    expect(document.querySelectorAll('[data-highlighted="true"]')).toHaveLength(0)
   })
 
   it('switches to another section when its header is clicked', async () => {
@@ -38,6 +51,7 @@ describe('StatsPanel page', () => {
       'aria-pressed',
       'false'
     )
-    expect(await screen.findByText('Brainstorm')).toBeInTheDocument()
+    expect((await screen.findAllByText('Brainstorm')).length).toBeGreaterThan(1)
+    expect(screen.getByRole('img', {name: 'Results pie chart for Top Mainboard Cards'})).toBeInTheDocument()
   })
 })

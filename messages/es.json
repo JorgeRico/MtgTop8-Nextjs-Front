@@ -213,7 +213,9 @@
     "card_preview": "Vista previa de la carta",
     "card_appearances": "apariciones",
     "view_on_scryfall": "Ver en Scryfall",
-    "image_unavailable": "Imagen no disponible"
+    "image_unavailable": "Imagen no disponible",
+    "results_distribution": "Distribución de resultados",
+    "pie_label": "Gráfico circular de resultados de {label}"
   },
   "errors": {
     "league": {

@@ -9,6 +9,7 @@ import InfoIcon from '@/components/Icons/Info';
 import StatsPanelDataHeader from '@/components/Pages/Stats/Data/Header';
 import LayersIcon from '@/components/Icons/Layers';
 import SectionBlock from '@/components/Pages/Stats/Data/Block';
+import StatsPanelPie from '@/components/Pages/Stats/Data/PieChart';
 
 const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 	const tStats                        = useTranslations('stats');
@@ -16,9 +17,11 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 	const activeIds                     = useMemo(() => selectedId ? [selectedId] : [], [selectedId]);
 	const { sections }                  = useStatsSections(configs, activeIds);
 	const [ cardModal, setCardModal ]   = useState<CardModalState | null>(null);
+	const [ hoveredCard, setHoveredCard ] = useState<string | null>(null);
 
 	const selectSection = (id: string) => {
 		setSelectedId(id);
+		setHoveredCard(null);
 	};
 
 	const selectedConfig  = configs.find((config) => config.id === selectedId);
@@ -26,8 +29,8 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 
 	return (
 		<>
-			<div className="grid grid-cols-1 gap-4 lg:grid-cols-320-1fr">
-				<div className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<div className="min-w-0 overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
 					{configs.map((config) => (
 						<StatsPanelDataHeader
 							config      = {config}
@@ -39,7 +42,7 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 					))}
 				</div>
 
-				<section className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
+				<section className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container/40 shadow-lg">
 					{selectedConfig ? (
 						<>
 							<header className="flex items-center justify-between border-b border-outline-variant/15 bg-primary-container/20 px-5 py-3">
@@ -53,6 +56,8 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
                                 section      = {selectedSection}
                                 config       = {selectedConfig}
                                 setCardModal = {setCardModal}
+                                hoveredCard  = {hoveredCard}
+                                onHoverCard  = {setHoveredCard}
                             />
 						</>
 					) : (
@@ -62,6 +67,16 @@ const StatsPanelData = ({configs}: StatsPanelDataProps) => {
 						</div>
 					)}
 				</section>
+
+				{selectedConfig && (
+					<StatsPanelPie
+						section      = {selectedSection}
+						config       = {selectedConfig}
+						setCardModal = {setCardModal}
+						hoveredCard  = {hoveredCard}
+						onHoverCard  = {setHoveredCard}
+					/>
+				)}
 			</div>
 			<StatsPanelModal cardModal={cardModal} setCardModal={setCardModal} />
 		</>

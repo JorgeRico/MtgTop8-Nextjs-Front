@@ -213,7 +213,9 @@
     "card_preview": "Card preview",
     "card_appearances": "appearances",
     "view_on_scryfall": "View on Scryfall",
-    "image_unavailable": "Image unavailable"
+    "image_unavailable": "Image unavailable",
+    "results_distribution": "Results breakdown",
+    "pie_label": "Results pie chart for {label}"
   },
   "errors": {
     "league": {

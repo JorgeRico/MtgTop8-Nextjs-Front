@@ -42,4 +42,8 @@ export interface StatBlockProps {
     section      : StatsSectionResult | undefined;
     config       : StatSectionConfig;
     setCardModal : (cardModal: CardModalState | null) => void;
+    hoveredCard? : string | null;
+    onHoverCard? : (name: string | null) => void;
 }
+
+export type StatsPanelPieProps = StatBlockProps;
