@@ -165,9 +165,15 @@
   },
   "rulebook": {
     "title": "Circuit rulebook & competition notes",
-    "text": "Deck registration sheets are binding once round one begins. Check pairings, archetype tags and stage results before submitting your list.",
     "note": "MTR 3.9 · Decklist discrepancies · Game Loss",
     "contact": "Contact organizers"
+  },
+  "rulebook-deck": {
+    "title": "Reglament del circuit",
+    "text1": "Decklist registration is mandatory for all participants.",
+    "text2": "All players must submit their decklist before the tournament begins.",
+    "text3": "Don't forget to register your decklist before the start of the event!",
+    "decklist": "decklist"
   },
   "player": {
     "View deck": "View deck",

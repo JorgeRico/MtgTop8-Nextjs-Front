@@ -5,13 +5,14 @@ import { useParams } from 'next/navigation';
 import Breadcrumb from '@/components/Pages/League/Breadcrumb';
 import LeagueHero from '@/components/Pages/League/Hero';
 import Tabs from '@/components/Pages/League/Tabs';
-import Rulebook from '@/components/Layout/Footer/Rulebook';
+import Rulebook from '@/components/Rulebook';
 import { getAxiosEndpoint, getCachedAxiosEndpoint, replaceUrlIdParam } from '@/hooks/useApi';
 import { endpoints } from "@/endpoints";
 import { AveragePlayersLeague } from '@/types/schemas/league';
 import { TournamentType } from '@/types/schemas/tournament';
 import { LeagueComponentProps } from '@/interfaces/league';
 import { leagueTabs, LeagueTabType } from '@/types/constants/website/league';
+import Decklist from '@/components/Decklist';
 
 const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 	const params                                    = useParams<{id: string}>();
@@ -89,8 +90,11 @@ const LeagueComponent = ({ id, initialLeague }: LeagueComponentProps) => {
 				league           = {initialLeague}
 				average          = {average}
 			/>
-            <div className="mt-10 mb-20">
+            <div className="mt-10 mb-5">
                 <Rulebook />
+            </div>
+            <div className="mb-20">
+                <Decklist />
             </div>
 		</div>
 	);
