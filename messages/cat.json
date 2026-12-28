@@ -212,7 +212,9 @@
     "card_preview": "Previsualització de la carta",
     "card_appearances": "aparicions",
     "view_on_scryfall": "Veure a Scryfall",
-    "image_unavailable": "Imatge no disponible"
+    "image_unavailable": "Imatge no disponible",
+    "results_distribution": "Distribució de resultats",
+    "pie_label": "Gràfic circular de resultats de {label}"
   },
   "errors": {
     "league": {

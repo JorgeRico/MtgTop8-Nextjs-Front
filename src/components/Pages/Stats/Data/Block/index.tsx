@@ -4,8 +4,9 @@ import { useTranslations } from 'next-intl';
 import { StatBlockProps } from '@/interfaces/stats';
 import InfoIcon from '@/components/Icons/Info';
 import { placeholderItems } from '@/fakeData/fakeCardStats';
+import { highlightedRowClass } from '@/components/Pages/Stats/Data/styles';
 
-const SectionBlock = ( {section, config, setCardModal} : StatBlockProps ) => {
+const SectionBlock = ( {section, config, setCardModal, hoveredCard, onHoverCard} : StatBlockProps ) => {
     const t = useTranslations('tournaments.detail');
 
     return (
@@ -32,12 +33,18 @@ const SectionBlock = ( {section, config, setCardModal} : StatBlockProps ) => {
                     </div>
                 ) : (
                     <>
-                        {section.items.map((item, index) => (
+                        {section.items.map((item, index) => {
+                            const isHighlighted = hoveredCard === item.name;
+
+                            return (
                             <div
-                                className="flex items-center gap-3 px-5 mb-1 transition-colors hover:bg-surface-container-low"
+                                className={`flex items-center gap-3 rounded px-5 mb-1 transition-all ${isHighlighted ? highlightedRowClass : 'hover:bg-surface-container-low'}`}
+                                data-highlighted={isHighlighted ? 'true' : undefined}
                                 key={`${config.id}-${item.name}-${index}`}
+                                onMouseEnter={() => onHoverCard?.(item.name)}
+                                onMouseLeave={() => onHoverCard?.(null)}
                             >
-                                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-surface-container text-body-sm text-mana-black">
+                                <span className={`flex size-7 shrink-0 items-center justify-center rounded-md text-body-sm ${isHighlighted ? 'bg-primary/30 text-mana-white' : 'bg-surface-container text-mana-black'}`}>
                                     {index + 1}
                                 </span>
                                 {item.imgUrl ? (
@@ -63,11 +70,12 @@ const SectionBlock = ( {section, config, setCardModal} : StatBlockProps ) => {
                                         {item.name}
                                     </span>
                                 )}
-                                <span className="shrink-0 font-label-lg text-label-lg text-mana-black">
+                                <span className={`shrink-0 font-label-lg text-label-lg ${isHighlighted ? 'text-arcane-gold' : 'text-mana-black'}`}>
                                     {item.num}
                                 </span>
                             </div>
-                        ))}
+                            );
+                        })}
 
                         {section.items.length === 0 && (
                             <div className="flex items-center gap-2 px-5 py-6 text-body-sm text-mana-black">
