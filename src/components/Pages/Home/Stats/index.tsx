@@ -71,7 +71,7 @@ const Stats = () => {
                         <span className="size-1.5 shrink-0 rounded-full bg-gold text-gold animate-circuit-live-blink motion-reduce:animate-none" aria-hidden="true" />
                         <span>{t('catalan-circuit-2026')}</span>
                     </div>
-                    <h1 id="page-title" className="mb-1 text-size-32 font-bold leading-10 tracking-tight-08 text-slate-50 font-jakarta-bold max-sm:text-size-28 max-sm:leading-9 max-sm:tracking-tight-07">{t('league-title')}</h1>
+                    <h1 id="page-title" className="mt-5 mb-2 text-size-32 font-bold leading-10 tracking-tight-08 text-slate-50 font-jakarta-bold max-sm:text-size-28 max-sm:leading-9 max-sm:tracking-tight-07">{t('league-title')}</h1>
                     <p className="text-body-md text-slate-400">
                         {t('league-description')}
                     </p>

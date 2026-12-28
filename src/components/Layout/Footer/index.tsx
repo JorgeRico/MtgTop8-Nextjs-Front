@@ -1,6 +1,8 @@
 import Logo from "@/components/Logo";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import SocialLinks from "@/components/Layout/Social/Footer";
+import { endpoints } from "@/endpoints";
 
 function Footer() {
     const t = useTranslations("footer");
@@ -32,6 +34,13 @@ function Footer() {
                     <p className="body-copy text-size-11 leading-4 text-slate-400-80">
                         {t("trademark")}
                     </p>
+
+                    <Link
+                        className="mt-5 underline body-copy w-fit text-size-11 leading-4 text-gold transition-colors hover:text-primary"
+                        href={endpoints.HTTP_LEGAL}
+                    >
+                        {t("legal")}
+                    </Link>
                 </div>
             </div>
         </footer>
