@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from 'next-intl';
-import Stats from "@/components/Pages/Home/Stats";
+import Hero from "@/components/Pages/Home/Hero";
 import CurrentEvents from "@/components/Pages/Home/Events/Current";
 import PastEvents from "@/components/Pages/Home/Events/Past";
 import SocialCards from "@/components/Layout/Social/Home/SocialCards";
@@ -12,7 +12,7 @@ const HomeComponent = () => {
     return (
         <main>
             <div className="mb-6 sm:mb-20">
-                <Stats></Stats>
+                <Hero></Hero>
             </div>
             <div className="mb-6 sm:mb-20">
                 <CurrentEvents title={t('Current Leagues')}></CurrentEvents>
