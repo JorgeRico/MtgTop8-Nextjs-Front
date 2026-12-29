@@ -14,9 +14,7 @@ const Logo = ({ isHeader = false }: { isHeader?: boolean }) => {
         : 'flex shrink-0 items-center gap-1 rounded bg-surface-card p-1.5';
     const dotClasses = isHeader ? 'size-2.5 max-420:size-1.5' : 'size-2.5';
     const copyClasses = isHeader ? 'shrink-0' : 'min-w-0';
-    const titleRowClasses = isHeader
-        ? 'flex items-center gap-1 mb-2 max-420:mb-0'
-        : 'flex items-center gap-1 mb-2';
+    const titleRowClasses = 'flex items-center gap-1';
     const titleClasses = isHeader
         ? 'font-brand whitespace-nowrap text-size-18 font-semibold leading-6 tracking-minus-0-45 text-slate-50 max-420:text-size-11'
         : 'font-brand truncate text-size-18 font-semibold leading-6 tracking-minus-0-45 text-slate-50';
@@ -37,7 +35,7 @@ const Logo = ({ isHeader = false }: { isHeader?: boolean }) => {
                         {t('mtg legacy stats')}
                     </span>
                 </span>
-                <span className="font-interface hidden truncate text-size-11 font-bold leading-14 tracking-0-55 text-slate-400 sm:block">
+                <span className="font-interface text-size-11 font-bold leading-14 tracking-0-55 text-slate-400">
                     {t('catalan tournaments & meta circuit')}
                 </span>
             </span>
