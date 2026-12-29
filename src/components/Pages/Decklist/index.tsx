@@ -9,20 +9,16 @@ const Decklist = () => {
 		<main className="w-full bg-surface-base min-h-screen">
 			<div className="flex flex-col w-full">
 				<div className="relative w-full">
-					{/* Ambient glow orbs */}
-					<div className="absolute top-10 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-					<div className="absolute top-1/2 right-10 w-80 h-80 bg-mana-blue/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-
 					<div className="flex flex-wrap items-center justify-between gap-4 mb-5">
 						<DecklistBreadcrumb />
 					</div>
-                    <div className="mb-20">
+                    <div className="mb-6 sm:mb-20">
 					    <DecklistHero />
                     </div>
-                    <div className="mb-15">
+                    <div className="mb-10 sm:mb-15">
                         <DecklistForm />
                     </div>
-					<div className="mb-10">
+					<div className="mb-5 sm:mb-10">
                         <DecklistFooter />
                     </div>
                     <div className="mb-20">

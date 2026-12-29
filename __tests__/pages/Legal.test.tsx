@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {screen} from '@testing-library/react'
-import Legal from '@/components/Legal'
+import Legal from '@/components/Pages/Legal'
 import {renderWithIntl} from '../test-utils'
 
 describe('Legal page', () => {

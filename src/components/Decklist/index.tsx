@@ -30,7 +30,7 @@ const Rulebook = () => {
 					</p>
 				</div>
 			</div>
-			<div className="flex gap-5 md:w-auto sm:w-auto sm:items-center sm:ml-8 sm:mt-2">
+			<div className="flex gap-5 md:w-auto sm:w-auto sm:items-center ml-8 sm:mt-2">
 				<Link
 					className="flex gap-2 rounded-lg border border-darkgray/50 bg-primary-container/90 px-space-md py-space-sm hover:bg-primary-container/50"
 					href={endpoints.HTTP_DECKLIST}

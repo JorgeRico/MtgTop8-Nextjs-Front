@@ -11,10 +11,10 @@ const Contact = () => {
             <div className="mb-5">
                 <ContactBreadcrumb></ContactBreadcrumb>
             </div>
-            <div className="mb-20">
+            <div className="mb-6 sm:mb-20">
                 <ContactHero />
             </div>
-            <div className="mb-15">
+            <div className="mb-10 sm:mb-15">
                 <ContactForm />
             </div>
             <div className="mb-20">
