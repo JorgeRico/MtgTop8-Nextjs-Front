@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from 'vitest'
 import {fireEvent, screen} from '@testing-library/react'
-import HomeStats from '@/components/Pages/Home/Stats'
+import HomeStats from '@/components/Pages/Home/Hero'
 import {renderWithIntl} from '../../test-utils'
 
 vi.mock('@/hooks/useApi', () => ({

@@ -42,7 +42,7 @@ export default function PastLeagues({ leagues, isBlured = false }: WithBlured<Pa
                                     {league.name} {league.year}
                                 </h2>
                                 <div className="mb-1.5 winner-row flex min-w-0 flex-wrap items-center gap-2 font-inter-bold text-size-11 font-bold leading-14 tracking-0-55 text-mana-black sm:whitespace-nowrap">
-                                    <span className="winner min-w-0 break-words text-gold">
+                                    <span className="winner min-w-0 wrap-break-word text-gold">
                                         {t('Winner')}: {league.winner?.playerName ? league.winner.playerName : ''}
                                     </span>
                                 </div>

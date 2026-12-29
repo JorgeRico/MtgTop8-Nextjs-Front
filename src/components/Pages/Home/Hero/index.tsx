@@ -1,12 +1,12 @@
 "use client";
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
-import ButtonSpinner from '@/components/Icons/ButtonSpinner';
+import { useState, useEffect } from 'react';
 import { Stat } from '@/types/constants/website/stats';
-import { PLACEHOLDER_STATS, getSummaryRequest } from '@/hooks/useStats';
+import { getSummaryRequest } from '@/hooks/useStats';
+import Stats from "@/components/Pages/Home/Hero/Stats";
 
-const Stats = () => {
+const Hero = () => {
     const [ selectedStat, setSelectedStat ] = useState<number | null>(null);
     const [ isLoading, setIsLoading ]       = useState<boolean>(true);
     const t                                 = useTranslations('home');
@@ -77,37 +77,12 @@ const Stats = () => {
                     </p>
                 </div>
 
-                <div className="flex flex-none items-stretch gap-3.75 max-1120:w-full max-sm:grid max-sm:grid-cols-2" aria-label="Circuit quick stats" aria-busy={isLoading}>
-                    {(isLoading ? PLACEHOLDER_STATS : stats).map((stat, index) => {
-                        const isSelected = selectedStat === index;
-
-                        return (
-                            <button
-                                className={`flex h-28 flex-col items-center justify-start rounded-lg border bg-surface-container p-3 text-center text-slate-50 shadow-hairline transition-stats-card duration-150 hover:-translate-y-0.5 hover:border-peach-35 hover:bg-surface-card-hover focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary last:min-w-33.5 motion-reduce:transition-none max-1120:min-w-0 max-1120:flex-1 max-1120:last:min-w-0 max-sm:min-h-20.5 max-sm:p-3 max-sm:last:min-h-20.5 ${isSelected ? "-translate-y-0.5 border-peach-35 bg-surface-card-hover" : "border-transparent"}`}
-                                key={stat.label}
-                                type="button"
-                                aria-pressed={isSelected}
-                                aria-label={`${stat.label}`}
-                                disabled={isLoading}
-                                onClick={() => setSelectedStat(isSelected ? null : index)}
-                            >
-                                <span className="max-w-20 text-size-11 font-bold uppercase leading-pip tracking-0-55 text-slate-400 font-inter-bold">{stat.label}</span>
-                                <span className="flex min-h-6 w-full items-center justify-center gap-1.5 whitespace-nowrap pt-1">
-                                    <span className="mt-3 flex items-center justify-center text-xl font-bold leading-6 tracking-tight-02 text-cyan-400 font-inter-bold">
-                                        {isLoading ? (
-                                            <ButtonSpinner className="size-6" />
-                                        ) : (
-                                            stat.value
-                                        )}
-                                    </span>
-                                </span>
-                            </button>
-                        );
-                    })}
+                <div className="flex flex-none items-stretch gap-3.75 max-1120:w-full max-sm:grid max-sm:grid-cols-3" aria-label="Circuit quick stats" aria-busy={isLoading}>
+                    <Stats isLoading={isLoading} stats={stats} selectedStat={selectedStat} setSelectedStat={setSelectedStat}></Stats>
                 </div>
             </section>
         </main>
     );
 }
 
-export default Stats;
+export default Hero;
