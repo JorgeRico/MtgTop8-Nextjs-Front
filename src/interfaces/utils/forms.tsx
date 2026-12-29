@@ -31,6 +31,10 @@ export interface ContactSuccessToastProps {
     visible: boolean;
 }
 
+export interface ContactErrorToastProps {
+    visible: boolean;
+}
+
 export interface TextAreaFieldProps extends Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
   'className'

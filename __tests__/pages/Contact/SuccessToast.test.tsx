@@ -12,7 +12,8 @@ describe('ContactSuccessToast', () => {
   it('renders the dispatch confirmation when visible', () => {
     renderWithIntl(<ContactSuccessToast visible />)
 
-    expect(document.getElementById('formSuccessToast')).toBeInTheDocument()
+    expect(document.getElementById('formSuccessToast')).toHaveClass('bg-mana-green/15')
+    expect(screen.getByRole('status')).toBeInTheDocument()
     expect(screen.getByText('Inquiry Dispatched Successfully')).toBeInTheDocument()
     expect(screen.getByText(/Ticket #CAT-8942 assigned/i)).toBeInTheDocument()
   })

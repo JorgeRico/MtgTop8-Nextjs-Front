@@ -1,7 +1,8 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {useTranslations} from 'next-intl';
+import emailjs from '@emailjs/browser';
 
 export type ContactFieldName =
   | 'fullName'
@@ -25,6 +26,23 @@ const useContactForm = () => {
     Partial<Record<ContactFieldName, string>>
   >({});
   const [isSuccessVisible, setIsSuccessVisible] = useState(false);
+  const [isErrorVisible, setIsErrorVisible] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    },
+    []
+  );
+
+  const hideToastAfter = (setVisible: (visible: boolean) => void) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => {
+      setVisible(false);
+    }, 7000);
+  };
 
   const validate = (
     field: ContactFieldName,
@@ -74,8 +92,10 @@ const useContactForm = () => {
     ) => handleFieldChange(field, event.target.value)
   });
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -100,16 +120,58 @@ const useContactForm = () => {
       return;
     }
 
-    setIsSuccessVisible(true);
-    setTimeout(() => {
-      setIsSuccessVisible(false);
-    }, 7000);
+    const name = String(data.get('fullName') ?? '').trim();
+    const emailAddr = String(data.get('emailAddr') ?? '').trim();
+    const topicSelect = String(data.get('topicSelect') ?? '').trim();
+    const leagueSelect = String(data.get('leagueSelect') ?? '').trim();
+    const inquiryMessage = String(data.get('inquiryMessage') ?? '').trim();
+
+    const selectedLabel = (field: string, fallback: string) => {
+      const element = form.elements.namedItem(field);
+      return element instanceof HTMLSelectElement
+        ? element.selectedOptions[0]?.textContent?.trim() || fallback
+        : fallback;
+    };
+
+    const toSend = {
+      name,
+      message: [
+        `${t('email_address')}: ${emailAddr}`,
+        `${t('inquiry_topic')}: ${selectedLabel('topicSelect', topicSelect)}`,
+        `${t('target_stage')}: ${selectedLabel('leagueSelect', leagueSelect)}`,
+        `${t('message_details')}: ${inquiryMessage}`
+      ].join('\n'),
+      reply_to: emailAddr
+    };
+
+    setIsErrorVisible(false);
+    setIsSubmitting(true);
+
+    try {
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_MAIL_SERVICE_ID ?? '',
+        process.env.NEXT_PUBLIC_MAIL_TEMPLATE ?? '',
+        toSend,
+        process.env.NEXT_PUBLIC_MAIL_PUBLIC_ID ?? ''
+      );
+      setIsSuccessVisible(true);
+      form.reset();
+      hideToastAfter(setIsSuccessVisible);
+    } catch (error) {
+      console.error('EmailJS send failed:', error);
+      setIsErrorVisible(true);
+      hideToastAfter(setIsErrorVisible);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return {
     errors,
     fieldProps,
     handleSubmit,
+    isErrorVisible,
+    isSubmitting,
     isSuccessVisible
   };
 };

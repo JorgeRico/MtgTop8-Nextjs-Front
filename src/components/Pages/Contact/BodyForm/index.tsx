@@ -4,13 +4,22 @@ import {useTranslations} from 'next-intl';
 import FormInput from '@/components/Forms/Input';
 import FormTextArea from '@/components/Forms/Textarea';
 import FormSelect from '@/components/Forms/Select';
+import ContactErrorToast from '@/components/Pages/Contact/ErrorToast';
 import ContactSuccessToast from '@/components/Pages/Contact/SuccessToast';
 import useContactForm from '@/hooks/useContactForm';
+import ButtonSpinner from '@/components/Icons/ButtonSpinner';
 import Verified from '@/components/Icons/Verified';
 
 const ContactForm = () => {
     const t = useTranslations('contact');
-    const {errors, fieldProps, handleSubmit, isSuccessVisible} = useContactForm();
+    const {
+        errors,
+        fieldProps,
+        handleSubmit,
+        isErrorVisible,
+        isSubmitting,
+        isSuccessVisible
+    } = useContactForm();
 
     return (
         <div className="relative flex flex-col gap-6 overflow-hidden rounded-xl bg-surface-card p-5 shadow-card-soft sm:p-6 md:p-8">
@@ -84,10 +93,12 @@ const ContactForm = () => {
 
                 <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
                     <button
-                        className="group flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg bg-primary-container px-4 py-3.5 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 whitespace-nowrap text-mana-white hover:border-0 sm:w-auto border border-darkgray/50"
+                        className="group flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg bg-primary-container px-4 py-3.5 font-inter-semibold text-size-12 font-semibold leading-4 tracking-0-24 whitespace-nowrap text-mana-white hover:border-0 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto border border-darkgray/50"
+                        disabled={isSubmitting}
                         type="submit"
                     >
-                        <span>{t('send_message')}</span>
+                        {isSubmitting && <ButtonSpinner />}
+                        <span>{isSubmitting ? t('sending_message') : t('send_message')}</span>
                     </button>
                     <div className="contact-response-strong flex items-center gap-2 font-inter-regular text-size-12 font-normal leading-4 text-on-surface">
                         <Verified className="text-mana-green"></Verified>
@@ -95,6 +106,7 @@ const ContactForm = () => {
                     </div>
                 </div>
 
+                <ContactErrorToast visible={isErrorVisible} />
                 <ContactSuccessToast visible={isSuccessVisible} />
             </form>
         </div>
