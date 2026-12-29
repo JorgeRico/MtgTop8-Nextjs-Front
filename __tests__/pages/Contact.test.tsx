@@ -1,10 +1,21 @@
-import {describe, expect, it, vi} from 'vitest'
+import {beforeEach, describe, expect, it, vi} from 'vitest'
 import {fireEvent, screen} from '@testing-library/react'
 import Contact from '@/components/Pages/Contact'
 import ContactSuccessToast from '@/components/Pages/Contact/SuccessToast'
 import {renderWithIntl} from '../test-utils'
 
+const emailjsSendMock = vi.hoisted(() => vi.fn())
+
+vi.mock('@emailjs/browser', () => ({
+  default: {send: emailjsSendMock}
+}))
+
 describe('Contact page', () => {
+  beforeEach(() => {
+    emailjsSendMock.mockReset()
+    emailjsSendMock.mockResolvedValue({status: 200, text: 'OK'})
+  })
+
   it('renders the breadcrumb, hero, form and social channels', () => {
     renderWithIntl(<Contact />)
 
@@ -31,30 +42,26 @@ describe('Contact page', () => {
     expect(screen.getByLabelText(/Full Name/)).toHaveFocus()
   })
 
-  it('shows the success toast after submitting valid data', () => {
-    vi.useFakeTimers()
-    try {
-      renderWithIntl(<Contact />)
+  it('shows the success toast after submitting valid data', async () => {
+    renderWithIntl(<Contact />)
 
-      fireEvent.change(screen.getByLabelText(/Full Name/), {
-        target: {value: 'Ada Lovelace'}
-      })
-      fireEvent.change(screen.getByLabelText(/Email Address/), {
-        target: {value: 'ada@example.com'}
-      })
-      fireEvent.change(screen.getByLabelText(/Inquiry Topic/), {
-        target: {value: 'standings'}
-      })
-      fireEvent.change(screen.getByLabelText(/Message & Match Details/), {
-        target: {value: 'Question about league standings.'}
-      })
+    fireEvent.change(screen.getByLabelText(/Full Name/), {
+      target: {value: 'Ada Lovelace'}
+    })
+    fireEvent.change(screen.getByLabelText(/Email Address/), {
+      target: {value: 'ada@example.com'}
+    })
+    fireEvent.change(screen.getByLabelText(/Inquiry Topic/), {
+      target: {value: 'standings'}
+    })
+    fireEvent.change(screen.getByLabelText(/Message & Match Details/), {
+      target: {value: 'Question about league standings.'}
+    })
 
-      fireEvent.click(screen.getByRole('button', {name: 'Send Message'}))
+    fireEvent.click(screen.getByRole('button', {name: 'Send Message'}))
 
-      expect(screen.getByText('Inquiry Dispatched Successfully')).toBeInTheDocument()
-    } finally {
-      vi.useRealTimers()
-    }
+    expect(await screen.findByText('Inquiry Dispatched Successfully')).toBeInTheDocument()
+    expect(emailjsSendMock).toHaveBeenCalledTimes(1)
   })
 })
 
