@@ -6,7 +6,7 @@ const Header = () => {
 	return (
 		<header className="w-full bg-surface-card shadow-header backdrop-blur-xl">
 			<div className="mx-auto flex h-20 w-full width-1280 items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
-				<Logo />
+				<Logo isHeader />
 				<div className="flex shrink-0 items-center gap-2 sm:gap-4">
 					<SocialLinks />
 					<Language />

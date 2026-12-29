@@ -55,7 +55,10 @@ export default function PastLeagues({ leagues, isBlured = false }: WithBlured<Pa
                                         <span>{league.totalPlayers} {t('Competitors')}</span>
                                         <span aria-hidden="true">•</span>
                                     </span>
-                                    <span className="whitespace-nowrap text-mana-green">{t('Completed')}</span>
+                                    <span className="inline-flex items-center sm:hidden" role="img" aria-label={t('Completed')}>
+                                        <CheckCircle className="size-4" />
+                                    </span>
+                                    <span className="hidden whitespace-nowrap text-mana-green sm:inline">{t('Completed')}</span>
                                 </div>
                             </div>
                         </div>
