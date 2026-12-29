@@ -22,7 +22,7 @@ const SocialCards = () => {
                     </p>
                 </div>
 
-                <nav className="social-grid flex shrink-0 items-start gap-2 max-1050:grid max-1050:grid-cols-4 max-700:grid-cols-2 max-420:grid-cols-1" aria-label={t('catalan_legacy_social_channels')}>
+                <nav className="social-grid flex shrink-0 items-start gap-2 max-1050:grid max-1050:grid-cols-4 max-700:grid-cols-2" aria-label={t('catalan_legacy_social_channels')}>
                     {socialLinks.map((link) => (
                         <SocialCard key={link.name} link={link} />
                     ))}
