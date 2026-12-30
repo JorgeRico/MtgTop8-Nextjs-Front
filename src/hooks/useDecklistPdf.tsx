@@ -207,8 +207,8 @@ const useDecklistPdf = () => {
 		if (maindeckCards.length === 0 || totalMainboard === 0) {
 			showDeckError('Incorrect maindeck - No cards found');
 			hasError = true;
-		} else if (totalMainboard < 40) {
-			showDeckError('Incorrect maindeck - Minimum 40 cards required');
+		} else if (totalMainboard < 60) {
+			showDeckError('Incorrect maindeck - Minimum 60 cards required');
 			hasError = true;
 		}
 

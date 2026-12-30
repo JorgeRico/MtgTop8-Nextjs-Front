@@ -7,7 +7,7 @@ import VerifiedUser from '@/components/Icons/VerifiedUser';
 import Error from '@/components/Icons/Error';
 import Lock from '@/components/Icons/Lock';
 
-const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainboardValid, isSideboardValid, mainboardCount, onCopyPlaintext, playerId, showButton, showError, sideboardCount }: DecklistExportPanelProps) => {
+const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainboardValid, isSideboardValid, mainboardCount, onCopyPlaintext, showButton, showError, sideboardCount }: DecklistExportPanelProps) => {
 	const t       = useTranslations('decklist');
 	const isLegal = isMainboardValid && isSideboardValid;
 
@@ -39,9 +39,6 @@ const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainbo
 							</span>
 							<span className="text-mana-white font-headline-sm text-body-lg font-bold truncate">
 								{fullName || '—'}
-							</span>
-							<span className="text-primary font-mono text-size-11">
-								{playerId ? `ID: ${playerId}` : '—'}
 							</span>
 						</div>
 						<div className="flex flex-col">
@@ -86,11 +83,9 @@ const ExportPanel = ({ deckName, errorMessage, event, format, fullName, isMainbo
 
 					<div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md pt-space-xs">
 						<ActionButton
-							disabled              = {!showButton}
+							disabled              = {!showButton || !isLegal}
 							leadingIcon           = "picture_as_pdf"
-							leadingIconClassName  = "text-size-24"
-							trailingIcon          = "arrow_forward"
-							trailingIconClassName = "text-size-20 transition-transform group-hover:translate-x-1"
+							leadingIconClassName  = "text-size-20"
 							type                  = "submit"
 							variant               = "primary"
 						>

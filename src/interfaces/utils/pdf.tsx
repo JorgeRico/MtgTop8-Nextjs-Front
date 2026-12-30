@@ -5,8 +5,6 @@ export interface DecklistCompetitorDetailsProps {
 	format           : Format;
 	onFieldChange    : (e: ChangeEvent<HTMLInputElement>) => void;
 	onFormatChange   : (format: Format) => void;
-	onPlayerIdChange : (value: string) => void;
-	playerId         : string;
 	values           : PdfType;
 }
 
@@ -35,7 +33,6 @@ export interface DecklistExportPanelProps {
 	isSideboardValid : boolean;
 	mainboardCount   : number;
 	onCopyPlaintext  : () => void;
-	playerId         : string;
 	showButton       : boolean;
 	showError        : boolean;
 	sideboardCount   : number;

@@ -10,11 +10,12 @@ import ExportPanel from '@/components/Forms/Decklist/ExportPanel';
 
 const DeckListForm = () => {
     const form = useRef<HTMLFormElement>(null);
-    const { copyPlaintext, format, fullName, handleChange, isMainboardValid, isSideboardValid, loadSample, mainboardCount, playerId, resetFields, setFormat, setPlayerId, sideboardCount, toSend } = useDecklistForm();
+    const { copyPlaintext, format, fullName, handleChange, isMainboardValid, isSideboardValid, loadSample, mainboardCount, resetFields, setFormat, sideboardCount, toSend } = useDecklistForm();
     const { errorMessage, generatePdf, showButton, showError } = useDecklistPdf();
 
     const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (!isMainboardValid || !isSideboardValid) return;
         await generatePdf(toSend);
     };
 
@@ -26,8 +27,6 @@ const DeckListForm = () => {
                         format           = {format}
                         onFieldChange    = {handleChange}
                         onFormatChange   = {setFormat}
-                        onPlayerIdChange = {setPlayerId}
-                        playerId         = {playerId}
                         values           = {toSend}
                     />
 
@@ -58,7 +57,6 @@ const DeckListForm = () => {
                 isSideboardValid = {isSideboardValid}
                 mainboardCount   = {mainboardCount}
                 onCopyPlaintext  = {copyPlaintext}
-                playerId         = {playerId}
                 showButton       = {showButton}
                 showError        = {showError}
                 sideboardCount   = {sideboardCount}
