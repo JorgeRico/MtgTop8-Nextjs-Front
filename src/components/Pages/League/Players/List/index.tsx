@@ -29,7 +29,7 @@ const ListStandings = ({ row, index }: LeagueListStandingsProps) => {
                             <span className={`w-2 h-2 rounded-full shrink-0 ${index === 0 ? 'bg-arcane-gold' : 'bg-mana-black'}`}></span>
                             <span className="min-w-0 truncate font-bold text-body-sm sm:text-body-md text-mana-white group-hover:text-primary transition-colors">{row.name}</span>
                             {wins > 0 && (
-                                <span className="px-1.5 py-0.5 shrink-0 rounded bg-surface-elevated text-size-10 text-arcane-gold uppercase font-bold">
+                                <span className="px-1.5 py-0.5 shrink-0 rounded bg-surface-elevated text-size-10 text-arcane-gold uppercase font-bold sm:hidden">
                                     {wins}x {t('champion')}
                                 </span>
                             )}
