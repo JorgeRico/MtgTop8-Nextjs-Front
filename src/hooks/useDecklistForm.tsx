@@ -29,7 +29,6 @@ const useDecklistForm = () => {
 	const t                       = useTranslations('decklist');
 	const [toSend, setToSend]     = useState<PdfType>(EMPTY_DECKLIST);
 	const [format, setFormat]     = useState<Format>('Legacy');
-	const [playerId, setPlayerId] = useState<string>('');
 
 	const mainboardCount   = countCards(toSend.mainboard);
 	const sideboardCount   = countCards(toSend.sideboard);
@@ -52,12 +51,10 @@ const useDecklistForm = () => {
 			mainboard : SAMPLE_MAINBOARD,
 			sideboard : SAMPLE_SIDEBOARD
 		});
-		setPlayerId('CAT-88402');
 	};
 
 	const resetFields = () => {
 		setToSend(EMPTY_DECKLIST);
-		setPlayerId('');
 		setFormat('Legacy');
 	};
 
@@ -90,10 +87,8 @@ const useDecklistForm = () => {
 		isSideboardValid,
 		loadSample,
 		mainboardCount,
-		playerId,
 		resetFields,
 		setFormat,
-		setPlayerId,
 		sideboardCount,
 		toSend
 	};

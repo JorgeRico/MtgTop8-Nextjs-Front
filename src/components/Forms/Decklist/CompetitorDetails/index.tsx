@@ -11,7 +11,7 @@ const inputClass = 'contact-form-control w-full rounded-md border border-border-
 const labelClass = 'mb-1 font-label-md text-label-md text-mana-white flex items-center justify-between';
 const metaClass  = 'font-label-sm text-label-sm text-mana-black';
 
-const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdChange, playerId, values }: DecklistCompetitorDetailsProps) => {
+const CompetitorDetails = ({ format, onFieldChange, onFormatChange, values }: DecklistCompetitorDetailsProps) => {
 	const t = useTranslations('decklist');
 
 	return (
@@ -23,9 +23,6 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 						{t('competitor_details')}
 					</h2>
 				</div>
-				<span className={`${metaClass} uppercase tracking-wider`}>
-					{t('mtr_section')}
-				</span>
 			</div>
 
 			<div className="grid grid-cols-1 sm:grid-cols-2 gap-space-xl mb-2">
@@ -65,26 +62,24 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 				/>
 			</div>
 
-			<FormInput
-				containerClassName = "flex flex-col gap-1 mb-2"
-				id                 = "dci-id"
-				inputClassName     = {`${inputClass} pl-10 font-stat-mono text-body-md focus:ring-mana-blue`}
-				label              = {
-					<>
-						<span>{t('circuit_player_id')}</span>
-						<span className={metaClass}>{t('optional_recommended')}</span>
-					</>
-				}
-				labelClassName   = {labelClass}
-				leadingIcon      = {<Pin className="absolute left-3 text-mana-black text-size-18"></Pin>}
-				name             = "dci-id"
-				onChange         = {(e) => onPlayerIdChange(e.target.value)}
-				placeholder      = {t('circuit_player_id_placeholder')}
-				type             = "text"
-				value            = {playerId}
-				wrapperClassName = "relative flex items-center"
-			/>
-
+            <div className="flex flex-col gap-1.5 mb-3">
+				<label className={labelClass}>{t('tournament_format')}</label>
+				<div className="grid grid-cols-3 sm:grid-cols-5 gap-2 contact-form-control w-full rounded-md border border-border-subtle bg-surface-base p-3 text-on-surface font-inter-regular text-size-14 font-normal leading-5 transition-colors duration-160 ease-contact outline-none placeholder:text-mana-black placeholder:opacity-100 hover:border-surface-container-highest focus:border-mana-blue focus:bg-surface-elevated">
+                    
+					{FORMATS.map((option) => (
+						<button
+							aria-pressed={format === option}
+							className={`p-2.5 rounded text-center font-label-sm text-label-sm transition-all ${format === option ? 'bg-primary-container text-white shadow-sm' : 'text-mana-black hover:text-mana-white hover:bg-surface-elevated'}`}
+							key={option}
+							onClick={() => onFormatChange(option)}
+							type="button"
+						>
+							{option}
+						</button>
+					))}
+				</div>
+			</div>
+            
 			<FormInput
 				containerClassName = "flex flex-col gap-1 mb-2"
 				id                 = "event-name"
@@ -104,24 +99,6 @@ const CompetitorDetails = ({ format, onFieldChange, onFormatChange, onPlayerIdCh
 				type           = "text"
 				value          = {values.event}
 			/>
-
-			<div className="flex flex-col gap-1.5 mb-3">
-				<label className={labelClass}>{t('tournament_format')}</label>
-				<div className="grid grid-cols-3 sm:grid-cols-5 gap-2 contact-form-control w-full rounded-md border border-border-subtle bg-surface-base p-3 text-on-surface font-inter-regular text-size-14 font-normal leading-5 transition-colors duration-160 ease-contact outline-none placeholder:text-mana-black placeholder:opacity-100 hover:border-surface-container-highest focus:border-mana-blue focus:bg-surface-elevated">
-                    
-					{FORMATS.map((option) => (
-						<button
-							aria-pressed={format === option}
-							className={`p-2.5 rounded text-center font-label-sm text-label-sm transition-all ${format === option ? 'bg-primary-container text-white shadow-sm' : 'text-mana-black hover:text-mana-white hover:bg-surface-elevated'}`}
-							key={option}
-							onClick={() => onFormatChange(option)}
-							type="button"
-						>
-							{option}
-						</button>
-					))}
-				</div>
-			</div>
 
 			<FormInput
 				containerClassName = "flex flex-col gap-1"
